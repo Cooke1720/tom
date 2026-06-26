@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tom Cooke · Ikigai · June 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:         #050505;
+    --bg-2:       #121212;
+    --bg-3:       #231A12;
+    --gold:       #D39D2B;
+    --gold-hi:    #DAA733;
+    --gold-soft:  #E2B84B;
+    --text:       #F5F5F5;
+    --text-soft:  #E8E8E8;
+    --text-mid:   #B0A898;
+    --text-muted: #7A6E60;
+    --border:     1px solid rgba(211,157,43,0.18);
+    --border-hi:  1px solid rgba(211,157,43,0.4);
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Inter', system-ui, sans-serif;
+  }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-weight: 400;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(5,5,5,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+  }
+  .nav-brand {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+  .nav-date {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 5.5rem 2rem 4.5rem;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 1.75rem;
+  }
+  .hero-sentence {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.4rem, 3.2vw, 2.1rem);
+    line-height: 1.55;
+    color: var(--text);
+    margin-bottom: 2.25rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-sentence em { color: var(--gold-hi); font-style: normal; }
+  .hero-divider {
+    width: 48px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 1.5rem;
+  }
+  .hero-meta {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    padding: 3.5rem 0;
+    border-bottom: var(--border);
+  }
+  .section:last-child { border-bottom: none; }
+  .section-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  .section-eyebrow {
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+    opacity: 0.7;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 1.75rem;
+    line-height: 1.3;
+  }
+
+  /* ── LETTER ── */
+  .letter-body {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--text-soft);
+    max-width: 660px;
+  }
+  .letter-body p { margin-bottom: 1.4rem; }
+  .letter-body p:last-child { margin-bottom: 0; }
+  .letter-closing {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--gold-soft);
+    border-left: 3px solid var(--gold);
+    padding-left: 1.25rem;
+    margin-top: 2rem;
+    line-height: 1.7;
+  }
+
+  /* ── ARCHETYPE ── */
+  .archetype-hero {
+    background: var(--bg-3);
+    border: var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 1.25rem;
+  }
+  .archetype-name {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+  .archetype-tagline {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    font-style: italic;
+    margin-bottom: 1.75rem;
+  }
+  .arch-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .arch-item {
+    background: var(--bg-2);
+    border: var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.125rem;
+  }
+  .arch-label {
+    font-size: 0.62rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+    opacity: 0.8;
+  }
+  .arch-value {
+    font-size: 0.875rem;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+
+  /* ── FOUR CIRCLES ── */
+  .circles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .circle-card {
+    border-radius: 12px;
+    padding: 1.375rem;
+    background: var(--bg-2);
+    border: var(--border);
+  }
+  .circle-card.love  { border-left: 3px solid #c0606a; }
+  .circle-card.good  { border-left: 3px solid #5a8abf; }
+  .circle-card.needs { border-left: 3px solid #4a9e7a; }
+  .circle-card.paid  { border-left: 3px solid var(--gold); }
+  .circle-label {
+    font-size: 0.62rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.875rem;
+  }
+  .circle-card.love  .circle-label { color: #d4838c; }
+  .circle-card.good  .circle-label { color: #7aaad4; }
+  .circle-card.needs .circle-label { color: #6abf96; }
+  .circle-card.paid  .circle-label { color: var(--gold-hi); }
+  .circle-items { list-style: none; }
+  .circle-items li {
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    line-height: 1.6;
+    padding: 0.2rem 0 0.2rem 1rem;
+    position: relative;
+  }
+  .circle-items li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--text-muted);
+  }
+
+  /* ── OVERLAPS ── */
+  .overlap-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .overlap-card {
+    background: var(--bg-2);
+    border: var(--border);
+    border-radius: 12px;
+    padding: 1.375rem;
+  }
+  .overlap-tag {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+  }
+  .overlap-title {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    color: var(--gold-soft);
+    margin-bottom: 0.625rem;
+  }
+  .overlap-desc {
+    font-size: 0.825rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+
+  /* ── NICHE ── */
+  .niche-box {
+    background: var(--bg-3);
+    border: var(--border-hi);
+    border-radius: 12px;
+    padding: 1.75rem;
+  }
+  .niche-row {
+    display: flex;
+    gap: 1.125rem;
+    margin-bottom: 1rem;
+    align-items: flex-start;
+  }
+  .niche-row:last-of-type { margin-bottom: 0; }
+  .niche-badge {
+    font-size: 0.6rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    background: var(--bg-2);
+    border: var(--border);
+    border-radius: 6px;
+    padding: 0.3rem 0.7rem;
+    color: var(--gold);
+    white-space: nowrap;
+    min-width: 100px;
+    text-align: center;
+    margin-top: 2px;
+  }
+  .niche-text {
+    font-size: 0.9rem;
+    color: var(--text-soft);
+    line-height: 1.7;
+  }
+  .niche-divider {
+    border: none;
+    border-top: var(--border);
+    margin: 1.375rem 0;
+  }
+  .niche-phrase-label {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+  }
+  .niche-phrase {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.075rem;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* ── ONE THING ── */
+  .one-thing-box {
+    background: var(--bg-3);
+    border: var(--border-hi);
+    border-radius: 12px;
+    padding: 1.75rem;
+  }
+  .one-thing-headline {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text);
+    border-left: 3px solid var(--gold);
+    padding-left: 1rem;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+  .one-thing-why {
+    font-size: 0.875rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 1.375rem;
+  }
+  .action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .action-item {
+    background: var(--bg-2);
+    border: var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+  }
+  .action-when {
+    font-size: 0.6rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+  .action-what {
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+
+  /* ── BIZ CHANGES ── */
+  .biz-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .biz-card {
+    background: var(--bg-2);
+    border: var(--border);
+    border-radius: 12px;
+    padding: 1.375rem;
+  }
+  .biz-title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--gold-soft);
+    margin-bottom: 0.5rem;
+  }
+  .biz-text {
+    font-size: 0.8rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+
+  /* ── PILLARS ── */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+  }
+  .pillar {
+    background: var(--bg-2);
+    border: var(--border);
+    border-radius: 12px;
+    padding: 1.375rem;
+  }
+  .pillar-num {
+    font-size: 0.6rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-bottom: 0.3rem;
+  }
+  .pillar-name {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    color: var(--text);
+    margin-bottom: 0.875rem;
+  }
+  .pillar-posts { list-style: none; }
+  .pillar-posts li {
+    font-size: 0.775rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid rgba(211,157,43,0.1);
+  }
+  .pillar-posts li:last-child { border-bottom: none; }
+
+  /* ── PATHS ── */
+  .path {
+    background: var(--bg-2);
+    border: var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .path:last-child { margin-bottom: 0; }
+  .path-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+    gap: 1rem;
+  }
+  .path-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.45;
+  }
+  .path-revenue {
+    font-size: 0.72rem;
+    color: var(--gold);
+    font-weight: 500;
+    background: var(--bg-3);
+    border: var(--border);
+    border-radius: 6px;
+    padding: 0.25rem 0.7rem;
+    white-space: nowrap;
+  }
+  .path-desc {
+    font-size: 0.825rem;
+    color: var(--text-mid);
+    line-height: 1.75;
+    margin-bottom: 0.875rem;
+  }
+  .path-actions { list-style: none; }
+  .path-actions li {
+    font-size: 0.775rem;
+    color: var(--text-mid);
+    padding: 0.25rem 0 0.25rem 1.25rem;
+    position: relative;
+    line-height: 1.6;
+  }
+  .path-actions li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.7rem;
+    top: 0.3rem;
+  }
+
+  /* ── AI EMPLOYEES ── */
+  .ai-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+  }
+  .ai-emp {
+    background: var(--bg-2);
+    border: var(--border);
+    border-radius: 12px;
+    padding: 1.375rem;
+  }
+  .ai-rank {
+    font-size: 0.6rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-bottom: 0.3rem;
+  }
+  .ai-name {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  .ai-outcome {
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    line-height: 1.65;
+    margin-bottom: 0.5rem;
+  }
+  .ai-why {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  /* ── ORBIT ── */
+  .orbit { display: flex; flex-direction: column; gap: 0.625rem; }
+  .orbit-row {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    background: var(--bg-2);
+    border: var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+  }
+  .orbit-role {
+    font-size: 0.62rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    opacity: 0.8;
+    min-width: 90px;
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+  .orbit-desc {
+    font-size: 0.85rem;
+    color: var(--text-soft);
+    line-height: 1.7;
+  }
+
+  /* ── ENERGY MAP ── */
+  .energy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .energy-card {
+    background: var(--bg-2);
+    border-radius: 12px;
+    padding: 1.375rem;
+  }
+  .energy-card.feeds { border-left: 3px solid #4a9e7a; border-top: var(--border); border-right: var(--border); border-bottom: var(--border); }
+  .energy-card.drains { border-left: 3px solid #c0606a; border-top: var(--border); border-right: var(--border); border-bottom: var(--border); }
+  .energy-label {
+    font-size: 0.62rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.875rem;
+  }
+  .energy-card.feeds .energy-label  { color: #6abf96; }
+  .energy-card.drains .energy-label { color: #d4838c; }
+  .energy-items { list-style: none; }
+  .energy-items li {
+    font-size: 0.825rem;
+    color: var(--text-soft);
+    line-height: 1.65;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .energy-items li:last-child { border-bottom: none; }
+
+  /* ── STOP LIST ── */
+  .stop-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .stop-list li {
+    font-size: 0.875rem;
+    color: var(--text-soft);
+    line-height: 1.7;
+    padding: 0.875rem 1.125rem;
+    background: var(--bg-2);
+    border: var(--border);
+    border-radius: 8px;
+    display: flex;
+    gap: 0.875rem;
+    align-items: flex-start;
+  }
+  .stop-x { color: #d4838c; flex-shrink: 0; font-size: 1rem; margin-top: 1px; }
+
+  /* ── HORIZONS ── */
+  .horizon-text {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--text-soft);
+    max-width: 680px;
+  }
+  .horizon-text p { margin-bottom: 1.25rem; }
+  .horizon-text p:last-child { margin-bottom: 0; }
+  .horizon-scene {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.975rem;
+    color: var(--gold-soft);
+    border-left: 3px solid var(--gold);
+    padding-left: 1.25rem;
+    margin-bottom: 1.375rem;
+    line-height: 1.75;
+  }
+
+  /* ── QUOTES ── */
+  .quotes { display: flex; flex-direction: column; gap: 1rem; }
+  .quote-card {
+    background: var(--bg-3);
+    border: var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+  }
+  .quote-text {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.075rem;
+    color: var(--text);
+    line-height: 1.75;
+    margin-bottom: 0.875rem;
+  }
+  .quote-attr {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── MANTRA ── */
+  .mantra {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: var(--bg-3);
+    border: var(--border-hi);
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .mantra::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .mantra::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .mantra-line {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.3rem;
+    line-height: 2.2;
+    color: var(--text-soft);
+  }
+  .mantra-line:first-child { color: var(--gold); }
+  .mantra-line:nth-child(2) { color: var(--gold-soft); }
+
+  /* ── READS ── */
+  .reads-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .read-item {
+    background: var(--bg-2);
+    border: var(--border);
+    border-radius: 10px;
+    padding: 1.125rem;
+  }
+  .read-type {
+    font-size: 0.6rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-bottom: 0.25rem;
+  }
+  .read-title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.15rem;
+  }
+  .read-author {
+    font-size: 0.775rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+  .read-why {
+    font-size: 0.775rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  /* ── CLOSING ── */
+  .closing {
+    text-align: center;
+    padding: 4.5rem 2rem;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .closing-title {
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    font-style: italic;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+  }
+  .closing-body {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.9;
+    margin-bottom: 2.25rem;
+  }
+  .next-steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.75rem;
+    text-align: left;
+    margin-bottom: 2.5rem;
+  }
+  .step {
+    background: var(--bg-2);
+    border: var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+  }
+  .step-when {
+    font-size: 0.6rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+  .step-what {
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+  .compass {
+    font-size: 0.775rem;
+    color: var(--text-muted);
+    font-style: italic;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .circles-grid, .overlap-grid, .biz-grid, .pillars-grid, .ai-grid,
+    .arch-grid, .energy-grid, .reads-grid, .action-grid, .next-steps { grid-template-columns: 1fr; }
+    .hero { padding: 3rem 1.5rem 2.5rem; }
+    .section-inner { padding: 0 1.5rem; }
+    .nav { padding: 0 1.5rem; }
+    .path-header { flex-direction: column; }
+    .orbit-row { flex-direction: column; gap: 0.4rem; }
+    .niche-row { flex-direction: column; gap: 0.5rem; }
+  }
+
+  @media print {
+    .nav { display: none; }
+    body { background: #050505 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <span class="nav-brand">Tom Cooke · Ikigai</span>
+  <span class="nav-date">June 2026</span>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow">🌸 &nbsp; Your reason for being</p>
+  <p class="hero-sentence">"I unlock the trapped potential inside driven business owners · so they build success that feels as good on the inside as it looks on the outside · in a way that is real, deep, and lasts."</p>
+  <div class="hero-divider"></div>
+  <p class="hero-meta">Tom Cooke · Mindspace Coaching · Discovered 12 June 2026</p>
+</div>
+
+<!-- SECTION 2: THE LETTER -->
+<div class="section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Section 2</p>
+    <h2 class="section-title">A letter to Tom</h2>
+    <div class="letter-body">
+      <p>You are someone who has been building things your whole life. Not just Warhammer models and Airfix planes — you have been building people. Watching them come alive. Finding the glow in their face when the confidence rises. You have been doing this since you were a kid showing your mum and dad the finished paintwork and reading their reaction. The product was never the model. The product was always the moment someone saw what was possible.</p>
+      <p>What your 16 answers reveal is a person wired for transformation at depth. You used the word "free" more than almost any other — free your life force, freedom on the bike, freedom to travel, freedom from the ceiling you sense you have not yet broken through. The thread is not coincidence. You are not just coaching people toward better businesses. You are guiding them back to themselves. Back to the green zone. Back to the gold. You have lived the red zone, the crash after the seminar high, the hopeful marketing, the money that did not come fast enough. And rather than making you cynical, it made you careful. It made you the person who checks whether someone is in debt before selling them another programme. That is rare. That is the mark of someone who genuinely chose this work.</p>
+      <p>Here is the question that sits with you: you know exactly what you are here to do, you have known for years — so what is the one internal block still keeping the pipeline thin and the price point low? You cleared your blocks around love and Elena arrived. You cleared your blocks around money and it started moving. The processing works. You have proof. So what remains? That is not a rhetorical question. That is your next session.</p>
+      <blockquote class="letter-closing">"The comeback kid does not wait to be invited. He builds the stage, walks on, and starts talking."</blockquote>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 3: ARCHETYPE -->
+<div class="section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Section 3</p>
+    <h2 class="section-title">Your archetype</h2>
+    <div class="archetype-hero">
+      <p class="archetype-name">The Depth Striker</p>
+      <p class="archetype-tagline">Goes where other coaches won't — straight to the root, fast, and with feeling</p>
+      <div class="arch-grid">
+        <div class="arch-item">
+          <p class="arch-label">Superpower</p>
+          <p class="arch-value">Reading people beyond their words and creating transformation at a depth and speed that surprises even the client</p>
+        </div>
+        <div class="arch-item">
+          <p class="arch-label">Kryptonite</p>
+          <p class="arch-value">Underselling the depth of the work — staying below the price point and the platform that matches the actual value being delivered</p>
+        </div>
+        <div class="arch-item">
+          <p class="arch-label">Known examples</p>
+          <p class="arch-value">Tony Robbins in his early years · Gabor Maté · Blair Singer</p>
+        </div>
+        <div class="arch-item">
+          <p class="arch-label">Your version</p>
+          <p class="arch-value">The Depth Striker with a backpack and a laptop — doing the deep work from Bali to Birmingham, stage to sofa</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 4: FOUR CIRCLES -->
+<div class="section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Section 4</p>
+    <h2 class="section-title">The four circles</h2>
+    <div class="circles-grid">
+      <div class="circle-card love">
+        <p class="circle-label">What you love</p>
+        <ul class="circle-items">
+          <li>Coaching one-to-one and watching confidence rise</li>
+          <li>Facilitating rooms — time disappears</li>
+          <li>Building and creating: programmes, visions, models</li>
+          <li>Travelling with family and chasing freedom</li>
+          <li>Teaching Knowledgism and processing</li>
+          <li>Speaking on stage — feeling at home</li>
+          <li>Writing content that gives real value</li>
+        </ul>
+      </div>
+      <div class="circle-card good">
+        <p class="circle-label">What you're good at</p>
+        <ul class="circle-items">
+          <li>Reading people beyond their words</li>
+          <li>Making strangers relax in the opening moments</li>
+          <li>Clearing trauma and shifting mood — fast</li>
+          <li>Facilitation by presence, not by script</li>
+          <li>Connecting people: Blair, Mac, Ceil</li>
+          <li>Resilience — Kilimanjaro, the comeback</li>
+          <li>Making complex inner work feel accessible</li>
+        </ul>
+      </div>
+      <div class="circle-card needs">
+        <p class="circle-label">What the world needs</p>
+        <ul class="circle-items">
+          <li>Root-cause inner work — not more tactics</li>
+          <li>Coaches with integrity who walk their talk</li>
+          <li>Support after the seminar high fades</li>
+          <li>A guide for successful-but-hollow business owners</li>
+          <li>Knowledgism made accessible at scale</li>
+          <li>Someone who checks your debt before selling</li>
+        </ul>
+      </div>
+      <div class="circle-card paid">
+        <p class="circle-label">What you can be paid for</p>
+        <ul class="circle-items">
+          <li>Premium 1:1 coaching and processing packages</li>
+          <li>Retreats and workshops for business owners</li>
+          <li>Biweekly group mindset and processing sessions</li>
+          <li>Speaking and facilitation training</li>
+          <li>Commission on Mac's programmes</li>
+          <li>Five-figure transformation engagements</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 5: OVERLAPS -->
+<div class="section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Section 5</p>
+    <h2 class="section-title">Pattern overlaps</h2>
+    <div class="overlap-grid">
+      <div class="overlap-card">
+        <p class="overlap-tag">Love ∩ Good at</p>
+        <p class="overlap-title">Passion — The Presence</p>
+        <p class="overlap-desc">You love the moment of human transformation AND you are uniquely skilled at creating it. The coaching call where someone glows. The room that falls silent when something clicks. This is where you are most alive — and it shows.</p>
+      </div>
+      <div class="overlap-card">
+        <p class="overlap-tag">Love ∩ World needs</p>
+        <p class="overlap-title">Mission — The Root Fixer</p>
+        <p class="overlap-desc">You love doing the deep work AND the world desperately needs someone to do it honestly. The industry is broken with surface-level fixes. Your mission is to go where others won't — to the root — and bring people back from it changed.</p>
+      </div>
+      <div class="overlap-card">
+        <p class="overlap-tag">World needs ∩ Paid for</p>
+        <p class="overlap-title">Vocation — The Business Owner's Mirror</p>
+        <p class="overlap-desc">The market has money and spends it on external fixes. The world needs internal transformation. You sit at the intersection — able to speak the language of business while delivering the inner work. That is a rare and commercially powerful position.</p>
+      </div>
+      <div class="overlap-card">
+        <p class="overlap-tag">Good at ∩ Paid for</p>
+        <p class="overlap-title">Profession — The Stage Asset</p>
+        <p class="overlap-desc">You are world-class on stage and in facilitation AND people will pay for it. Blair Singer called you an asset. Mac relies on you. Your profession is performing at that level and pricing accordingly.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 6: NICHE -->
+<div class="section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Section 6</p>
+    <h2 class="section-title">Your niche</h2>
+    <div class="niche-box">
+      <div class="niche-row">
+        <span class="niche-badge">Who</span>
+        <p class="niche-text">Successful business owners — earning well, outwardly thriving — who are quietly miserable, running on empty, and have tried every external fix without lasting result</p>
+      </div>
+      <div class="niche-row">
+        <span class="niche-badge">Problem</span>
+        <p class="niche-text">Their success is built on an unstable internal foundation — trapped life force from past trauma, grief, and belief ceilings — and no coach has ever gone deep enough to actually clear it</p>
+      </div>
+      <div class="niche-row">
+        <span class="niche-badge">Differentiator</span>
+        <p class="niche-text">Only Tom combines Knowledgism processing, lived business experience, and world-class facilitation to deliver transformation at depth — fast, real, and with a revenue-growth guarantee behind it</p>
+      </div>
+      <hr class="niche-divider">
+      <p class="niche-phrase-label">Test phrase — say this at dinner</p>
+      <p class="niche-phrase">"I work with business owners who are making good money but still feel like something's missing — and I help them figure out what's actually blocking them, not just what looks like it is."</p>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 7: ONE THING -->
+<div class="section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Section 7</p>
+    <h2 class="section-title">The one thing — your 90-day focus</h2>
+    <div class="one-thing-box">
+      <p class="one-thing-headline">Get in front of rooms where successful-but-stuck business owners can experience you live — and make an offer from the stage</p>
+      <p class="one-thing-why">Every client you have ever signed has come through being seen in person. Networking, events, referrals from people who watched you work. The August event is not a lucky break — it is your model working exactly as it should. The highest-leverage move for the next 90 days is not fixing your LinkedIn DMs or rebuilding your funnel. It is stacking your calendar with more stages, more rooms, more facilitation days — and having a clear, confident five-figure offer ready when the right person says "tell me more."</p>
+      <div class="action-grid">
+        <div class="action-item">
+          <p class="action-when">Today</p>
+          <p class="action-what">Write down your five-figure offer in one paragraph — what it includes, who it is for, what result it delivers, and what it costs</p>
+        </div>
+        <div class="action-item">
+          <p class="action-when">This week</p>
+          <p class="action-what">Reach out to three event organisers or networking groups and offer to speak or facilitate — no fee, just the room</p>
+        </div>
+        <div class="action-item">
+          <p class="action-when">This month</p>
+          <p class="action-what">Deliver one talk or workshop and make the offer from the stage — test the price point, get the first yes</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 8: BIZ CHANGES -->
+<div class="section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Section 8</p>
+    <h2 class="section-title">How this changes your business</h2>
+    <div class="biz-grid">
+      <div class="biz-card">
+        <p class="biz-title">Marketing changes</p>
+        <p class="biz-text">Stop: hopeful social media posts aimed at no-one. Start: positioning yourself as the person who goes deepest with successful business owners. Every piece of content proves your methodology works — use your own story as the case study.</p>
+      </div>
+      <div class="biz-card">
+        <p class="biz-title">Sales changes</p>
+        <p class="biz-text">Stop: pitching to anyone who might need mindset help. Start: qualifying for the successful-but-hollow business owner specifically. You are not for everyone — you are for the person who has tried everything external and knows something deeper is missing.</p>
+      </div>
+      <div class="biz-card">
+        <p class="biz-title">Offer and pricing changes</p>
+        <p class="biz-text">Stop: charging £125 an hour for work that produces five-figure transformations. Start: building a tiered model — £100/month group entry point, £3–5k workshop and retreat tier, £10k+ deep transformation package for the right client.</p>
+      </div>
+      <div class="biz-card">
+        <p class="biz-title">What to say no to</p>
+        <p class="biz-text">No to: clients who want tactics without inner work. No to: underpriced hourly contracts. No to: selling programmes to people visibly in debt. No to: any platform or offer that pulls you away from rooms and stages.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 9: PILLARS -->
+<div class="section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Section 9</p>
+    <h2 class="section-title">Your three content pillars</h2>
+    <div class="pillars-grid">
+      <div class="pillar">
+        <p class="pillar-num">Pillar 1</p>
+        <p class="pillar-name">The root cause</p>
+        <ul class="pillar-posts">
+          <li>Why working harder is not the answer — and what is</li>
+          <li>The seminar high is real. The crash is real. Here is what nobody tells you next</li>
+          <li>I cleared my blocks around love and then I met Elena. Here is what I mean by that</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <p class="pillar-num">Pillar 2</p>
+        <p class="pillar-name">The comeback story</p>
+        <ul class="pillar-posts">
+          <li>I got ill on day two of Kilimanjaro and kept going anyway — this is what that taught me</li>
+          <li>Why the business owners most in pain are often the most successful ones in the room</li>
+          <li>The nickname was "comeback kid." Here is what I had to come back from</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <p class="pillar-num">Pillar 3</p>
+        <p class="pillar-name">The deep work</p>
+        <ul class="pillar-posts">
+          <li>What is life force — and why yours might be trapped right now</li>
+          <li>From red zone to gold zone: how Knowledgism changed my business and my relationships</li>
+          <li>One to two hours to clear something that took years to build. Here is how</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 10: PATHS -->
+<div class="section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Section 10</p>
+    <h2 class="section-title">Three monetisation paths</h2>
+    <div class="path">
+      <div class="path-header">
+        <p class="path-title">Path 1 — Highest probability: The stage-to-client pipeline</p>
+        <span class="path-revenue">£60–100k/yr</span>
+      </div>
+      <p class="path-desc">Speak at 2–3 events per month. Deliver a talk that demonstrates the processing work live. Make a clear offer at the end. Convert 1–2 per room at £3–5k. This is already working — you got clients from events before. Stack the rooms and refine the offer.</p>
+      <ul class="path-actions">
+        <li>Identify 10 events or networking groups to approach this month</li>
+        <li>Build a signature talk around the root-cause framework — 30 minutes, one live demo</li>
+        <li>Create a clear three-tier offer: group, workshop, 1:1 deep package</li>
+      </ul>
+    </div>
+    <div class="path">
+      <div class="path-header">
+        <p class="path-title">Path 2 — Highest ceiling: The retreat and processing intensives</p>
+        <span class="path-revenue">£150–300k/yr</span>
+      </div>
+      <p class="path-desc">Two or three day retreats for 8–12 business owners at £2–3k per head. Combine Knowledgism processing, mindset work, and facilitation. Location: Leeds, UK cities, eventually Bali. This is your Ikigai in a room — and the word of mouth from a well-run retreat is your best marketing asset.</p>
+      <ul class="path-actions">
+        <li>Plan and price a pilot one-day intensive for 6 people this quarter</li>
+        <li>Partner with Mac or Blair to co-host the first full retreat</li>
+        <li>Document the transformation — video testimonials, before and after stories</li>
+      </ul>
+    </div>
+    <div class="path">
+      <div class="path-header">
+        <p class="path-title">Path 3 — Most aligned with values: The biweekly transformation group</p>
+        <span class="path-revenue">£24–60k/yr recurring</span>
+      </div>
+      <p class="path-desc">A biweekly group for 20–40 business owners at £100–300/month. Processing, mindset, accountability, community. Recurring revenue that gives you stability and freedom while you build the premium tier above it. This is the model that lets you work from Bali without losing income.</p>
+      <ul class="path-actions">
+        <li>Launch a founding members cohort of 10 at £100/month — fill it from your existing network</li>
+        <li>Run sessions live on Zoom — record and repurpose as content</li>
+        <li>Raise the price as the group fills and results accumulate</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 11: AI EMPLOYEES -->
+<div class="section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Section 11</p>
+    <h2 class="section-title">Your top 3 AI employees</h2>
+    <div class="ai-grid">
+      <div class="ai-emp">
+        <p class="ai-rank">Employee 1</p>
+        <p class="ai-name">The Content Engine</p>
+        <p class="ai-outcome">Turns your stories, your session insights, and your processing frameworks into daily LinkedIn and Instagram content — in your voice, at scale</p>
+        <p class="ai-why">You love writing content but struggle with consistency. This employee makes sure your three content pillars show up every week without draining you.</p>
+      </div>
+      <div class="ai-emp">
+        <p class="ai-rank">Employee 2</p>
+        <p class="ai-name">The Outreach Strategist</p>
+        <p class="ai-outcome">Identifies and drafts warm, human DM conversations with successful business owners — soft openers, follow-ups, and event invitations that sound like Tom, not a bot</p>
+        <p class="ai-why">Your pipeline is the biggest constraint right now. This employee builds it systematically while you stay focused on delivery.</p>
+      </div>
+      <div class="ai-emp">
+        <p class="ai-rank">Employee 3</p>
+        <p class="ai-name">The Programme Architect</p>
+        <p class="ai-outcome">Helps Tom design, structure, and document his retreat curriculum, group programme framework, and five-figure offer — so the IP is captured and scalable</p>
+        <p class="ai-why">You can map out a programme in your head in an afternoon — this employee gets it out of your head and into a format clients can buy and refer.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 12: ORBIT -->
+<div class="section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Section 12</p>
+    <h2 class="section-title">Your 5-person orbit</h2>
+    <div class="orbit">
+      <div class="orbit-row">
+        <p class="orbit-role">The mentor</p>
+        <p class="orbit-desc">Someone 5–10 years ahead who has built the location-independent, stage-based coaching business you are building. Mac and Blair are in your orbit already — go deeper with them and be explicit about where you want to go.</p>
+      </div>
+      <div class="orbit-row">
+        <p class="orbit-role">The peer</p>
+        <p class="orbit-desc">A coach at the same level who is also doing inner-work-led transformation with business owners. Someone you can debrief sessions with, share referrals with, and co-create retreats alongside. This person does not exist in your orbit yet — find them.</p>
+      </div>
+      <div class="orbit-row">
+        <p class="orbit-role">The hire</p>
+        <p class="orbit-desc">A part-time marketing and outreach person — or a strong AI Employee — who handles the pipeline while Tom handles the delivery. Your energy is too valuable to spend on cold outreach. This is the first thing you outsource.</p>
+      </div>
+      <div class="orbit-row">
+        <p class="orbit-role">The partner</p>
+        <p class="orbit-desc">Elena — who already is this. Someone who holds the vision with you, understands the freedom goal, and keeps you grounded when the inner ceiling creeps back. Invest in that relationship as deliberately as you invest in the business.</p>
+      </div>
+      <div class="orbit-row">
+        <p class="orbit-role">The audience</p>
+        <p class="orbit-desc">Successful business owners — 35–55, good revenue, outwardly winning, privately struggling. They are in networking rooms, at business events, on LinkedIn. They respond to honesty, depth, and someone who has clearly done the work themselves.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 13: ENERGY MAP -->
+<div class="section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Section 13</p>
+    <h2 class="section-title">Your energy map</h2>
+    <div class="energy-grid">
+      <div class="energy-card feeds">
+        <p class="energy-label">What feeds you</p>
+        <ul class="energy-items">
+          <li>Being in a room with people — live, facilitated, present</li>
+          <li>The moment someone's face changes — the glow, the confidence rising</li>
+          <li>Creating: programmes, visions, content, Warhammer models</li>
+        </ul>
+      </div>
+      <div class="energy-card drains">
+        <p class="energy-label">What drains you</p>
+        <ul class="energy-items">
+          <li>Cold outreach into a void — hopeful marketing with no signal back</li>
+          <li>Operating below your value — £125 an hour for five-figure-quality work</li>
+          <li>Being invisible: doing great work that nobody outside the room sees</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 14: STOP DOING -->
+<div class="section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Section 14</p>
+    <h2 class="section-title">What to stop doing</h2>
+    <ul class="stop-list">
+      <li><span class="stop-x">✕</span>Posting content on LinkedIn and Instagram without a clear call to action or a specific ideal client in mind — random content for nobody converts nobody</li>
+      <li><span class="stop-x">✕</span>Accepting £125 an hour for one-to-one work that delivers life-changing transformation — this price communicates the wrong value and attracts the wrong client</li>
+      <li><span class="stop-x">✕</span>Waiting for referrals and hoping events produce leads — the pipeline needs to be built intentionally, not waited for</li>
+      <li><span class="stop-x">✕</span>Trying to crack cold online DMs as a primary channel — your model works in rooms, not inboxes, and forcing the wrong channel costs time and confidence</li>
+      <li><span class="stop-x">✕</span>Putting the business model question on the shelf — "I don't know what my business model is" is the most expensive sentence in your vocabulary right now, and this document is the answer</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SECTION 15: 12-MONTH HORIZON -->
+<div class="section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Section 15</p>
+    <h2 class="section-title">The 12-month horizon</h2>
+    <div class="horizon-text">
+      <p class="horizon-scene">It is a Tuesday morning in June 2027. You are in Leeds. Your daughter is eight months old and she slept through the night for the first time last week.</p>
+      <p>You wake at 7am, not because you have to, but because you want to. You have a one-to-one processing session at 9am with a founder who came to you through a talk you gave in Manchester three months ago. He was running a seven-figure business and barely sleeping. By session four, his wife told him he seemed like a different person. He has referred two colleagues, both now clients.</p>
+      <p>At 11am you jump on your biweekly group call — 28 business owners from across the UK, each paying £200 a month. The energy in the room is extraordinary. You facilitate for 90 minutes and someone in the chat writes "this changed how I see everything this morning." You screenshot it. That is your content for tomorrow.</p>
+      <p>In the afternoon you spend two hours with Elena planning the Bali retreat you are running in October — twelve seats at £3,500 each. Eight are already sold. Your total monthly revenue is sitting comfortably above £12,000, and for the first time in your business, it is consistent. The Aston Martin is still a couple of years away. But you can feel it getting closer.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 16: 5-YEAR HORIZON -->
+<div class="section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Section 16</p>
+    <h2 class="section-title">The 5-year horizon</h2>
+    <div class="horizon-text">
+      <p>By 2031, Tom Cooke is known as the person who brought Knowledgism to the business world — not as an obscure spiritual framework, but as a practical, rigorous, results-backed methodology for human performance. His retreats run twice a year in Bali and Scotland. His group programme has a waiting list. He has spoken on stages alongside Blair Singer and has been invited to three continents.</p>
+      <p>The ripple effect he described in his answers is real. He has worked with over 300 business owners. Their teams are different. Their families are different. Some of them are now training in processing themselves. The work is spreading. He did not just build a coaching business — he built a movement with a methodology at its centre. And on a Sunday afternoon in Leeds, or Bali, or New Zealand, he is painting a Warhammer model with his daughter next to him, completely at peace.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 17: PULL QUOTES -->
+<div class="section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Section 17</p>
+    <h2 class="section-title">Pull quotes — your words, ready to post</h2>
+    <div class="quotes">
+      <div class="quote-card">
+        <p class="quote-text">"I cleared my blocks around love and then I found my partner. I cleared my blocks around money and the business started moving. The processing works. I have proof."</p>
+        <p class="quote-attr">— Tom Cooke, June 2026</p>
+      </div>
+      <div class="quote-card">
+        <p class="quote-text">"A person selling training or personal development has a duty to check how heavily that person is in debt. Piling on more debt to do courses is not the answer. We are supposed to protect people, not make them feel stressed."</p>
+        <p class="quote-attr">— Tom Cooke, June 2026</p>
+      </div>
+      <div class="quote-card">
+        <p class="quote-text">"I could see they just weren't getting it. And I thought — they're hungry. I said, are you guys hungry? And they went, yes. That is still an example of how I can pick it up in people."</p>
+        <p class="quote-attr">— Tom Cooke, June 2026</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 18: MANTRA -->
+<div class="section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Section 18</p>
+    <h2 class="section-title">Your daily mantra</h2>
+    <div class="mantra">
+      <p class="mantra-line">I go deep. I go fast. I go first.</p>
+      <p class="mantra-line">I am the proof that the work works.</p>
+      <p class="mantra-line">I build the stage, walk on, and start talking.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 19: READS -->
+<div class="section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Section 19</p>
+    <h2 class="section-title">Curated books and podcasts</h2>
+    <div class="reads-grid">
+      <div class="read-item">
+        <p class="read-type">Book</p>
+        <p class="read-title">The Body Keeps the Score</p>
+        <p class="read-author">Bessel van der Kolk</p>
+        <p class="read-why">Deepens your understanding of why trapped trauma manifests in behaviour and performance — gives you language to explain the Knowledgism root-cause work to sceptical business owners</p>
+      </div>
+      <div class="read-item">
+        <p class="read-type">Book</p>
+        <p class="read-title">$100M Offers</p>
+        <p class="read-author">Alex Hormozi</p>
+        <p class="read-why">You already follow Leila Hormozi's podcast — this is the offer-building companion. Gives you the framework to package your processing work into a premium, irresistible five-figure offer</p>
+      </div>
+      <div class="read-item">
+        <p class="read-type">Book</p>
+        <p class="read-title">The Prosperous Coach</p>
+        <p class="read-author">Steve Chandler and Rich Litvin</p>
+        <p class="read-why">Written for exactly where you are — a world-class coach with an underdeveloped pipeline. Their model of deep client creation through conversations maps directly to how you naturally work</p>
+      </div>
+      <div class="read-item">
+        <p class="read-type">Podcast</p>
+        <p class="read-title">The School of Greatness</p>
+        <p class="read-author">Lewis Howes</p>
+        <p class="read-why">Lewis built a personal brand around vulnerability, resilience, and inner work in a business context — the exact lane you are entering. Study how he frames the deep work for a mainstream audience</p>
+      </div>
+      <div class="read-item">
+        <p class="read-type">Podcast</p>
+        <p class="read-title">Impact Theory</p>
+        <p class="read-author">Tom Bilyeu</p>
+        <p class="read-why">Bilyeu interviews the world's top performers on mindset and human potential — gives you ideas for your content pillars and a model for how to position inner work as serious performance science</p>
+      </div>
+      <div class="read-item">
+        <p class="read-type">Podcast</p>
+        <p class="read-title">Diary of a CEO</p>
+        <p class="read-author">Steven Bartlett</p>
+        <p class="read-why">Your ideal clients listen to this. Understanding what resonates with successful-but-hollow business owners at the content level they already consume helps you meet them where they are</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 20: CLOSING -->
+<div class="section">
+  <div class="closing">
+    <p class="section-eyebrow" style="text-align:center; margin-bottom:1rem;">Section 20</p>
+    <p class="closing-title">Your Ikigai is your compass.</p>
+    <p class="closing-body">When the pipeline feels thin, return to the stage. When the price feels too high, read The Letter again. When you doubt the depth of the work, remember Elena. Remember Kilimanjaro. Remember the hungry room.<br><br>You already know what you are here to do. Now go do it at the price it deserves.</p>
+    <div class="next-steps">
+      <div class="step">
+        <p class="step-when">Today</p>
+        <p class="step-what">Write your five-figure offer in one paragraph. Name it. Price it. Read it out loud.</p>
+      </div>
+      <div class="step">
+        <p class="step-when">This week</p>
+        <p class="step-what">Reach out to three event organisers to offer a talk or facilitation session. Stack your stage calendar.</p>
+      </div>
+      <div class="step">
+        <p class="step-when">This month</p>
+        <p class="step-what">Launch founding members of your biweekly group at £100/month. Fill the first ten seats from your network.</p>
+      </div>
+    </div>
+    <p class="compass">🌸 &nbsp; Tom Cooke · Ikigai · June 2026</p>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand OS — Power Mindset Ltd</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background:#F7F6F3;color:#1a1a1a;min-height:100vh;padding:0}
+.shell{display:flex;min-height:100vh}
+.sidebar{width:220px;flex-shrink:0;background:#1a1a1a;padding:1.5rem 0;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sidebar-brand{padding:0 1.25rem 1.5rem;border-bottom:0.5px solid rgba(255,255,255,0.1)}
+.sidebar-mark{width:32px;height:32px;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#1a1a1a;margin-bottom:8px}
+.sidebar-name{font-size:13px;font-weight:500;color:#fff;line-height:1.3}
+.sidebar-sub{font-size:11px;color:rgba(255,255,255,0.45);margin-top:2px}
+.nav{padding:1rem 0}
+.nav-item{display:block;padding:9px 1.25rem;font-size:13px;color:rgba(255,255,255,0.55);cursor:pointer;border-left:2px solid transparent;transition:all 0.15s;text-decoration:none;background:none;border-top:none;border-right:none;border-bottom:none;width:100%;text-align:left}
+.nav-item:hover{color:#fff;background:rgba(255,255,255,0.06)}
+.nav-item.active{color:#fff;border-left-color:#fff;background:rgba(255,255,255,0.08)}
+.nav-section{padding:1.25rem 1.25rem 0.4rem;font-size:10px;font-weight:500;color:rgba(255,255,255,0.25);text-transform:uppercase;letter-spacing:0.1em}
+.main{flex:1;padding:3rem 3.5rem;max-width:760px}
+.doc{display:none}
+.doc.active{display:block}
+.doc-header{margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:0.5px solid #E0DED8}
+.doc-tag{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:#888;margin-bottom:8px}
+.doc-title{font-size:26px;font-weight:600;color:#1a1a1a;letter-spacing:-0.02em;line-height:1.2;margin-bottom:8px}
+.doc-desc{font-size:14px;color:#666;line-height:1.6}
+h2{font-size:16px;font-weight:500;color:#1a1a1a;margin:2rem 0 0.75rem}
+h3{font-size:14px;font-weight:500;color:#1a1a1a;margin:1.5rem 0 0.5rem}
+p{font-size:14px;color:#444;line-height:1.75;margin-bottom:0.875rem}
+ul,ol{padding-left:1.25rem;margin-bottom:0.875rem}
+li{font-size:14px;color:#444;line-height:1.75;margin-bottom:3px}
+strong{font-weight:500;color:#1a1a1a}
+.divider{height:0.5px;background:#E0DED8;margin:1.75rem 0}
+.pill{display:inline-block;font-size:11px;font-weight:500;padding:3px 10px;border-radius:100px;margin-right:6px;margin-bottom:6px}
+.pill-dark{background:#1a1a1a;color:#fff}
+.pill-light{background:#EFEDE8;color:#555}
+.quote-block{border-left:2px solid #1a1a1a;padding:0.75rem 1rem;margin:1.25rem 0;background:#F7F6F3;border-radius:0 6px 6px 0}
+.quote-block p{margin:0;font-size:14px;font-style:italic;color:#333}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:1.25rem 0}
+.stat{background:#fff;border:0.5px solid #E0DED8;border-radius:8px;padding:1rem;text-align:center}
+.stat-num{font-size:22px;font-weight:600;color:#1a1a1a;line-height:1}
+.stat-label{font-size:11px;color:#888;margin-top:4px}
+.copy-btn{margin-top:2.5rem;padding:9px 18px;font-size:13px;font-family:inherit;background:transparent;border:0.5px solid #D0CEC8;border-radius:6px;cursor:pointer;color:#444;transition:background 0.15s}
+.copy-btn:hover{background:#EFEDE8}
+@media(max-width:640px){.sidebar{display:none}.main{padding:2rem 1.25rem}}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-mark">PM</div>
+      <div class="sidebar-name">Power Mindset Ltd</div>
+      <div class="sidebar-sub">Tom Cooke · Brand OS</div>
+    </div>
+    <nav class="nav">
+      <div class="nav-section">Strategy</div>
+      <button class="nav-item active" onclick="show('icp',this)">Ideal client profile</button>
+      <button class="nav-item" onclick="show('messaging',this)">Messaging house</button>
+      <button class="nav-item" onclick="show('rule1',this)">Rule of 1</button>
+      <button class="nav-item" onclick="show('positioning',this)">Brand positioning</button>
+      <button class="nav-item" onclick="show('inbox',this)">Business inbox</button>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <div class="doc active" id="icp">
+      <div class="doc-header">
+        <div class="doc-tag">Document 1 of 5</div>
+        <div class="doc-title">Ideal client profile</div>
+        <div class="doc-desc">A detailed portrait of the one person Power Mindset Ltd exists to serve.</div>
+      </div>
+
+      <h2>Who she is</h2>
+      <p>Her name is Sarah. She is in her mid-30s to early 40s. She runs a service-based advisory business, whether consulting, coaching, or expert-led services. She is generating six figures or close to it, so money is coming in, but nothing feels stable, certain, or truly under control.</p>
+      <p>She is smart, capable, and driven. People around her probably think she has it all together. She does not feel that way.</p>
+
+      <div class="divider"></div>
+      <h2>Her situation</h2>
+      <p>She built her business on skill and determination but without a clear system or structure underneath it. She takes on clients, does the work, and earns decent money, but she has no real idea where that money comes from, where it goes, or how to reliably make more of it.</p>
+      <p>Her days are chaotic. She is reactive, constantly putting out fires, and her to-do list is a source of guilt rather than direction. She procrastinates on the things that would actually grow her business because deep down she is scared. Scared to be visible. Scared to charge more. Scared that if she puts herself fully out there, people will see through her.</p>
+
+      <div class="divider"></div>
+      <h2>What she tells herself</h2>
+      <p>She says the problem is strategy, systems, or time. The real problem is that she does not feel worthy of the success she wants. Somewhere along the way, someone told her she was not good enough, not capable enough, not deserving enough, and she believed them. That belief now runs quietly in the background of every decision she makes.</p>
+      <p>She knows she could be doing so much more. That knowledge makes the frustration worse, not better. She is not failing, but she is not winning either, and the gap between where she is and where she knows she could be is exhausting.</p>
+
+      <div class="divider"></div>
+      <h2>What she wants</h2>
+      <p>She wants freedom. True freedom: to work when she wants, travel when she wants, and know that money is coming in consistently without everything depending on her grinding every day. She wants peace of mind. She wants to feel proud of what she has built. She wants to help other people but feels she cannot do that properly until she has sorted herself out first.</p>
+
+      <div class="divider"></div>
+      <h2>Key identifiers</h2>
+      <div>
+        <span class="pill pill-dark">Female, 30s–40s</span>
+        <span class="pill pill-dark">Service advisory business</span>
+        <span class="pill pill-dark">Six figures or close</span>
+        <span class="pill pill-light">Technically capable</span>
+        <span class="pill pill-light">Emotionally blocked</span>
+        <span class="pill pill-light">Fears visibility</span>
+        <span class="pill pill-light">Undercharges</span>
+        <span class="pill pill-light">Tried other programmes</span>
+        <span class="pill pill-light">Ready for deep work</span>
+      </div>
+      <button class="copy-btn" onclick="copyDoc('icp-text')">Copy this document</button>
+      <div id="icp-text" style="display:none">IDEAL CLIENT PROFILE — Power Mindset Ltd
+
+Who she is: Mid-30s to early 40s. Service-based advisory business at or near six figures. Smart, capable, driven. Does not feel that way.
+
+Her situation: Built on skill but without structure. Chaotic days. Reactive. Procrastinates on growth tasks due to fear. Scared to be visible, to charge more, to be found out.
+
+What she tells herself: The problem is strategy or time. The real problem is she does not feel worthy of success. Believes she is not good enough, capable enough, deserving enough.
+
+What she wants: Freedom. Consistent income. Peace of mind. To help others, but only once she has sorted herself out first.
+
+Key identifiers: Female 30s–40s, service advisory business, six figures or close, technically capable but emotionally blocked, fears visibility, undercharges, has tried other programmes, ready for deep work.</div>
+    </div>
+
+    <div class="doc" id="messaging">
+      <div class="doc-header">
+        <div class="doc-tag">Document 2 of 5</div>
+        <div class="doc-title">Messaging house</div>
+        <div class="doc-desc">The three core pillars of what Tom promises and proves, anchored by one roof message.</div>
+      </div>
+
+      <div class="quote-block"><p>You already have everything you need to succeed. The only thing in your way is you, and that is exactly what we fix.</p></div>
+
+      <div class="divider"></div>
+      <h2>Pillar 1 — Deep work, not surface fixes</h2>
+      <p>Most coaching gives you strategy and accountability. Tom gives you that too, but he goes further. He works at the level where the real problem lives: the beliefs, the blocks, the past experiences that are quietly running the show. Through processing, he clears what is actually holding you back rather than just managing the symptoms of it.</p>
+      <h3>Proof points</h3>
+      <ul>
+        <li>VA business client grew revenue by 276% after working on confidence and self-belief</li>
+        <li>Client charged four times more for her services after clearing money blocks</li>
+        <li>Client grew over 2,000% by doing the inner work that unlocked outer results</li>
+      </ul>
+
+      <div class="divider"></div>
+      <h2>Pillar 2 — Personalised, close, and bespoke</h2>
+      <p>You are not a number in a group programme. No two calls are the same. Tom listens closely, reads what is really going on, and meets you exactly where you are. The work is built around your life, your history, and your specific blocks, not a generic framework applied to everyone.</p>
+      <h3>Proof points</h3>
+      <ul>
+        <li>Six months of one-to-one coaching, two sessions per month</li>
+        <li>Full WhatsApp support between sessions</li>
+        <li>Processing tailored to specific blocks around selling, visibility, and confidence</li>
+      </ul>
+
+      <div class="divider"></div>
+      <h2>Pillar 3 — From stuck to unstoppable</h2>
+      <p>The transformation is real and measurable. Clients go from procrastinating and second-guessing to taking clear, confident action. From avoiding selling to converting with ease. From feeling like a fraud to feeling certain of their worth and direction.</p>
+      <h3>Proof points</h3>
+      <ul>
+        <li>Speaker client earned $1,000 from a gig they were going to give away for free</li>
+        <li>Property investors grew portfolios and monthly revenue</li>
+        <li>Clients report quieter minds, more peace, and a sense that life is actually working again</li>
+      </ul>
+
+      <div class="divider"></div>
+      <h2>The foundation — Tom's story</h2>
+      <p>Tom has lived mindset. Rugby. American football. A bodybuilding show. Solo travel after a breakup. Hiking Kilimanjaro. Quitting his job just before COVID. Speaking on stages before he felt ready. Every chapter has been a masterclass in what it takes to keep going when everything says stop.</p>
+      <p>He has spent years studying and practising the deep processing work rooted in Knowledgism, based on the work of Alan C. Walter and Ceil Stanford. Not a low-cost diploma. Decades of proven methodology applied with precision.</p>
+      <button class="copy-btn" onclick="copyDoc('messaging-text')">Copy this document</button>
+      <div id="messaging-text" style="display:none">MESSAGING HOUSE — Power Mindset Ltd
+
+Roof message: You already have everything you need to succeed. The only thing in your way is you, and that is exactly what we fix.
+
+Pillar 1 — Deep work, not surface fixes: Tom goes to the level where the real problem lives. Beliefs, blocks, past experiences. Processing clears what is actually holding you back.
+
+Pillar 2 — Personalised, close, and bespoke: One-to-one only. No two calls the same. Built around your life and your specific history.
+
+Pillar 3 — From stuck to unstoppable: Clients go from procrastinating to taking clear action. From avoiding selling to converting with ease. Real, measurable results.
+
+Foundation: Tom has lived mindset across sport, business, travel and life. Trained in deep processing rooted in Knowledgism. Not a generic diploma.</div>
+    </div>
+
+    <div class="doc" id="rule1">
+      <div class="doc-header">
+        <div class="doc-tag">Document 3 of 5</div>
+        <div class="doc-title">Rule of 1</div>
+        <div class="doc-desc">One client, one problem, one solution, one outcome, one idea.</div>
+      </div>
+
+      <h2>One client</h2>
+      <p><strong>Sarah.</strong> Female, mid-30s to early 40s. Service advisory business at or near six figures. Smart, capable, and chronically stuck. Tried other programmes. They did not go deep enough. Ready for the real work now.</p>
+
+      <div class="divider"></div>
+      <h2>One problem</h2>
+      <p><strong>She does not believe she deserves to succeed.</strong></p>
+      <p>Everything else is a symptom. The procrastination, the avoidance, the chaos, the fear of visibility, the undercharging, the messy finances. All of it flows from one root cause: a belief picked up somewhere in the past that she is not good enough, not worthy, not deserving. Until that belief is dealt with at source, no strategy or accountability programme will hold.</p>
+
+      <div class="divider"></div>
+      <h2>One solution</h2>
+      <p><strong>Processing combined with accountability.</strong></p>
+      <p>A series of carefully structured questions run as processes that unlock the specific blocks holding the client back. Not therapy. Not generic coaching. Precise, targeted work that gets underneath the surface quickly and moves people from stuck and reactive to clear, confident, and in motion. Combined with consistent accountability and business focus, it creates transformation that lasts.</p>
+
+      <div class="divider"></div>
+      <h2>One outcome</h2>
+      <p><strong>She becomes the version of herself she already knew was in there.</strong></p>
+      <p>She charges what she is worth. Shows up online without fear. Stops procrastinating. Makes more money, serves more clients, and starts building the freedom she has always wanted.</p>
+
+      <div class="divider"></div>
+      <h2>One big idea</h2>
+      <div class="quote-block"><p>You are not on this planet for a mediocre life. Stop settling.</p></div>
+
+      <div class="divider"></div>
+      <h2>One reason Tom</h2>
+      <p>Tom does not just have the theory. He has lived the practice of mindset in every chapter of his own life. And unlike most business coaches, he can actually get to the root of the problem, not just help you manage around it.</p>
+      <button class="copy-btn" onclick="copyDoc('rule1-text')">Copy this document</button>
+      <div id="rule1-text" style="display:none">RULE OF 1 — Power Mindset Ltd
+
+One client: Sarah. Female, mid-30s to early 40s. Service advisory business at or near six figures. Capable but blocked. Tried other programmes. Ready for the real work.
+
+One problem: She does not believe she deserves to succeed. Everything else is a symptom of this one root cause.
+
+One solution: Processing combined with accountability. Precise, structured questions that unlock specific blocks quickly and create lasting change.
+
+One outcome: She becomes the version of herself she already knew was in there. Charges her worth. Shows up. Makes more money. Builds freedom.
+
+One big idea: You are not on this planet for a mediocre life. Stop settling.
+
+One reason Tom: He has lived the mindset practice in every chapter of his own life. He gets to the root. Others manage around it.</div>
+    </div>
+
+    <div class="doc" id="positioning">
+      <div class="doc-header">
+        <div class="doc-tag">Document 4 of 5</div>
+        <div class="doc-title">Brand positioning</div>
+        <div class="doc-desc">Where Power Mindset Ltd sits in the market and how it stands apart.</div>
+      </div>
+
+      <h2>Positioning statement</h2>
+      <p>For service-based business owners in their 30s and 40s who are frustrated that their income and impact are not matching their potential, Power Mindset Ltd is the one-to-one coaching practice that goes deeper than strategy and accountability to clear the root-level beliefs and blocks that are actually holding them back, using a proven processing methodology backed by decades of results, so that clients do not just perform better in their business but fundamentally become a more powerful version of themselves.</p>
+
+      <div class="divider"></div>
+      <h2>Category</h2>
+      <p>Deep-work business coaching for high-achieving service business owners who are emotionally and psychologically stuck.</p>
+
+      <div class="divider"></div>
+      <h2>What sets Tom apart</h2>
+      <ul>
+        <li>Deep processing methodology rooted in Knowledgism and the work of Alan C. Walter</li>
+        <li>Wholly personalised, one-to-one, bespoke to each client's specific history and blocks</li>
+        <li>Proven results: 276% growth, 4x pricing increases, speaking fees earned, businesses transformed</li>
+        <li>A coach who has lived the mindset journey himself across sport, business, travel, and life</li>
+      </ul>
+
+      <div class="divider"></div>
+      <h2>Brand personality</h2>
+      <p>Safe. Honest. Straight-talking. High integrity. No performance. No look-at-me energy. Warm but direct. The kind of person you open up to quickly because they make you feel seen rather than judged. Helps you find your own answers rather than telling you what to do.</p>
+      <div>
+        <span class="pill pill-dark">Grounded</span>
+        <span class="pill pill-dark">Deep</span>
+        <span class="pill pill-dark">Genuine</span>
+      </div>
+
+      <div class="divider"></div>
+      <h2>Positioning line options</h2>
+      <ol>
+        <li>The coaching that goes where other coaching does not.</li>
+        <li>Most coaches fix the strategy. Tom fixes what is behind it.</li>
+        <li>Stop settling. Become who you already know you can be.</li>
+        <li>Deep work for business owners who are done managing around the real problem.</li>
+        <li>You do not need more information. You need to clear what is stopping you.</li>
+      </ol>
+      <button class="copy-btn" onclick="copyDoc('positioning-text')">Copy this document</button>
+      <div id="positioning-text" style="display:none">BRAND POSITIONING — Power Mindset Ltd
+
+Positioning statement: For service-based business owners in their 30s and 40s who are frustrated that their income and impact are not matching their potential, Power Mindset Ltd is the one-to-one coaching practice that goes deeper than strategy and accountability to clear the root-level beliefs and blocks that are actually holding them back.
+
+Category: Deep-work business coaching for high-achieving service business owners who are emotionally and psychologically stuck.
+
+What sets Tom apart: Deep processing methodology rooted in Knowledgism. Wholly personalised one-to-one. Proven results. A coach who has lived the mindset journey himself.
+
+Brand personality: Grounded. Deep. Genuine. Safe, honest, straight-talking. No performance. No hype.
+
+Positioning lines: 1. The coaching that goes where other coaching does not. 2. Most coaches fix the strategy. Tom fixes what is behind it. 3. Stop settling. Become who you already know you can be.</div>
+    </div>
+
+    <div class="doc" id="inbox">
+      <div class="doc-header">
+        <div class="doc-tag">Document 5 of 5</div>
+        <div class="doc-title">Business inbox</div>
+        <div class="doc-desc">The operating brief for Power Mindset Ltd. Use this to brief any collaborator, VA, or creative.</div>
+      </div>
+
+      <h2>The business in one paragraph</h2>
+      <p>Power Mindset Ltd is a one-to-one coaching and transformation practice run by Tom Cooke, based in Leeds, UK. Tom works with service-based business owners, primarily women in their 30s and 40s, who are generating income but feel frustrated, stuck, and unable to reach the potential they know they have. He uses a deep processing methodology rooted in Knowledgism to clear the root-level beliefs and blocks holding his clients back, combined with accountability, goal setting, and business focus. The result is a fundamental shift in how clients see themselves, what they believe is possible, and how powerfully they show up in their work and lives.</p>
+
+      <div class="divider"></div>
+      <h2>The offer</h2>
+      <div class="stat-row">
+        <div class="stat"><div class="stat-num">6</div><div class="stat-label">Months duration</div></div>
+        <div class="stat"><div class="stat-num">2</div><div class="stat-label">Sessions per month</div></div>
+        <div class="stat"><div class="stat-num">£5k</div><div class="stat-label">Full programme</div></div>
+        <div class="stat"><div class="stat-num">£1k</div><div class="stat-label">Per month</div></div>
+      </div>
+      <p>Six months one-to-one coaching. Two sessions per month. Full WhatsApp support. Goal setting, planning, sales dashboards, accountability. Processing sessions to unlock blocks around selling, visibility, confidence, and money. Revenue-growth guarantee included.</p>
+
+      <div class="divider"></div>
+      <h2>Content pillars</h2>
+      <ul>
+        <li>Processing and Knowledgism: what it is, how it works, why it is different</li>
+        <li>Mindset and confidence: overcoming fear, building self-belief, clearing blocks</li>
+        <li>Selling and visibility: the inner game of putting yourself out there and charging your worth</li>
+        <li>Personal development and resilience: Tom's own story and lived experience</li>
+        <li>Business results and transformation: client stories, outcomes, proof</li>
+      </ul>
+
+      <div class="divider"></div>
+      <h2>Voice guidelines</h2>
+      <ul>
+        <li>Conversational, calm, warm, and credible</li>
+        <li>British English throughout. No em dashes in any content</li>
+        <li>No hype, no pressure, no motivational-guru energy</li>
+        <li>No staccato one-sentence-per-line formatting</li>
+        <li>Eugene Schwartz style: natural curiosity, deep understanding of the real problem, gradual insight</li>
+      </ul>
+
+      <div class="divider"></div>
+      <h2>What is missing right now</h2>
+      <p>A consistent, systematic way to generate qualified leads online. Client acquisition is currently inconsistent and relies on in-person networking and speaking. The missing piece is an online funnel, content system, and community that brings ideal clients to Tom reliably.</p>
+
+      <div class="divider"></div>
+      <h2>In one sentence</h2>
+      <div class="quote-block"><p>Tom Cooke helps frustrated, capable service business owners clear what is actually holding them back, so they stop settling and start building the life and business they know they are capable of.</p></div>
+      <button class="copy-btn" onclick="copyDoc('inbox-text')">Copy this document</button>
+      <div id="inbox-text" style="display:none">BUSINESS INBOX — Power Mindset Ltd
+
+Business: Power Mindset Ltd | Founder: Tom Cooke | Location: Leeds, UK
+
+One sentence: Tom Cooke helps frustrated, capable service business owners clear what is actually holding them back, so they stop settling and start building the life and business they know they are capable of.
+
+Offer: Six months one-to-one coaching, two sessions per month, full WhatsApp support, processing sessions, accountability. £5,000 or £1,000/month. Revenue-growth guarantee included.
+
+Client: Female, mid-30s to early 40s. Service advisory business at or near six figures. Capable but emotionally blocked. Tried other programmes. Ready for deep work.
+
+Content pillars: 1. Processing and Knowledgism. 2. Mindset and confidence. 3. Selling and visibility. 4. Personal development and resilience. 5. Business results and transformation.
+
+Voice: Conversational, calm, warm, credible. British English. No em dashes. No hype. No staccato formatting. Eugene Schwartz style persuasion.
+
+Missing: A consistent online lead generation system. Funnels, content, and community to bring ideal clients reliably rather than relying on events and networking alone.</div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function show(id,btn){
+  document.querySelectorAll('.doc').forEach(d=>d.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function copyDoc(id){
+  const el=document.getElementById(id);
+  const text=el.textContent;
+  navigator.clipboard.writeText(text).then(()=>{
+    const btns=document.querySelectorAll('.copy-btn');
+    btns.forEach(b=>{if(b.getAttribute('onclick').includes(id)){b.textContent='Copied!';setTimeout(()=>{b.textContent='Copy this document'},2000)}});
+  });
+}
+</script>
+</body>
+</html>

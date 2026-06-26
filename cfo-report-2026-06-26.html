@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CFO Weekly Revenue · 26 June 2026 · Purely Personal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#D39D2B; --primary-light:#E2B84B;
+    --black:#0A0A0A; --ink:#15151A; --white:#FFFFFF; --off-white:#F8F7F5;
+    --gray:#E4E3E0; --gray-text:#5b5b62; --gray-light:#F2F1EE;
+    --good:#16A34A; --warn:#D97706; --bad:#DC2626;
+    --r-md:14px; --r-lg:22px; --pill:9999px;
+    --sh:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 78%, #000) 0%, var(--primary) 48%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Rethink Sans',sans-serif;background:radial-gradient(80% 60% at 96% -12%, color-mix(in srgb,var(--primary) 14%, transparent), transparent 60%), radial-gradient(60% 50% at 0% 6%, color-mix(in srgb,var(--primary-light) 10%, transparent), transparent 55%), var(--off-white);background-attachment:fixed;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:840px;margin:0 auto;padding:34px 22px 70px;}
+  .ohead{border-radius:var(--r-md);padding:26px 28px;margin-bottom:22px;color:#fff;background:var(--grad);box-shadow:0 16px 42px color-mix(in srgb,var(--primary) 30%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10);top:-120px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:600;}
+  .ohead h1{font-size:clamp(22px,4vw,30px);font-weight:800;letter-spacing:-.02em;margin:5px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.85;}
+  .cache-notice{background:#fdf1de;border:1px solid #fcd34d;border-radius:var(--r-md);padding:12px 16px;margin-bottom:14px;font-size:13px;color:#92400e;display:flex;gap:10px;align-items:flex-start;}
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-text);font-weight:700;margin:24px 0 12px;}
+  .card{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;}
+  .card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-text);margin-bottom:12px;}
+  .row{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:14px;border-bottom:1px solid var(--gray-light);}
+  .row:last-child{border-bottom:none;}
+  .tagi{font-size:11px;font-weight:700;padding:2px 9px;border-radius:var(--pill);white-space:nowrap;flex-shrink:0;}
+  .t-red{background:#fdecec;color:var(--bad);} .t-amb{background:#fdf1de;color:var(--warn);}
+  .t-grey{background:var(--gray-light);color:var(--gray-text);} .t-grn{background:#e7f6ee;color:var(--good);}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+  .stat{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .stat.red-top::before{background:var(--bad);}
+  .stat.amb-top::before{background:var(--warn);}
+  .stat.grn-top::before{background:var(--good);}
+  .stat .l{font-size:12px;color:var(--gray-text);}
+  .stat .n{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:4px 0 2px;}
+  .stat .n.good{color:var(--good);}
+  .stat .n.bad{color:var(--bad);}
+  .stat .n.amb{color:var(--warn);}
+  .stat .n.gold{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat .sub{font-size:12px;color:var(--gray-text);}
+  .stat .delta{font-size:13px;font-weight:700;margin-top:2px;}
+  .delta.down{color:var(--bad);} .delta.up{color:var(--good);} .delta.flat{color:var(--warn);}
+  .progress-wrap{margin-top:14px;}
+  .progress-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;}
+  .progress-label .pl{font-weight:600;}
+  .progress-bar{height:10px;background:var(--gray-light);border-radius:var(--pill);overflow:hidden;}
+  .progress-fill{height:100%;border-radius:var(--pill);transition:width 1.4s cubic-bezier(.22,1,.36,1);}
+  .flag-card{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);margin-bottom:14px;overflow:hidden;}
+  .flag-card .fhead{padding:14px 18px 10px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;}
+  .flag-card .fbody{padding:0 18px 14px;font-size:13px;color:var(--gray-text);line-height:1.6;}
+  .flag-card .faction{font-size:13px;font-weight:600;color:var(--ink);margin-top:6px;}
+  .flag-card.f-red{border-left:4px solid var(--bad);}
+  .flag-card.f-amb{border-left:4px solid var(--warn);}
+  .flag-card.f-grn{border-left:4px solid var(--good);}
+  .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+  .dot-red{background:var(--bad);} .dot-amb{background:var(--warn);} .dot-grn{background:var(--good);}
+  .pipeline-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--gray-light);font-size:14px;}
+  .pipeline-row:last-child{border-bottom:none;}
+  .pipeline-row .pname{font-weight:600;flex:1;}
+  .pipeline-row .pval{font-weight:700;color:var(--ink);min-width:64px;text-align:right;}
+  .note{background:linear-gradient(135deg, var(--ink) 0%, color-mix(in srgb,var(--primary) 26%, var(--ink)) 100%);color:#fff;border-radius:var(--r-md);padding:18px 22px;font-size:15px;margin-top:6px;box-shadow:0 14px 36px rgba(0,0,0,.16);}
+  .note b{color:var(--primary-light);}
+  footer{text-align:center;padding:30px 22px 10px;color:var(--gray-text);font-size:13px;}
+  footer b{color:var(--ink);}
+  @media(max-width:640px){.grid3,.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="ohead">
+    <div class="k">CFO · Weekly revenue</div>
+    <h1>Massimo paid. Breathing room.</h1>
+    <div class="d">Power Mindset Ltd · Week ending 26 June 2026 · Updated with confirmed payment</div>
+  </div>
+
+  <div class="cache-notice">
+    <span style="font-size:16px;flex-shrink:0">&#9432;</span>
+    <span>Xero's analytics cache is 10 days stale (last refreshed 16 June). The P&L and cash balance below reflect the £2,000 Massimo De Perzio payment you confirmed manually. Numbers will align in Xero once the cache refreshes.</span>
+  </div>
+
+  <!-- HEADLINE STATS -->
+  <div class="grid3">
+    <div class="stat grn-top">
+      <div class="l">This week</div>
+      <div class="n good">£<span class="count" data-to="2000">0</span></div>
+      <div class="delta up">Massimo De Perzio paid</div>
+      <div class="sub" style="margin-top:4px">INV-0097 confirmed received</div>
+    </div>
+    <div class="stat amb-top">
+      <div class="l">June to date</div>
+      <div class="n amb">£<span class="count" data-to="2000">0</span></div>
+      <div class="delta flat">vs £2,575 in May</div>
+      <div class="sub" style="margin-top:4px">78% of last month. 4 days left in June.</div>
+    </div>
+    <div class="stat">
+      <div class="l">Live pipeline</div>
+      <div class="n gold">£<span class="count" data-to="15" data-suffix="k">0</span></div>
+      <div class="delta flat">3 active deals</div>
+      <div class="sub" style="margin-top:4px">Not revenue until paid</div>
+    </div>
+  </div>
+
+  <!-- CASH + NET -->
+  <div class="grid2">
+    <div class="stat grn-top">
+      <div class="l">Cash balance (updated)</div>
+      <div class="n good">£<span class="count" data-to="2622">0</span></div>
+      <div class="delta up">Up from £622</div>
+      <div class="sub" style="margin-top:4px">£622 Xero balance + £2,000 Massimo payment confirmed today.</div>
+    </div>
+    <div class="stat amb-top">
+      <div class="l">June net profit</div>
+      <div class="n amb">-£<span class="count" data-to="1057">0</span></div>
+      <div class="delta flat">Revenue £2,000 / Expenses £3,057</div>
+      <div class="sub" style="margin-top:4px">vs -£1,125 in May. Running close to last month.</div>
+    </div>
+  </div>
+
+  <!-- MONTHLY PROGRESS -->
+  <div class="card" style="margin-bottom:14px">
+    <h4>June run rate vs May</h4>
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span class="pl">June 2026</span>
+        <span style="color:var(--warn);font-weight:700">£2,000 / £2,575 May (78%)</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="pbar" style="width:0%;background:var(--warn)"></div></div>
+    </div>
+    <div style="font-size:13px;color:var(--gray-text);margin-top:10px">£575 behind May with 4 days left in June. One more payment or deposit before 30 June closes the gap. Joel Bailey-Wilson's deposit on signing could do it if the discovery call converts quickly.</div>
+  </div>
+
+  <!-- FLAGS -->
+  <div class="sec">Attention flags · max 3</div>
+
+  <div class="flag-card f-grn">
+    <div class="fhead"><div class="dot dot-grn"></div>FLAG 1 · GREEN · Massimo £2,000 landed<span class="tagi t-grn" style="margin-left:auto">confirmed</span></div>
+    <div class="fbody">
+      INV-0097 paid and logged. Cash position moves from critical (£622) to manageable (£2,622). This week's revenue is confirmed at £2,000.
+      <div class="faction">Action: Mark INV-0097 as paid in Xero if not already done. No further action on this invoice.</div>
+    </div>
+  </div>
+
+  <div class="flag-card f-amb">
+    <div class="fhead"><div class="dot dot-amb"></div>FLAG 2 · AMBER · June is £575 behind May<span class="tagi t-amb" style="margin-left:auto">4 days left</span></div>
+    <div class="fbody">
+      June closes on 30 June. £2,000 confirmed against £2,575 last month. Not a problem unless the gap continues into July. The pipeline is healthy enough to close it if one deal moves.
+      <div class="faction">Action: Reply to Parisha today and book the intro call. Even an agreement before month end would be worth noting.</div>
+    </div>
+  </div>
+
+  <div class="flag-card f-amb">
+    <div class="fhead"><div class="dot dot-amb"></div>FLAG 3 · AMBER · No second invoice raised in June<span class="tagi t-amb" style="margin-left:auto">watch</span></div>
+    <div class="fbody">
+      The only income recorded in June is the Massimo payment. If you have other clients in active programmes, check whether invoices for June have been raised and sent. A missed invoice is silently lost revenue.
+      <div class="faction">Action: Check Xero for any June work delivered but not yet invoiced. Raise and send before 30 June.</div>
+    </div>
+  </div>
+
+  <!-- PIPELINE -->
+  <div class="sec">Pipeline · active deals</div>
+  <div class="card">
+    <h4>3 active deals · £15,000 at list price</h4>
+    <div class="pipeline-row">
+      <span class="pname">Joel Bailey-Wilson · Meta Mortgages</span>
+      <span class="tagi t-grn">Priority 1</span>
+      <span class="pval">£5,000</span>
+    </div>
+    <div style="font-size:12px;color:var(--gray-text);padding:4px 0 8px">Discovery call 14 July at 11am. Proposal accepted. Send Zoom link today if not done. Highest probability close in the pipeline.</div>
+    <div class="pipeline-row">
+      <span class="pname">Parisha · Steven Burton &amp; Co</span>
+      <span class="tagi t-amb">Priority 2</span>
+      <span class="pval">£5,000</span>
+    </div>
+    <div style="font-size:12px;color:var(--gray-text);padding:4px 0 8px">Wants a 1:1. No reply sent yet. Offer two specific time slots this week. Do not wait until July.</div>
+    <div class="pipeline-row">
+      <span class="pname">Brian Quartey · Khen Elite Coaching</span>
+      <span class="tagi t-amb">Priority 2</span>
+      <span class="pval">£5,000</span>
+    </div>
+    <div style="font-size:12px;color:var(--gray-text);padding:4px 0">Coaching call confirmed 17 July at 5pm BST. Send reminder 16 July.</div>
+  </div>
+
+  <!-- EXPENSES -->
+  <div class="sec">Where the money is going · June 2026</div>
+  <div class="card">
+    <h4>Expenses · £3,056.85 this month</h4>
+    <div class="row"><span style="flex:1">Directors' Remuneration</span><span style="font-weight:700">£2,194.00</span><span class="tagi t-grey">72%</span></div>
+    <div class="row"><span style="flex:1">Staff Training</span><span style="font-weight:700">£200.00</span><span class="tagi t-grey">7%</span></div>
+    <div class="row"><span style="flex:1">Accountancy fees</span><span style="font-weight:700">£173.00</span><span class="tagi t-grey">6%</span></div>
+    <div class="row"><span style="flex:1">Subscriptions</span><span style="font-weight:700">£162.23</span><span class="tagi t-amb">+45% vs May</span></div>
+    <div class="row"><span style="flex:1">Advertising &amp; Marketing</span><span style="font-weight:700">£97.25</span><span class="tagi t-grey">3%</span></div>
+    <div class="row"><span style="flex:1">IT Software &amp; Consumables</span><span style="font-weight:700">£73.00</span><span class="tagi t-grey">2%</span></div>
+    <div class="row"><span style="flex:1">Legal, bank, other</span><span style="font-weight:700">£157.37</span><span class="tagi t-grey">5%</span></div>
+    <div style="font-size:13px;color:var(--gray-text);margin-top:10px">Subscriptions are up 45% month on month. Worth a quick review of what renewed in June. Everything else is flat or down.</div>
+  </div>
+
+  <div class="note"><b>Massimo paid. Cash is now £2,622.</b> June closes in 4 days at £2,000, just behind May's £2,575. That gap closes the moment one pipeline deal moves. Joel is confirmed for 14 July. Parisha needs a reply today. Revenue is the move, not cost-cutting. The subscriptions line is worth 10 minutes of your time this week.</div>
+
+  <footer>Profit is an opinion. Cash is a fact. · <b>Built by Daniel Paul · Purely Personal</b></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+window.addEventListener('load',function(){
+  if(!window.gsap)return;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.from('.ohead',{y:26,opacity:0,scale:.98,duration:.7,ease:'power3.out'});
+  gsap.from('.ohead h1',{y:14,opacity:0,duration:.7,delay:.12,ease:'power3.out'});
+  gsap.from('.cache-notice,.stat,.card,.flag-card,.note',{y:20,opacity:0,duration:.55,stagger:.06,ease:'power2.out',scrollTrigger:{trigger:'.doc',start:'top 85%'}});
+
+  gsap.utils.toArray('.count').forEach(function(el){
+    var to=+el.dataset.to, suffix=el.dataset.suffix||'';
+    var o={v:0};
+    gsap.to(o,{v:to,duration:1.4,ease:'power2.out',
+      scrollTrigger:{trigger:el,start:'top 92%'},
+      onUpdate:function(){
+        el.textContent = suffix==='k' ? Math.round(o.v)+suffix : Math.round(o.v).toLocaleString();
+      }
+    });
+  });
+
+  setTimeout(function(){
+    var pb=document.getElementById('pbar');
+    if(pb){gsap.to(pb,{width:'78%',duration:1.4,ease:'power2.out',delay:.4});}
+  },400);
+});
+</script>
+</body>
+</html>

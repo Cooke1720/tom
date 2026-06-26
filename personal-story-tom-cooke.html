@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Story — Tom Cooke</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #050505;
+    --bg-card:  #121212;
+    --bg-warm:  #231A12;
+    --gold:     #D39D2B;
+    --gold-hi:  #DAA733;
+    --gold-soft:#E2B84B;
+    --text:     #F5F5F5;
+    --text-soft:#E8E8E8;
+    --text-muted: rgba(245,245,245,0.42);
+    --rule:     rgba(211,157,43,0.28);
+    --rule-hi:  rgba(211,157,43,0.65);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+    padding: 40px 60px 36px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .header-left {}
+  .doc-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .doc-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    color: var(--text);
+  }
+  .doc-title span { color: var(--gold); }
+  .header-meta {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .meta-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    line-height: 2;
+  }
+  .meta-item strong {
+    color: var(--text-soft);
+    font-weight: 500;
+  }
+
+  /* ── GOLD RULE ── */
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+    border: none;
+    margin: 0;
+  }
+  .gold-rule.center {
+    background: linear-gradient(90deg, transparent 0%, var(--gold) 50%, transparent 100%);
+  }
+
+  /* ── NAV ── */
+  .toc-bar {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 60px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .toc-bar::-webkit-scrollbar { display: none; }
+  .toc-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 16px 20px 14px;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .toc-link:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* ── MAIN LAYOUT ── */
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 80px 60px 120px;
+  }
+
+  /* ── SECTION BLOCK ── */
+  .section {
+    margin-bottom: 80px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border: 1px solid rgba(211,157,43,0.3);
+    border-radius: 2px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  .section-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* ── STORY ENTRY ── */
+  .story-entry {
+    margin-bottom: 64px;
+    padding-bottom: 64px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .story-entry:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  .entry-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-hi);
+    margin-bottom: 12px;
+  }
+  .entry-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 28px;
+  }
+  .entry-body {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--text-soft);
+    line-height: 1.85;
+  }
+  .entry-body p { margin-bottom: 20px; }
+  .entry-body p:last-child { margin-bottom: 0; }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    margin: 32px 0;
+    padding: 28px 32px;
+    background: var(--bg-warm);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 4px 4px 0;
+  }
+  .pull-quote p {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  /* ── HIGHLIGHT TEXT ── */
+  .hl { color: var(--gold-soft); font-weight: 500; }
+
+  /* ── PERSON CARD ── */
+  .person-block {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--gold);
+    border-radius: 4px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+  }
+  .person-block:last-child { margin-bottom: 0; }
+  .person-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  /* ── FRAMEWORK LIST ── */
+  .framework {
+    background: var(--bg-warm);
+    border-radius: 4px;
+    padding: 24px 28px;
+    margin: 24px 0;
+  }
+  .framework-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 14px;
+    align-items: flex-start;
+  }
+  .framework-item:last-child { margin-bottom: 0; }
+  .fi-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    min-width: 100px;
+    padding-top: 2px;
+    letter-spacing: 0.05em;
+  }
+  .fi-value {
+    font-size: 15px;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+
+  /* ── ZONE PILLS ── */
+  .zones {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 24px 0;
+  }
+  .zone-pill {
+    padding: 10px 20px;
+    border-radius: 3px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+  .zone-red { background: rgba(180,40,40,0.15); border: 1px solid rgba(180,40,40,0.3); color: #E07070; }
+  .zone-green { background: rgba(40,140,80,0.12); border: 1px solid rgba(40,140,80,0.3); color: #70C090; }
+  .zone-gold { background: rgba(211,157,43,0.12); border: 1px solid rgba(211,157,43,0.35); color: var(--gold-hi); }
+
+  /* ── CLIENT RESULTS ── */
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .result-card {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 22px 24px;
+  }
+  .result-stat {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .result-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ── VAULT SECTION ── */
+  .vault-entry {
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .vault-entry:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .vault-q {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    align-items: baseline;
+  }
+  .vault-q-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    min-width: 32px;
+    flex-shrink: 0;
+  }
+  .vault-q-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .vault-text {
+    font-size: 15px;
+    color: var(--text-soft);
+    line-height: 1.85;
+    padding-left: 48px;
+  }
+  .vault-text p { margin-bottom: 16px; }
+  .vault-text p:last-child { margin-bottom: 0; }
+
+  /* ── FOOTER ── */
+  .doc-footer {
+    border-top: 1px solid var(--rule);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--gold);
+  }
+  .footer-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+  .footer-doc {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-align: right;
+  }
+
+  @media (max-width: 680px) {
+    .site-header { flex-direction: column; padding: 32px 24px 28px; }
+    .header-meta { text-align: left; }
+    .toc-bar { padding: 0 24px; }
+    .main { padding: 48px 24px 80px; }
+    .doc-footer { flex-direction: column; gap: 20px; padding: 32px 24px; }
+    .footer-doc { text-align: left; }
+    .results-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-left">
+    <div class="doc-eyebrow">Personal Authority Foundation · Power Mindset Ltd</div>
+    <h1 class="doc-title">Personal<br><span>Story Document</span></h1>
+  </div>
+  <div class="header-meta">
+    <div class="meta-item"><strong>Client</strong><br>Tom Cooke</div>
+    <div class="meta-item" style="margin-top:10px"><strong>Date</strong><br>June 2026</div>
+    <div class="meta-item" style="margin-top:10px"><strong>Document</strong><br>01 of 02</div>
+  </div>
+</header>
+<div class="gold-rule"></div>
+
+<!-- NAV -->
+<nav class="toc-bar">
+  <a class="toc-link" href="#s1">Origin &amp; Foundation</a>
+  <a class="toc-link" href="#s2">Character Under Pressure</a>
+  <a class="toc-link" href="#s3">The Work &amp; The Why</a>
+  <a class="toc-link" href="#s4">Worldview &amp; Direction</a>
+  <a class="toc-link" href="#vault">Raw Story Vault</a>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- SECTION 1 -->
+  <section class="section" id="s1">
+    <div class="section-header">
+      <span class="section-num">SECTION 01</span>
+      <h2 class="section-title">Origin &amp; Foundation</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="story-entry">
+      <div class="entry-label">Q1 · The moment that changed everything</div>
+      <h3 class="entry-title">The Contract That Changed Everything</h3>
+      <div class="entry-body">
+        <p>Tom was working full-time as a quantity surveyor when he went travelling alone to New Zealand and Asia for six months. He experienced total freedom — the kind he hadn't known before. Then he came home. Same job, same role, same business, same pay. A new contract of employment landed on his desk. It stated he would be required to work weekends, holidays, and any overtime necessary without additional pay.</p>
+        <p>That was the gut punch.</p>
+        <div class="pull-quote"><p>"I saw for the rest of my life that this was going to be it. I was just going to be working Monday to Friday doing the same thing and never having that freedom again. I felt so trapped and I felt so stuck."</p></div>
+        <p>He'd done everything right. School. Good grades. A well-paying job. He thought he'd made it. But he wasn't helping anyone, wasn't adding value, wasn't making a difference. He wasn't even that good at being a quantity surveyor anyway.</p>
+        <p>That realisation sent him searching — seminars, books, anything about success, money, freedom. That search led him to business. More importantly, it led him to himself.</p>
+        <div class="pull-quote"><p>"We're only here once. We're only on this planet once. There's no second chances. There's no retakes, and I do not want to get to the end of my life and have regrets about all the things I missed out on."</p></div>
+      </div>
+    </div>
+
+    <div class="story-entry">
+      <div class="entry-label">Q2 · The people who shaped him</div>
+      <h3 class="entry-title">The Two Men Who Showed Him a Different Standard</h3>
+      <div class="entry-body">
+        <div class="person-block">
+          <div class="person-name">Mac Attram — Business Mentor</div>
+          <p>The line that stuck: <span class="hl">"Everything you need to succeed is within you and around you."</span></p>
+          <p>What Tom admires is not just what Mac knows, but who he is — someone with high standards who is not about hustle and grind, but about creating a lifestyle of freedom. Being happily married, making lots of money, and having a purpose-led business that makes a difference. Tom is inspired by Mac's authenticity, integrity, and the joy he gets from being around him.</p>
+        </div>
+        <div class="person-block">
+          <div class="person-name">Blair Singer — Speaking &amp; Facilitation Mentor</div>
+          <p>The line that changed how Tom performs on stage: <span class="hl">"The magic and the brilliance is in the audience, not on stage."</span></p>
+          <p>This shifted everything. Tom stopped making his training about himself and started making it entirely about the people in the room. Like Mac, Blair holds extraordinary standards — in health, personal growth, and leadership. Both men share the same value system. Together, they represent the kind of person Tom is building himself to become.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-entry">
+      <div class="entry-label">Q3 · The value running everything</div>
+      <h3 class="entry-title">Resilience — Forged Under Actual Pressure</h3>
+      <div class="entry-body">
+        <p>This wasn't an abstract principle Tom chose. It was forged in him. He failed his first year of A-levels and had to retake. He scraped through into second year. Then he got seriously ill during his spring exams and was hospitalised. He missed them all. When he recovered, he had to sit spring and summer exams simultaneously, in the same amount of time.</p>
+        <p>What he did instead: went to the library every day, showed up early for lessons, changed his attitude, and refused to quit. He made it into university.</p>
+        <div class="pull-quote"><p>"It doesn't matter how much the odds are against me. There is always a way forward, there's always an option, and that has always served me in every situation in my life."</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section class="section" id="s2">
+    <div class="section-header">
+      <span class="section-num">SECTION 02</span>
+      <h2 class="section-title">Character Under Pressure</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="story-entry">
+      <div class="entry-label">Q4 · The hardest chapter</div>
+      <h3 class="entry-title">Debt. The Kind That Follows You Into Every Room.</h3>
+      <div class="entry-body">
+        <p>Tom spent heavily on trainings, courses, and seminars looking for the golden answer. He was chasing success fast and lost control of his spending while the money wasn't coming in fast enough. The result: a CCJ, defaulted loans, a damaged credit score, and four to five years of grinding through what he describes as hot sticky mud.</p>
+        <div class="pull-quote"><p>"Every day felt like nothing was happening and nothing was moving."</p></div>
+        <p>The shame was the hardest part. Embarrassment. Disappointment in himself. Not being able to pay for food. Not being able to pay bills. Letting people down.</p>
+        <div class="pull-quote"><p>"I hated it, and I never want to be in that situation ever again."</p></div>
+        <p>He got through it not by finding a system or a shortcut, but by grinding through the mud, day after day, until the ground became solid again.</p>
+      </div>
+    </div>
+
+    <div class="story-entry">
+      <div class="entry-label">Q5 · The risk that defined him</div>
+      <h3 class="entry-title">No Savings. No Safety Net. Full Time.</h3>
+      <div class="entry-body">
+        <p>Tom's job had become unbearable. A manager he didn't like. A project he'd been moved off. The last thing keeping him going — gone. He hadn't made meaningful money in coaching yet. He had no savings. But he'd reached the edge.</p>
+        <div class="pull-quote"><p>"Fuck it. I'm gonna quit. I can't do this anymore. We're gonna take a risk. I'm gonna take a bet on myself."</p></div>
+        <p>He handed in three months' notice instead of one. His last paycheque was his runway. Then, weeks into going full-time, the world went into lockdown. Covid arrived. Everything shut down. For three months of being a full-time business owner, there was nothing.</p>
+        <p>By the end of the year, he had made <span class="hl">£39,000 in revenue</span> — just below the £40,000 salary he'd walked away from, plus the £6,000 car bonus.</p>
+        <div class="pull-quote"><p>"I managed to stay away from a job and I've managed to stay in my business. I'm grateful that I took that bet on myself."</p></div>
+      </div>
+    </div>
+
+    <div class="story-entry">
+      <div class="entry-label">Q6 · The mistake that built him</div>
+      <h3 class="entry-title">Six Years of Credit Score, and What It Actually Cost</h3>
+      <div class="entry-body">
+        <p>The debt damaged his credit score for six years. Missed opportunities. Slowed growth. A millionaire goal set for age 30 that landed nowhere near on time.</p>
+        <p>The specific lesson: <span class="hl">"I should have invested in a marketing team, but I was buying courses and seminars instead."</span></p>
+        <p>He learned the difference between spending money on information and spending money on growth. He won't make that mistake again.</p>
+        <div class="pull-quote"><p>"There was a lot of shame in that. It's cost me self-respect. It's cost me respect from others... but it has taught me the importance of managing money and being a wise investor."</p></div>
+      </div>
+    </div>
+
+    <div class="story-entry">
+      <div class="entry-label">Q7 · Standing his ground</div>
+      <h3 class="entry-title">£4,000 a Month for a Carrot He Never Got</h3>
+      <div class="entry-body">
+        <p>For three years, Tom worked for a friend in a property training company. The promise: partnership, more money, a real stake. His income barely moved. The environment got darker — negative, toxic, out of integrity. His friend was making promises from stage he couldn't back up.</p>
+        <div class="pull-quote"><p>"I'd rather lose the £4,000 a month I was getting and go back to working on my own dreams and my own vision for life than just be paid £4,000 a month for a carrot to be dangled."</p></div>
+        <p>The moment he left, he felt happy again. Not richer. Not safer. Happy. Free. Life felt like it was back in his control.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section class="section" id="s3">
+    <div class="section-header">
+      <span class="section-num">SECTION 03</span>
+      <h2 class="section-title">The Work &amp; The Why</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="story-entry">
+      <div class="entry-label">Q8 · The moment he knew</div>
+      <h3 class="entry-title">Tears on a Walk. The Morning After His First Workshop.</h3>
+      <div class="entry-body">
+        <p>Tom had run one of his first or second workshops. Both had gone better than he expected. There were real transformations in the room. He'd exceeded his own picture of what he was capable of. The next day, on a walk, it hit him.</p>
+        <div class="pull-quote"><p>"I was just filled with gratitude. I had tears in my eyes. I was out for a walk, thinking about what I'd done and what I'd achieved, and being actually able to stand in front of a room of people and help change lives."</p></div>
+        <p>On stage, he feels at home. Delivering training, he feels at home. That's where his gift lives. That's where he knows he's on the right path.</p>
+        <div class="pull-quote"><p>"The work I do now is meant for me because that's where I feel most at home."</p></div>
+      </div>
+    </div>
+
+    <div class="story-entry">
+      <div class="entry-label">Q10 · What he does differently</div>
+      <h3 class="entry-title">Processing. Life Force. The Three Zones.</h3>
+      <div class="entry-body">
+        <p>Most coaches work on goals, vision, and accountability. Tom goes deeper. At the core of his method is something called processing — a structured series of questions designed and sequenced to restore a person's life force particles. The concept comes from Knowledgism, developed by Alan C. Walter and Ceil Stanford. Tom is trained to Vital Fundamentals Level 5.</p>
+        <p>The working model: every person starts with an enormous reservoir of life force. As life happens — trauma, heartbreak, embarrassing moments, shocks — those particles become trapped. Tom's job is to restore them.</p>
+        <div class="zones">
+          <div class="zone-pill zone-red">RED ZONE · Victim mode, nothing working</div>
+          <div class="zone-pill zone-green">GREEN ZONE · Right time, right place, winning</div>
+          <div class="zone-pill zone-gold">GOLDEN MAGIC ZONE · Invincible, time slows down</div>
+        </div>
+        <div class="pull-quote"><p>"I massively change their mindset at a deep spiritual level, not just a surface positive thinking. There aren't many people doing this."</p></div>
+        <p>He demonstrates it with a real client: <span class="hl">"He wanted help with his marketing. I didn't teach him anything about marketing. I just processed him and cleared out all his confusions, limiting beliefs, and fixed ideas around the topic of marketing. Then he had a clear perception and an accurate knowledge of what marketing actually is."</span></p>
+      </div>
+    </div>
+
+    <div class="story-entry">
+      <div class="entry-label">Q11 · The reframe that changes everything</div>
+      <h3 class="entry-title">Your Results Will Never Exceed Your Self-Concept</h3>
+      <div class="entry-body">
+        <p>Results don't come from effort alone. They come from something deeper.</p>
+        <p>Tom's framework: your results come from your behaviour. Your behaviour comes from your mindset. Your mindset comes from your beliefs. Your beliefs come from your conditioning — parents, school, teachers, television, culture. But at the very core is your self-concept.</p>
+        <div class="framework">
+          <div class="framework-item">
+            <span class="fi-label">Self-Image</span>
+            <span class="fi-value">How do you see yourself?</span>
+          </div>
+          <div class="framework-item">
+            <span class="fi-label">Self-Ideals</span>
+            <span class="fi-value">What standards do you hold yourself to and aspire toward?</span>
+          </div>
+          <div class="framework-item">
+            <span class="fi-label">Self-Esteem</span>
+            <span class="fi-value">How do you feel about yourself?</span>
+          </div>
+        </div>
+        <div class="pull-quote"><p>"It goes beyond just mindset. You've got to work on your self-concept. You've got to grow your self-concept if you want to grow your results, because your results will never exceed what your self-concept is."</p></div>
+        <p>This is what separates Tom's approach from most coaching. He's not adjusting behaviour. He's changing the floor.</p>
+      </div>
+    </div>
+
+    <div class="story-entry">
+      <div class="entry-label">Q13 · The work that made him proud</div>
+      <h3 class="entry-title">Three Kinds of Proud</h3>
+      <div class="entry-body">
+        <div class="results-grid">
+          <div class="result-card">
+            <div class="result-stat">100%+</div>
+            <div class="result-desc">Business growth — Ben, self-employed project manager. Worked through grief and grew his business while changing personally.</div>
+          </div>
+          <div class="result-card">
+            <div class="result-stat">2,000%</div>
+            <div class="result-desc">Webinar growth — client in India. Yoga teacher who hit the golden magic zone. She was just on fire.</div>
+          </div>
+        </div>
+        <div class="pull-quote"><p>"When I'm on stage and the room comes alive, and there are realisations that go off, working on people's personal development, helping them grow, helping them get over fear. I love that work."</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section class="section" id="s4">
+    <div class="section-header">
+      <span class="section-num">SECTION 04</span>
+      <h2 class="section-title">Worldview &amp; Direction</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="story-entry">
+      <div class="entry-label">Q9 · What everyone gets wrong</div>
+      <h3 class="entry-title">They're Solving the Wrong Problem</h3>
+      <div class="entry-body">
+        <p>People keep buying courses. Buying seminars. Thinking the next piece of information will be the thing that finally makes it happen. Tom made this exact mistake. He knows exactly what it costs.</p>
+        <div class="pull-quote"><p>"They don't have the self-belief, they don't have the self-worth, they don't have the self-esteem to apply what they're learning. They spend thousands, they get into debt, they get behind, and that is painful to watch."</p></div>
+        <div class="pull-quote"><p>"They're solving the wrong problem. They think they need more information, but actually what they need is to clear out the trauma, the pain, the heartbreaks, the lost life force that's stopping them from being as effective."</p></div>
+      </div>
+    </div>
+
+    <div class="story-entry">
+      <div class="entry-label">Q12 · When success changed shape</div>
+      <h3 class="entry-title">Financial Freedom AND a Happy Home</h3>
+      <div class="entry-body">
+        <p>Financial freedom is still the target. But it's no longer the whole picture.</p>
+        <div class="pull-quote"><p>"I've also learned that success is finding out what you want and then getting it. Find out what you want and get it. When you get it and it matches what you want, then that's success."</p></div>
+        <div class="pull-quote"><p>"Success is being financially free and then having a happy home as well and being grateful."</p></div>
+      </div>
+    </div>
+
+    <div class="story-entry">
+      <div class="entry-label">Q14 · Where this is all going</div>
+      <h3 class="entry-title">The Coaching Bubble Has Burst. Quality Wins Next.</h3>
+      <div class="entry-body">
+        <p>Tom's read on the industry is clear: AI is creating a human connection crisis. As the noise gets louder and more automated, people are going to crave something real.</p>
+        <div class="pull-quote"><p>"People are going to crave human connection more and more. They're going to crave having somebody by their side, somebody to talk to, because they're going to feel so lonely and so isolated."</p></div>
+        <p>The coaching bubble has burst. Trust has dropped. But that doesn't mean coaching is dead — it means low-quality coaching is dying. Buyers will take longer to commit. But when they commit, they'll be fully in.</p>
+        <div class="pull-quote"><p>"Fewer people, higher price. I think for coaching, if you're good at it, the next few years it's going to swing back."</p></div>
+      </div>
+    </div>
+
+    <div class="story-entry">
+      <div class="entry-label">Q15 · What they actually get</div>
+      <h3 class="entry-title">Not a Strategy. A Self.</h3>
+      <div class="entry-body">
+        <p>Not a strategy. Not a framework. A self. Tom's clients leave believing they can do it — genuinely, not as an affirmation. They have peace of mind. They have momentum. They're making money. But beneath the results: hope. Confidence. Certainty. Relaxation. Happiness about who they are and what they're doing.</p>
+        <div class="pull-quote"><p>"They have genuine belief and trust in themselves that they can do it and they can achieve and create the life that they want. It quiets the fear and the little voices and the negativity that they have in their mind."</p></div>
+        <p>They become more present. They live in the moment more. Their relationships improve — with partners, family. More love. More fun.</p>
+        <div class="pull-quote"><p>"They believe they are deserving of success. They believe they are deserving of their goals and what they want to achieve."</p></div>
+        <p>That is the real change. Not the income number. The person behind it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RAW VAULT -->
+  <section class="section" id="vault">
+    <div class="section-header">
+      <span class="section-num">RAW VAULT</span>
+      <h2 class="section-title">Verbatim Story Vault</h2>
+      <div class="section-rule"></div>
+    </div>
+    <p style="font-size:14px; color:var(--text-muted); margin-bottom:48px; font-family:'DM Mono',monospace; letter-spacing:0.05em;">Every answer preserved exactly as given. Source material for content, website copy, and brand narrative. Do not polish. Do not paraphrase. Use as-is.</p>
+
+    <div class="vault-entry">
+      <div class="vault-q"><span class="vault-q-num">Q01</span><span class="vault-q-label">The moment that changed everything</span></div>
+      <div class="vault-text"><p>The big moment for me came when I was working in a full-time job as a quantity surveyor, and then I went travelling on my own to the other side of the world, to New Zealand and Asia as well, and I experienced all this freedom. After six months I went back to my same job, same role, same business, same pay, and I got my new contract of employment. It said you need to work weekends, holidays, and any overtime necessary without any additional pay. I was so disappointed because then I saw for the rest of my life that this was going to be it. I was just going to be working Monday to Friday doing the same thing and never having that freedom again. I felt so trapped and I felt so stuck, and it was really like a gut punch. I just wanted something more for my life. I didn't know what that was, so I started looking into seminars about bettering myself and how to be successful and how to be rich and how to make more money and freedom. That's where I learned how to start a business because I realised I wanted freedom over working as an employee in a job. I'd been taught my whole life to go to school, get good grades, get a job, and I thought I'd done really well and I thought I'd made it, but I just wasn't. I felt, you know, that there's a lot of money passed around, but I didn't really feel like I was helping anyone. I didn't really feel like I was adding any value or making a difference. I wasn't even that good at being a quantity surveyor anyway! It completely changed the direct direction of my life. I realise we're only here once. We're only on this planet once. There's no second chances. There's no retakes, and I do not want to get to the end of my life and have regrets about all the things I missed out on.</p></div>
+    </div>
+
+    <div class="vault-entry">
+      <div class="vault-q"><span class="vault-q-num">Q02</span><span class="vault-q-label">The person who shaped you</span></div>
+      <div class="vault-text"><p>There are two for me: Mac Attram, my business mentor. One of the top things he said to me is, "Everything you need to succeed is within you and around you." He's always guided me in business and also in my personal life. He has such high standards. He's not about hustle and grind, but about creating a lifestyle of freedom: being happily married, making lots of money, and having a purpose-led business that makes a difference with your mission and your purpose. I've learned a lot from him, and I'm very inspired by him and who he is: his authenticity, his integrity, and joy to be around him and learn from him.</p><p>Blair Singer, a business personal speaker mentor for me. He's taught me about facilitation, and he said, "The magic and the brilliance is in the audience, not on stage." That's always helped me deliver amazing trainings where I'm focused entirely on the audience and not on myself, and I always make it about other people. He taught me that. Again, for who he is, he's a friend of Mac Attram as well. They're business partners, and Blair holds such a high standard as well with his health, personal growth, and leadership. He's fantastic at selling and inspiring me. Those two people, for me, are shaping who I am.</p></div>
+    </div>
+
+    <div class="vault-entry">
+      <div class="vault-q"><span class="vault-q-num">Q03</span><span class="vault-q-label">The value that runs everything</span></div>
+      <div class="vault-text"><p>That principle is no matter what, no matter the odds, I can do it, and it's that resilience. I remember at school I failed my first year of A-levels trying to get into university, and I had to retake my first year. I did Ok, just got by and just got into my second year. Then in my spring exams I got really ill and was hospitalised. I missed all my spring exams, and they all got moved into the summer, so I had to do spring exams and summer exams at the same time in the same amount of time as well. It caused me so much stress and worry because I didn't think I was going to get into university, and I felt like my life was going to be over. What I did instead is I just knuckled down and I refused to quit. I said I'm just going to give it everything that I've got. I went into the library every day to revise. I showed up early for my lessons. I just changed my attitude, and I was determined. I did just about get into university. That taught me just to be resilient and, no matter what, don't quit, just keep going. It doesn't matter how much the odds are against me. There is always a way forward, there's always an option, and that has always served me in every situation in my life.</p></div>
+    </div>
+
+    <div class="vault-entry">
+      <div class="vault-q"><span class="vault-q-num">Q04</span><span class="vault-q-label">The hardest chapter</span></div>
+      <div class="vault-text"><p>When I got into loads of debt, I had spent money on trainings, courses, and seminars looking for a golden answer, and then I lost control of my spending. I wasn't making money as fast as I anticipated, and I lost control of my spending, and it was horrible. I felt embarrassed. I felt shame at the situation I'd got myself into financially. I had to get a CCJ. I had to default on my loans, and that hurt my credit score. It took me about four or five years to get out of that situation, and it felt like walking through hot sticky mud. Every day felt like nothing was happening and nothing was moving. I was so disappointed in myself. I felt like I put myself back so many years chasing success and chasing being successful and chasing being rich. I've given my money to so many people in these trainings and seminars. There were such big promises, and they make you feel so good, but the reality is far different. Just to not be able to pay for food and not be able to pay bills and to be letting people down, it was just horrible. I hated it, and I never want to be in that situation ever again.</p></div>
+    </div>
+
+    <div class="vault-entry">
+      <div class="vault-q"><span class="vault-q-num">Q05</span><span class="vault-q-label">The risk that defined you</span></div>
+      <div class="vault-text"><p>I was looking to quit my job and go full time with my coaching business. I hadn't really made any money yet in my coaching business, but I was getting so miserable in my job. I was moved to work with a manager that I hated and I didn't get on with. I was moved off a project that was motivating me and kind of keeping my hopes alive. I just decided that, fuck it, I'm gonna quit. I'm gonna quit. I can't do this anymore. We're gonna take a risk. I'm gonna take a bet on myself, and I handed in my notice. I gave three months' notice instead of one, and I ended up quitting my job. I had no savings. I was living off my last paycheck, and that year I quit and then went full time was the year Covid happened and everyone went into lockdown. For three months of being full time in my business, I went into lockdown, and the whole world flipped on its head. It was so tough to get things going, so tough to be noticed, but by the end of the year I'd managed to replace my job salary, just about. My salary was like 40 grand with a 6 grand car bonus, and then I'd managed to make 39 thousand in revenue. I was pleased with myself, proud of myself. It didn't feel good at the time because I was in debt, but I managed to stay away from a job and I've managed to stay in my business. I'm grateful that I took that bet on myself.</p></div>
+    </div>
+
+    <div class="vault-entry">
+      <div class="vault-q"><span class="vault-q-num">Q06</span><span class="vault-q-label">The mistake you're glad you made</span></div>
+      <div class="vault-text"><p>As I said previously, getting into massive amounts of debt taught me to manage my money, to focus on the numbers. It really hurt me badly. It damaged my credit score for six years, and that has slowed me down. I've missed opportunities, I've missed growth. Debt is essentially borrowing from future cash flow, so I completely slowed myself down. It taught me to manage money, to track my net worth, to learn about debt, to learn about investing, and how to use money wisely and to understand what money is and how to borrow it to your advantage. It's made me a lot wiser now around money, how I spend it, and where it goes. But I've definitely missed opportunities. I haven't been able to grow my business in the way that I wanted. I haven't been able to create the freedom that I wanted because it just put me back so many years. I set a goal to be a millionaire by the age of 30, and I was so far away from it, and there was a lot of shame in that. It's cost me self-respect. It's cost me respect from others, how I've invested money in the wrong places. I should have invested in a marketing team, but I was buying courses and seminars instead. It hurt, but it has taught me the importance of managing money and being a wise investor.</p></div>
+    </div>
+
+    <div class="vault-entry">
+      <div class="vault-q"><span class="vault-q-num">Q07</span><span class="vault-q-label">Standing your ground</span></div>
+      <div class="vault-text"><p>I went to work for my friend in a property training company for three years, and he promised me a lot. He dangled the carrot about what I was going to get, and I kept buying into it and kept thinking that one day he'll do something. He promised to make me a partner in the business, promised to help me make more money, and he didn't. My income pretty much just stayed the same for three years, and it was like working a job. He was so negative, so toxic, and so inauthentic and out of integrity as well. He promised people and told people that he was lying from stage, and it was embarrassing to be around. He was a good friend, but unfortunately, after three years my own business hadn't made any sales, I wasn't making any money, and I thought, you know what, screw this. I'd rather lose the £4,000 a month I was getting and go back to working on my own dreams and my own vision for life than just be paid £4,000 a month for a carrot to be dangled. I decided that I was going to leave, and he was pretty annoyed about that. I think he was upset; I think he wasn't expecting it, but I'm glad I did because I wasn't happy. My partner and I were arguing a lot, and as soon as I left I felt so happy. Ok, I wasn't making the same amount of money, but I felt so happy again. I felt that freedom again, and I felt like it. My life was back in my control.</p></div>
+    </div>
+
+    <div class="vault-entry">
+      <div class="vault-q"><span class="vault-q-num">Q08</span><span class="vault-q-label">The moment you knew</span></div>
+      <div class="vault-text"><p>I remember I'd done my first or second ever workshop, and both of them had just gone so smoothly and they'd gone so well. There were transformations in the room, and I just exceeded my own expectations about what I could do. The next day, going for a walk, I was just filled with gratitude. I had tears in my eyes. I was out for a walk, thinking about what I'd done and what I'd achieved, and being actually able to stand in front of a room of people and help change lives. When I'm on stage, I feel at home. When I'm delivering some kind of training, I feel at home. It's where my gift is, what I'm best at, and it's where I know that I'm on the right path and I'm doing the right thing. The work I do now is meant for me because that's where I feel most at home. I was teaching about personal development and mindset and helping people grow themselves as a person so they can have a better life and they can achieve more.</p></div>
+    </div>
+
+    <div class="vault-entry">
+      <div class="vault-q"><span class="vault-q-num">Q09</span><span class="vault-q-label">The thing everyone gets wrong</span></div>
+      <div class="vault-text"><p>The only thing that comes to my mind right now (and I'm sure there's something else) is that what I see is people buying courses, buying seminars, thinking that's going to be the magic answer. That was the mistake I made. I kept buying courses, kept buying seminars, because I thought that was going to be the thing that was going to help me get rich. Actually, the thing that's going to help you get rich is working on your own mindset and applying what you've learned. I see so many people who are spending thousands and thousands and thousands of pounds on these courses, on these seminars, on these conferences and events. They don't have the self-belief, they don't have the self-worth, they don't have the self-esteem to apply what they're learning. They spend thousands, they get into debt, they get behind, and that is painful to watch. They're solving the wrong problem. They think they need more information, but actually what they need is to clear out the trauma, the pain, the heartbreaks, the lost life force that's stopping them from being as effective, from being their best self.</p></div>
+    </div>
+
+    <div class="vault-entry">
+      <div class="vault-q"><span class="vault-q-num">Q10</span><span class="vault-q-label">Your different method</span></div>
+      <div class="vault-text"><p>I always find this question quite difficult to answer, but what essentially I do is I do a lot, and I do a lot of something called processing. What that is, is there are hundreds of processes, and they are a series of questions. Those questions are designed and placed in such a way to restore a person's life force particles. Now, what happens is that, over a person's life, they'll start with so many life force particles. As trauma happens, heartbreak, shocks, embarrassing moments, all these moments start to trap the available life force that they have. They might start off with, let's say, billions of life force particles, and then, by the time they're 30 years old, they might only have a hundred life force particles left, because they've had so many painful incidents that have happened to them in their life, like breakups and being cheated on or losing money and my job. My job is to restore those life force particles back to them so they can go from being in the red zone, which is very victim, wrong time, wrong place, wrong people doing the wrong things, and get them back to the green zone, when they're doing the right things at the right time with the right people in the right places and winning at life again, and then helping them get into what's called the golden magic zone. This is a place where they just feel invincible. They can do no wrong. Athletes talk about this, where it's as though time slows down, the goal becomes bigger, and they're almost outside their own time and space. With my clients, we do the deep, deep work, and I find that difficult to explain to people because it is so deep and there's a lot of nomenclature which is confusing for people because people are very illiterate. I help people become literate. I help them become competent in subjects, topics, and definitions to increase their knowledge so that they can then get what they want in life and business, but I massively change their mindset by a deep spiritual level, not just a surface positive thinking. There aren't many people doing this. A lot of people, when it comes to mindset, are just focused on setting goals, having a vision, and accountability. Sure, I do those things as well. They have their place, but a lot of people aren't trained to do the deep work. I am. I believe in my ability to do it, and I'm very good at it, both one-to-one and on stage as well. I can process people in a room. I've spent a lot of money learning how to do this. I'm trained to Vital Fundamentals Level 5. I essentially restore a person's power so they can have more success, wealth, happiness, abundance, and power in life.</p></div>
+    </div>
+
+    <div class="vault-entry">
+      <div class="vault-q"><span class="vault-q-num">Q11</span><span class="vault-q-label">The reframe that changes everything</span></div>
+      <div class="vault-text"><p>Something that I enjoy teaching consistently is: if you want to get amazing results, your results come from the way that you behave. The actions that you take are derived from your mindset. Your mindset is derived from your beliefs that you have, and your beliefs come from your conditioning and life, from your parents, school teachers, TV, all of those things. At the very core of you is something called your self-concept. Your self-concept consists of self-image: how do you see yourself? Self-ideals: what standards do you hold yourself to, and what standards do you want to reach for yourself? Self-esteem: how do you feel about yourself? What I show them is that your results will never exceed what your self-concept is. If you have a low self-concept, what happens is that if you start getting better results, your self-concept will kick in and bring your results back down to the level of your self-concept. Vice versa, if you've got a really high self-concept and your results start becoming very poor and underperforming, your self-concept kicks it back in and brings your results back up to your level of self-concept. I teach them that it goes beyond just mindset. You got to work on your self-concept. You got to grow your self-concept if you want to grow your results, because your results will never exceed what your self-concept is: how you think about yourself, how you feel about yourself, what your ideals are, and also how you see yourself.</p></div>
+    </div>
+
+    <div class="vault-entry">
+      <div class="vault-q"><span class="vault-q-num">Q12</span><span class="vault-q-label">When success changed shape</span></div>
+      <div class="vault-text"><p>Success to me meant being financially free, and it still does. When I'm financially free, I will determine that I am successful. I've also learned that success is finding out what you want and then getting it. Find out what you want and get it. When you get it and it matches what you want, then that's success. I've also learned that success is maintaining a happy life. I want to be financially free, but I want to be in a loving, happy relationship with Elena, and I want to raise a very loving family as well. If I was financially free but divorced, miserable, and unhappy, I wouldn't be a success. Success is being financially free and then having a happy home as well and being grateful.</p></div>
+    </div>
+
+    <div class="vault-entry">
+      <div class="vault-q"><span class="vault-q-num">Q13</span><span class="vault-q-label">The work that made you proud</span></div>
+      <div class="vault-text"><p>I had one client, Ben, who is a project manager, self-employed, and he wanted to grow his business. I worked with him a long time, and he was in a difficult place because he'd lost his mum. He was upset about that, but I helped him make more sales, I helped him grow his business, and I helped him change his mindset. He was brilliant to work with, and I helped him change personally. Unfortunately, it didn't end on great terms because I raised my prices and he didn't like that, and it upset him a bit when he disappeared. He didn't even leave me a testimonial, which was a real shame. I think back on it as kind of a shame, because he was such a great client, he was such a joy to work with, and he did so well, growing his business by over 100%. I also had another client in India. She grew like 2,000% with her webinars and what she was doing and helping yoga teachers, and she was absolutely crushing it. She was a very spiritual person as well, so I could start bringing in some processing with her, and she was ascended, like she was in that golden magic zone that I talked about earlier. She was just on fire, and it was incredible to watch her. As well, there are events I've spoken at. I've talked about facilitation, and the room just comes alive, and there's some involved, and the realisations that go off, working on people's personal development, helping them grow, helping them get over fear. I love that work.</p></div>
+    </div>
+
+    <div class="vault-entry">
+      <div class="vault-q"><span class="vault-q-num">Q14</span><span class="vault-q-label">Where this is all going</span></div>
+      <div class="vault-text"><p>People are becoming obsessed with AI, and I love AI, but people are going to crave human connection more and more. They're going to crave having somebody by their side, somebody to talk to, because they're going to feel so lonely and so isolated. They're not going to get the answers that they want from AI, and they're going to still struggle with implementing anything that AI tells them. The way I see it going is that coaching is going to be hugely valuable. I think people are going to be wanting to be back in rooms with people: small groups, masterminds, mentoring, one-to-one, and rather than quantity, it's going to be about quality. Fewer people, higher price. I think for coaching, if you're good at it, the next few years it's going to swing back. People have got a bit bored of coaching. They've wanted courses and quick fixes, but now I think it's going to swing back to coaching one-to-one and doing the work on themselves. What that means for the people that I work with is that they're in a great position because they're working with me. They're going to get that close support so they don't feel like they're on their own trying to figure it all out in a very confusing, noisy world. I think there will be a craving for that human connection. I think the coaching bubble has burst. People are paying so much money and getting so little value. Now I think people are going to be more demanding of the value they get. Trust has dropped massively over the last few years with coaches because there's so much shit out there, and trust has dropped so much. People are going to take longer to buy, but when they buy, they are going to be fully committed and fully in and big fans.</p></div>
+    </div>
+
+    <div class="vault-entry">
+      <div class="vault-q"><span class="vault-q-num">Q15</span><span class="vault-q-label">What they actually get</span></div>
+      <div class="vault-text"><p>I've seen them, and they believe they can do it. They have peace of mind. They have momentum. Of course, they're making money, but they feel hope again. They feel confident. They feel more certain in themselves. They feel more relaxed. They feel happier about who they are and what they're doing. They have genuine belief and trust in themselves that they can do it and they can achieve and create the life that they want. It quiets the fear and the little voices and the negativity that they have in their mind. They believe they are deserving of success. They believe they are deserving of their goals and what they want to achieve. They become more present. They live in the moment more. They're more grateful. They have better connections with their partners, their family. They have more love in their life. Life becomes more fun for them.</p></div>
+    </div>
+
+    <div class="vault-entry">
+      <div class="vault-q"><span class="vault-q-num">Q16</span><span class="vault-q-label">Client transcript</span></div>
+      <div class="vault-text"><p style="color:var(--text-muted); font-family:'DM Mono',monospace; font-size:13px;">Full coaching call transcript provided. Used as voice source material in Voice DNA document. Not reproduced here — see voice-dna-tom-cooke.html.</p></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<div class="gold-rule"></div>
+<footer class="doc-footer">
+  <div>
+    <div class="footer-brand">Power Mindset Ltd</div>
+    <div class="footer-sub">PERSONAL AUTHORITY FOUNDATION · PURELY PERSONAL</div>
+  </div>
+  <div class="footer-doc">
+    <div>Tom Cooke · June 2026</div>
+    <div style="margin-top:4px;">Document 01 of 02 · Personal Story</div>
+  </div>
+</footer>
+
+</body>
+</html>

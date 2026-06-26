@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CMO Daily Post · 26 June 2026 · Purely Personal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#D39D2B; --primary-light:#E2B84B;
+    --black:#0A0A0A; --ink:#15151A; --white:#FFFFFF; --off-white:#F8F7F5;
+    --gray:#E4E3E0; --gray-text:#5b5b62; --gray-light:#F2F1EE;
+    --good:#16A34A; --warn:#D97706; --bad:#DC2626;
+    --r-md:14px; --r-lg:22px; --pill:9999px;
+    --sh:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 78%, #000) 0%, var(--primary) 48%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Rethink Sans',sans-serif;background:radial-gradient(80% 60% at 96% -12%, color-mix(in srgb,var(--primary) 14%, transparent), transparent 60%), radial-gradient(60% 50% at 0% 6%, color-mix(in srgb,var(--primary-light) 10%, transparent), transparent 55%), var(--off-white);background-attachment:fixed;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:840px;margin:0 auto;padding:34px 22px 70px;}
+  .ohead{border-radius:var(--r-md);padding:26px 28px;margin-bottom:22px;color:#fff;background:var(--grad);box-shadow:0 16px 42px color-mix(in srgb,var(--primary) 30%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10);top:-120px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:600;}
+  .ohead h1{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;margin:5px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.85;}
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-text);font-weight:700;margin:24px 0 12px;}
+  .card{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--primary);}
+  .card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-text);margin-bottom:12px;}
+  .row{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:15px;border-bottom:1px solid var(--gray-light);}
+  .row:last-child{border-bottom:none;}
+  .tagi{font-size:11px;font-weight:700;padding:2px 9px;border-radius:var(--pill);margin-left:auto;white-space:nowrap;flex-shrink:0;}
+  .t-red{background:#fdecec;color:var(--bad);} .t-amb{background:#fdf1de;color:var(--warn);}
+  .t-grey{background:var(--gray-light);color:var(--gray-text);} .t-grn{background:#e7f6ee;color:var(--good);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .lipost{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:20px;margin-bottom:14px;}
+  .lihead{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+  .av{width:46px;height:46px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex-shrink:0;}
+  .lihead .nm{font-weight:700;font-size:15px;} .lihead .mt{font-size:12px;color:var(--gray-text);}
+  .lipost .post{font-size:15px;line-height:1.75;white-space:pre-line;color:var(--ink);}
+  .post .hook{font-weight:700;}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+  .chip{font-size:12px;font-weight:600;background:var(--gray-light);color:var(--gray-text);padding:5px 11px;border-radius:var(--pill);}
+  .score-badge{display:inline-flex;align-items:center;gap:8px;background:#e7f6ee;color:var(--good);font-weight:700;font-size:13px;padding:6px 13px;border-radius:var(--pill);}
+  .note{background:linear-gradient(135deg, var(--ink) 0%, color-mix(in srgb,var(--primary) 26%, var(--ink)) 100%);color:#fff;border-radius:var(--r-md);padding:18px 22px;font-size:15px;margin-top:6px;box-shadow:0 14px 36px rgba(0,0,0,.16);}
+  .note b{color:var(--primary-light);}
+  .diag{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;}
+  .diag-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--gray-light);font-size:14px;}
+  .diag-row:last-child{border-bottom:none;}
+  .diag-label{font-weight:600;}
+  .diag-score{font-weight:800;font-size:15px;color:var(--good);}
+  .diag-total{display:flex;justify-content:space-between;align-items:center;padding-top:14px;margin-top:6px;border-top:2px solid var(--primary);font-weight:800;font-size:16px;}
+  footer{text-align:center;padding:30px 22px 10px;color:var(--gray-text);font-size:13px;}
+  footer b{color:var(--ink);}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body data-theme="standard">
+  <div class="doc">
+
+    <div class="ohead">
+      <div class="k">CMO · Daily post</div>
+      <h1>Today's post, in your voice</h1>
+      <div class="d">Topic: Biggest mistakes in how self-employed owners think about success</div>
+    </div>
+
+    <!-- THE POST -->
+    <div class="lipost">
+      <div class="lihead">
+        <div class="av">TC</div>
+        <div>
+          <div class="nm">Tom Cooke · 1st</div>
+          <div class="mt">Business Coach · Power Mindset Ltd · now</div>
+        </div>
+      </div>
+      <div class="post"><span class="hook">Most self-employed owners are chasing someone else's version of success.</span>
+
+They work hard. They push. They stay late.
+
+And the results are decent. Sometimes really good.
+
+But there is this feeling. Like something is off. Like walking through hot sticky mud.
+
+Most people blame the plan. The offer, the marketing, the market.
+
+But here is what I see with the people I work with. The ones doing everything right. But still stuck.
+
+The goal was never really theirs.
+
+They picked it up from somewhere else. A parent who said success means money in the bank. A world that says it means a big number. A version of themselves they built at 22 that does not fit who they are now.
+
+Your results will never exceed your self-concept. That is the bit most coaches skip.
+
+Because sitting with it is hard. It means going somewhere most business help never goes.
+
+Whose idea of success are you chasing?
+
+If you hit the goal and still felt nothing, that question matters more than your next plan.
+
+You know what, that is where the real work starts.
+
+DM me the word CONCEPT and I will send you the 3 questions I use with clients to get under it.
+
+P.S. Most people are solving the wrong problem. This is usually why.</div>
+      <div class="chips">
+        <span class="chip">~1,354 chars</span>
+        <span class="chip">Hook: Result Lead</span>
+        <span class="chip">Variation B · Story-Flow</span>
+        <span class="chip">No em dashes</span>
+      </div>
+    </div>
+
+    <!-- HOOKS + PUBLISH CHECK -->
+    <div class="grid2">
+      <div class="card">
+        <h4>Hook options</h4>
+        <div class="row">Most self-employed owners are chasing someone else's version of success.<span class="tagi t-grn">chosen</span></div>
+        <div class="row">You hit the goal. Felt nothing. That is not ingratitude.</div>
+        <div class="row">Your income has plateaued. Your definition of success might be why.</div>
+      </div>
+      <div class="card">
+        <h4>Publish check</h4>
+        <div class="row">Stops the scroll<span class="tagi t-grn">✓</span></div>
+        <div class="row">Matches Voice DNA<span class="tagi t-grn">✓</span></div>
+        <div class="row">Specific ask (DM CONCEPT)<span class="tagi t-grn">✓</span></div>
+        <div class="row">No AI patterns<span class="tagi t-grn">✓</span></div>
+        <div class="row">No em dashes<span class="tagi t-grn">✓</span></div>
+      </div>
+    </div>
+
+    <!-- INVISIBILITY DIAGNOSTIC -->
+    <div class="sec">Invisibility Diagnostic</div>
+    <div class="diag">
+      <div class="diag-row"><span class="diag-label">Voice</span><span style="font-size:13px;color:var(--gray-text);flex:1;padding:0 12px">"hot sticky mud", "You know what", "your results will never exceed your self-concept"</span><span class="diag-score">1 / 1</span></div>
+      <div class="diag-row"><span class="diag-label">POV</span><span style="font-size:13px;color:var(--gray-text);flex:1;padding:0 12px">Clear position: the problem is inherited success definitions, not strategy</span><span class="diag-score">1 / 1</span></div>
+      <div class="diag-row"><span class="diag-label">Specificity</span><span style="font-size:13px;color:var(--gray-text);flex:1;padding:0 12px">Original phrase from Voice DNA; ICP mirror language is precise</span><span class="diag-score">1 / 1</span></div>
+      <div class="diag-row"><span class="diag-label">Asking</span><span style="font-size:13px;color:var(--gray-text);flex:1;padding:0 12px">"Whose idea of success are you actually chasing?" + DM CONCEPT CTA</span><span class="diag-score">1 / 1</span></div>
+      <div class="diag-total"><span>Total</span><span style="color:var(--good)">4 / 4</span></div>
+    </div>
+
+    <!-- PINNED COMMENTS -->
+    <div class="sec">Pinned comment options</div>
+    <div class="card">
+      <h4>1 · Extend (adds a second layer)</h4>
+      <div style="font-size:15px;line-height:1.75;color:var(--ink)">The inherited version usually shows up as revenue targets that feel right on paper but hollow in practice. Or a business model you built because it was sensible, not because it lit you up. The strategy can be perfect. If the goal underneath it is borrowed, you'll grind and wonder why the wins don't land the way you expected them to.</div>
+    </div>
+    <div class="card">
+      <h4>2 · Humanise (behind the scenes)</h4>
+      <div style="font-size:15px;line-height:1.75;color:var(--ink)">I had to do this work myself before I could do it with anyone else. The version of success I was chasing in my 20s belonged to someone who wanted to look like they had made it. Not someone who actually wanted to. Took me a while to tell the difference.</div>
+    </div>
+    <div class="card">
+      <h4>3 · CTA amplifier</h4>
+      <div style="font-size:15px;line-height:1.75;color:var(--ink)">The 3 questions I mentioned are the ones I use in the first session with almost every client. They take about 15 minutes and they tend to surface something that no amount of strategy or accountability has touched. If that sounds like where you are, DM me the word CONCEPT.</div>
+    </div>
+
+    <div style="text-align:center;margin-top:16px">
+      <span class="score-badge">Invisibility Diagnostic: 4 / 4</span>
+    </div>
+
+    <div class="note" style="margin-top:18px">This is a draft. Read it once as your ICP, once out loud, then publish when it feels right. <b>Never auto-sent. Always your call.</b></div>
+
+    <footer>The brain thinks. The team works. You approve. · <b>Built by Daniel Paul · Purely Personal</b></footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    window.addEventListener('load',function(){
+      if(!window.gsap)return; gsap.registerPlugin(ScrollTrigger);
+      gsap.from('.ohead',{y:26,opacity:0,scale:.98,duration:.7,ease:'power3.out'});
+      gsap.from('.ohead h1',{y:14,opacity:0,duration:.7,delay:.12,ease:'power3.out'});
+      gsap.from('.card,.lipost,.diag,.note',{y:20,opacity:0,duration:.55,stagger:.07,ease:'power2.out',scrollTrigger:{trigger:'.doc',start:'top 85%'}});
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voice DNA — Tom Cooke</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #050505;
+    --bg-card:   #121212;
+    --bg-warm:   #231A12;
+    --gold:      #D39D2B;
+    --gold-hi:   #DAA733;
+    --gold-soft: #E2B84B;
+    --text:      #F5F5F5;
+    --text-soft: #E8E8E8;
+    --text-muted: rgba(245,245,245,0.42);
+    --rule:      rgba(211,157,43,0.28);
+    --rule-hi:   rgba(211,157,43,0.65);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+    padding: 40px 60px 36px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .doc-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .doc-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    color: var(--text);
+  }
+  .doc-title span { color: var(--gold); }
+  .header-meta { text-align: right; flex-shrink: 0; }
+  .meta-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    line-height: 2;
+  }
+  .meta-item strong { color: var(--text-soft); font-weight: 500; }
+
+  /* GOLD RULE */
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+    border: none;
+    margin: 0;
+  }
+
+  /* NAV */
+  .toc-bar {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 60px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .toc-bar::-webkit-scrollbar { display: none; }
+  .toc-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 16px 18px 14px;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .toc-link:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* LAYOUT */
+  .main { max-width: 860px; margin: 0 auto; padding: 80px 60px 120px; }
+
+  /* SECTION */
+  .section { margin-bottom: 80px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border: 1px solid rgba(211,157,43,0.3);
+    border-radius: 2px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  .section-rule { flex: 1; height: 1px; background: var(--rule); }
+
+  /* SUB-SECTION */
+  .sub-section { margin-bottom: 52px; }
+  .sub-section:last-child { margin-bottom: 0; }
+  .sub-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-hi);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .body-text {
+    font-size: 15.5px;
+    color: var(--text-soft);
+    line-height: 1.85;
+  }
+  .body-text p { margin-bottom: 18px; }
+  .body-text p:last-child { margin-bottom: 0; }
+
+  /* EVIDENCE QUOTE */
+  .evidence {
+    margin: 20px 0;
+    padding: 18px 22px;
+    background: var(--bg-warm);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 4px 4px 0;
+  }
+  .evidence p {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.65;
+    margin: 0;
+  }
+  .evidence-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  /* PHRASE CARDS */
+  .phrase-list { display: flex; flex-direction: column; gap: 20px; }
+  .phrase-card {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .phrase-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--rule);
+    background: rgba(211,157,43,0.04);
+  }
+  .phrase-text {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--gold-soft);
+  }
+  .phrase-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .badge-recurring {
+    background: rgba(211,157,43,0.12);
+    border: 1px solid rgba(211,157,43,0.3);
+    color: var(--gold-hi);
+  }
+  .badge-characteristic {
+    background: rgba(245,245,245,0.06);
+    border: 1px solid rgba(245,245,245,0.12);
+    color: var(--text-muted);
+  }
+  .phrase-card__body { padding: 16px 22px; }
+  .phrase-meta {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 8px 16px;
+    margin-bottom: 14px;
+  }
+  .pm-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding-top: 1px;
+  }
+  .pm-value { font-size: 13.5px; color: var(--text-soft); }
+  .phrase-card__quote {
+    font-size: 14px;
+    font-style: italic;
+    color: var(--text-muted);
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+    line-height: 1.7;
+  }
+
+  /* RED FLAGS */
+  .red-flags { display: flex; flex-direction: column; gap: 16px; }
+  .flag-item {
+    background: var(--bg-card);
+    border: 1px solid rgba(200,60,60,0.2);
+    border-left: 3px solid rgba(200,60,60,0.5);
+    border-radius: 0 4px 4px 0;
+    padding: 16px 20px;
+  }
+  .flag-phrase {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: #E07070;
+    margin-bottom: 6px;
+  }
+  .flag-reason {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .flag-structural {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-left: 3px solid rgba(211,157,43,0.4);
+    border-radius: 0 4px 4px 0;
+    padding: 16px 20px;
+  }
+  .flag-structural .flag-phrase { color: var(--text-soft); }
+
+  /* ACTIVATION KEY */
+  .activation-key {
+    background: var(--bg-warm);
+    border: 1px solid var(--rule-hi);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .ak-header {
+    background: var(--gold);
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .ak-header-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 16px;
+    font-weight: 900;
+    color: #050505;
+    letter-spacing: -0.01em;
+  }
+  .ak-header-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(5,5,5,0.6);
+  }
+  .ak-body { padding: 28px; }
+  .ak-voice {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 17px;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.6;
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .ak-rules { display: flex; flex-direction: column; gap: 14px; }
+  .ak-rule {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .ak-rule-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--gold);
+    padding-top: 2px;
+  }
+  .ak-rule-text { font-size: 14.5px; color: var(--text-soft); line-height: 1.65; }
+  .ak-rule-text strong { color: var(--text); font-weight: 600; }
+
+  /* INLINE HIGHLIGHTS */
+  .hl { color: var(--gold-soft); font-weight: 500; }
+  .tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 2px;
+    background: rgba(211,157,43,0.1);
+    border: 1px solid rgba(211,157,43,0.25);
+    color: var(--gold-hi);
+    letter-spacing: 0.06em;
+    margin: 2px 3px;
+  }
+
+  /* LEVEL METER */
+  .level-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .level-label { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text-muted); min-width: 90px; }
+  .level-track {
+    flex: 1;
+    height: 6px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .level-fill { height: 6px; background: linear-gradient(90deg, var(--gold) 0%, var(--gold-soft) 100%); border-radius: 3px; }
+  .level-value { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--gold); min-width: 30px; text-align: right; }
+
+  /* TONE CHIPS */
+  .tone-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+  .tone-chip {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 8px 16px;
+    border-radius: 2px;
+  }
+  .chip-primary { background: rgba(211,157,43,0.14); border: 1px solid rgba(211,157,43,0.35); color: var(--gold-hi); }
+  .chip-secondary { background: rgba(245,245,245,0.06); border: 1px solid rgba(245,245,245,0.12); color: var(--text-muted); }
+
+  /* FOOTER */
+  .doc-footer {
+    border-top: 1px solid var(--rule);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--gold);
+  }
+  .footer-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+  .footer-doc {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-align: right;
+  }
+
+  @media (max-width: 680px) {
+    .site-header { flex-direction: column; padding: 32px 24px 28px; }
+    .header-meta { text-align: left; }
+    .toc-bar { padding: 0 24px; }
+    .main { padding: 48px 24px 80px; }
+    .doc-footer { flex-direction: column; gap: 20px; padding: 32px 24px; }
+    .footer-doc { text-align: left; }
+    .phrase-meta { grid-template-columns: 1fr; }
+    .ak-rule { grid-template-columns: 22px 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-left">
+    <div class="doc-eyebrow">Personal Authority Foundation · Power Mindset Ltd</div>
+    <h1 class="doc-title">Voice<br><span>DNA Profile</span></h1>
+  </div>
+  <div class="header-meta">
+    <div class="meta-item"><strong>Client</strong><br>Tom Cooke</div>
+    <div class="meta-item" style="margin-top:10px"><strong>Date</strong><br>June 2026</div>
+    <div class="meta-item" style="margin-top:10px"><strong>Source</strong><br>15 answers + transcript</div>
+    <div class="meta-item" style="margin-top:10px"><strong>Document</strong><br>02 of 02</div>
+  </div>
+</header>
+<div class="gold-rule"></div>
+
+<!-- NAV -->
+<nav class="toc-bar">
+  <a class="toc-link" href="#s1">Conversational Markers</a>
+  <a class="toc-link" href="#s2">Sentence Patterns</a>
+  <a class="toc-link" href="#s3">Vocabulary</a>
+  <a class="toc-link" href="#s4">Emotional Signature</a>
+  <a class="toc-link" href="#s5">Signature Phrases</a>
+  <a class="toc-link" href="#s6">Idea Flow</a>
+  <a class="toc-link" href="#s7">Authenticity Markers</a>
+  <a class="toc-link" href="#s8">Red Flags</a>
+  <a class="toc-link" href="#key">Activation Key</a>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- S1: CONVERSATIONAL MARKERS -->
+  <section class="section" id="s1">
+    <div class="section-header">
+      <span class="section-num">SECTION 01</span>
+      <h2 class="section-title">Conversational Markers</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">Primary Fillers</div>
+      <div class="body-text">
+        <p>Tom is a heavy filler user — not hesitations, but delivery tools. They signal candour, build pace, and create the feeling of a conversation rather than a presentation.</p>
+        <p><span class="hl">"You know"</span> — appears across almost every answer. Light-touch connector, never formal.</p>
+        <div class="evidence"><div class="evidence-label">Evidence</div><p>"I felt so trapped and I felt so stuck, and it was really like a gut punch... you know, that there's a lot of money passed around, but I didn't really feel like I was helping anyone."</p></div>
+        <p><span class="hl">"I mean"</span> — used to introduce a real, unguarded thought. Signals honesty incoming.</p>
+        <div class="evidence"><div class="evidence-label">Evidence · Transcript</div><p>"I mean, I don't know, I think I had a little bit of, that's where I started that respect for him."</p></div>
+        <p><span class="hl">"Like"</span> — mid-sentence, softens a comparison or gives physical texture to something abstract.</p>
+        <div class="evidence"><div class="evidence-label">Evidence</div><p>"It felt like walking through hot sticky mud." / "It was like working a job."</p></div>
+        <p><span class="hl">"You know what"</span> — precedes a decision or turning point. Signals the moment something clicked.</p>
+        <div class="evidence"><div class="evidence-label">Evidence</div><p>"I thought, you know what, screw this."</p></div>
+        <p><span class="hl">"Look"</span> — opens with directness. Used in transcript when being emotionally honest.</p>
+        <div class="evidence"><div class="evidence-label">Evidence · Transcript</div><p>"Look, I feel good. I feel good."</p></div>
+        <p><strong>Frequency:</strong> Heavy user — fillers appear every 2 to 4 sentences across answers and transcript.</p>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">Transition Phrases</div>
+      <div class="body-text">
+        <p>Tom transitions with pivots, not logical connectors. He doesn't use "therefore" or "as a result." He restates and redirects — naming the situation, landing the emotional impact, then moving.</p>
+        <div class="evidence"><div class="evidence-label">Evidence</div><p>"What I did instead is I just knuckled down and I refused to quit."</p></div>
+        <div class="evidence"><div class="evidence-label">Evidence</div><p>"That's where I learned how to start a business..."</p></div>
+        <div class="evidence"><div class="evidence-label">Evidence</div><p>"What that means for the people that I work with is that..."</p></div>
+        <p><strong>Pattern:</strong> Pivot markers — "what I did" / "that's where" / "what that means."</p>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">Sentence Openers — Top 3</div>
+      <div class="body-text">
+        <p><strong>1.</strong> <span class="hl">"I"</span> + verb — direct, first-person ownership. He never distances himself from his story.</p>
+        <p><strong>2.</strong> Restatement — he re-enters with the same or closely matched word to build rhythm: "I felt so trapped and I felt so stuck."</p>
+        <p><strong>3.</strong> <span class="hl">"What"</span> + noun phrase — "What I did instead..." / "What that means..."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- S2: SENTENCE PATTERNS -->
+  <section class="section" id="s2">
+    <div class="section-header">
+      <span class="section-num">SECTION 02</span>
+      <h2 class="section-title">Sentence Patterns</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">Average Length &amp; Rhythm</div>
+      <div class="body-text">
+        <p>Mixed. Tom runs medium-to-long sentences (12 to 22 words) as his explanatory default, then punctuates them with short punchy declarations (5 to 8 words) at emotional peaks. The rhythm is: <span class="hl">build, build, land.</span></p>
+        <div class="evidence"><div class="evidence-label">Build, build, land — example</div><p>"Every day felt like nothing was happening and nothing was moving. I was so disappointed in myself. I felt like I put myself back so many years chasing success... [builds]... I hated it, and I never want to be in that situation ever again. [lands]"</p></div>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">Preferred Structures</div>
+      <div class="body-text">
+        <p><strong>Short punchy declarations at emotional peaks (5–8 words):</strong></p>
+        <div class="evidence"><div class="evidence-label">Evidence</div><p>"I hated it." / "That is painful to watch." / "She was just on fire." / "I love that work."</p></div>
+        <p><strong>Tripling within a single sentence — lists of 3 or more parallel items:</strong></p>
+        <div class="evidence"><div class="evidence-label">Evidence</div><p>"They don't have the self-belief, they don't have the self-worth, they don't have the self-esteem to apply what they're learning."</p></div>
+        <p><strong>Repetition for emphasis — immediate doubling:</strong></p>
+        <div class="evidence"><div class="evidence-label">Evidence</div><p>"I felt so trapped and I felt so stuck." / "I'm gonna quit. I'm gonna quit." / "So tough to get things going, so tough to be noticed."</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3: VOCABULARY -->
+  <section class="section" id="s3">
+    <div class="section-header">
+      <span class="section-num">SECTION 03</span>
+      <h2 class="section-title">Vocabulary Profile</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">Technical Comfort Level</div>
+      <div class="body-text">
+        <div class="level-row">
+          <span class="level-label">Technical</span>
+          <div class="level-track"><div class="level-fill" style="width:60%"></div></div>
+          <span class="level-value">3/5</span>
+        </div>
+        <p>Tom has a specialised vocabulary rooted in Knowledgism that he uses naturally and without apology. Outside that framework, his language is plain and accessible — no corporate jargon whatsoever. He is aware the terminology is specialist and occasionally flags it, but doesn't stop using it. He accepts the complexity and invites people into it.</p>
+        <div class="evidence"><div class="evidence-label">Evidence</div><p>"There's a lot of nomenclature which is confusing for people because people are very illiterate. I help people become literate."</p></div>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">His Own Terms — Used Naturally</div>
+      <div class="body-text">
+        <p>These are terms Tom uses without stopping to explain them (beyond his own deliberate explanations of the framework):</p>
+        <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:8px;">
+          <span class="tag">life force particles</span>
+          <span class="tag">processing</span>
+          <span class="tag">red zone</span>
+          <span class="tag">green zone</span>
+          <span class="tag">golden magic zone</span>
+          <span class="tag">self-concept</span>
+          <span class="tag">self-image</span>
+          <span class="tag">self-ideals</span>
+          <span class="tag">self-esteem</span>
+          <span class="tag">life force</span>
+          <span class="tag">processing someone</span>
+          <span class="tag">Vital Fundamentals Level 5</span>
+          <span class="tag">out of integrity</span>
+          <span class="tag">nomenclature</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">Reading Level</div>
+      <div class="body-text">
+        <p><strong>Grade 7–8.</strong> Clear, direct language. Vocabulary is ordinary except inside the Knowledgism framework. Uses vivid physical metaphors rather than abstract terms to convey emotion.</p>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">Unique Vocabulary — Distinctly His</div>
+      <div class="body-text">
+        <p>These constructions feel unmistakably Tom. They are not coaching-industry standard. They are his.</p>
+        <div class="evidence"><div class="evidence-label">"Take a bet on myself"</div><p>His framing for self-investment. Not "back myself," not "invest in myself" — this specific phrase.</p></div>
+        <div class="evidence"><div class="evidence-label">"Hot sticky mud"</div><p>Original physical metaphor for grinding, joyless effort.</p></div>
+        <div class="evidence"><div class="evidence-label">"The carrot was dangled" / "dangling a carrot"</div><p>Used to describe false promises from others. Appears across multiple answers.</p></div>
+        <div class="evidence"><div class="evidence-label">"Out of integrity"</div><p>A character verdict, not a business term. Knowledgism-adjacent but used as a moral judgement.</p></div>
+        <div class="evidence"><div class="evidence-label">"Gut punch"</div><p>Physical framing for emotional devastation.</p></div>
+        <div class="evidence"><div class="evidence-label">"Golden magic zone"</div><p>Specific, named, repeatable. His most distinctive technical phrase — appears in Q10 and Q13.</p></div>
+        <div class="evidence"><div class="evidence-label">"Screw this"</div><p>Signals the genuine turning-point decision. Used once, precisely.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4: EMOTIONAL SIGNATURE -->
+  <section class="section" id="s4">
+    <div class="section-header">
+      <span class="section-num">SECTION 04</span>
+      <h2 class="section-title">Emotional Signature</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">Primary Tone</div>
+      <div class="tone-chips">
+        <div class="tone-chip chip-primary">Reflective</div>
+        <div class="tone-chip chip-primary">Confident</div>
+        <div class="tone-chip chip-primary">Direct</div>
+        <div class="tone-chip chip-secondary">Warm</div>
+        <div class="tone-chip chip-secondary">Measured</div>
+      </div>
+      <div class="body-text">
+        <p>Tom's default register is someone who has lived through hard things and processed them enough to speak about them without drama or self-pity. He names emotions precisely — shame, disappointment, embarrassment, gratitude, relief — and moves through them without wallowing. He is not performing vulnerability. He is reporting it.</p>
+        <div class="evidence"><div class="evidence-label">Evidence</div><p>"I felt embarrassed. I felt shame at the situation I'd got myself into financially." / "I was just filled with gratitude. I had tears in my eyes." / "I was pleased with myself, proud of myself. It didn't feel good at the time because I was in debt, but I managed to stay away from a job."</p></div>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">Secondary Tone — When Describing His Work</div>
+      <div class="body-text">
+        <p>Warm authority. He shifts into calm, certain, slightly instructive territory when talking about what he does and what it produces. He doesn't inflate results. He describes what he sees clearly.</p>
+        <div class="evidence"><div class="evidence-label">Evidence</div><p>"I believe in my ability to do it, and I'm very good at it." / "She was just on fire, and it was incredible to watch her." / "I love that work."</p></div>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">Confidence Markers</div>
+      <div class="body-text">
+        <p><strong>When certain:</strong> He states facts plainly, without hedging.</p>
+        <div class="evidence"><div class="evidence-label">Evidence</div><p>"I am. I believe in my ability to do it, and I'm very good at it." / "When I'm on stage, I feel at home." / "There is always a way forward, there's always an option."</p></div>
+        <p><strong>When uncertain:</strong> He names the uncertainty directly, then continues anyway. This paradoxically reads as more confident, not less.</p>
+        <div class="evidence"><div class="evidence-label">Evidence</div><p>"I'm not too sure that it makes people stop and say, 'I've never seen it that way.'" / "I always find this question quite difficult to answer."</p></div>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">Tonal Shifts</div>
+      <div class="body-text">
+        <p>He shifts into <strong>bluntness</strong> when naming what's broken in the industry — dropping from his usual warm register into something sharper and more direct:</p>
+        <div class="evidence"><div class="evidence-label">Evidence</div><p>"They're solving the wrong problem." / "There's so much shit out there." / "The coaching bubble has burst."</p></div>
+        <p>The expletive appears once — in a context of genuine frustration with an industry failing people. Not casual. Not repeated. Used precisely.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5: SIGNATURE PHRASES -->
+  <section class="section" id="s5">
+    <div class="section-header">
+      <span class="section-num">SECTION 05</span>
+      <h2 class="section-title">Top 10 Signature Phrases</h2>
+      <div class="section-rule"></div>
+    </div>
+    <p class="body-text" style="margin-bottom:32px;">These phrases make content instantly recognisable as Tom's. Use them repeatedly. They are already his — they just need to be deployed consistently.</p>
+
+    <div class="phrase-list">
+
+      <div class="phrase-card">
+        <div class="phrase-card__top">
+          <div class="phrase-text">"I'm gonna take a bet on myself"</div>
+          <span class="phrase-badge badge-recurring">Recurring</span>
+        </div>
+        <div class="phrase-card__body">
+          <div class="phrase-meta">
+            <span class="pm-label">Context</span><span class="pm-value">Major decisions, self-belief, risk-taking</span>
+            <span class="pm-label">Use in</span><span class="pm-value">Professional content — powerful for any piece about courage or commitment</span>
+          </div>
+          <div class="phrase-card__quote">"I'm gonna take a risk. I'm gonna take a bet on myself, and I handed in my notice."</div>
+        </div>
+      </div>
+
+      <div class="phrase-card">
+        <div class="phrase-card__top">
+          <div class="phrase-text">"Golden magic zone"</div>
+          <span class="phrase-badge badge-recurring">Recurring</span>
+        </div>
+        <div class="phrase-card__body">
+          <div class="phrase-meta">
+            <span class="pm-label">Context</span><span class="pm-value">Peak performance, breakthrough state, ceiling of results</span>
+            <span class="pm-value" style="grid-column:2"><span class="pm-label">Use in</span> Professional — his most distinctive and memorable term</span>
+          </div>
+          <div class="phrase-card__quote">"She was ascended, like she was in that golden magic zone that I talked about earlier. She was just on fire."</div>
+        </div>
+      </div>
+
+      <div class="phrase-card">
+        <div class="phrase-card__top">
+          <div class="phrase-text">"Walking through hot sticky mud"</div>
+          <span class="phrase-badge badge-characteristic">Characteristic</span>
+        </div>
+        <div class="phrase-card__body">
+          <div class="phrase-meta">
+            <span class="pm-label">Context</span><span class="pm-value">Grinding effort, difficult periods that feel static</span>
+            <span class="pm-label">Use in</span><span class="pm-value">Professional — vivid, original, immediately relatable</span>
+          </div>
+          <div class="phrase-card__quote">"It felt like walking through hot sticky mud. Every day felt like nothing was happening and nothing was moving."</div>
+        </div>
+      </div>
+
+      <div class="phrase-card">
+        <div class="phrase-card__top">
+          <div class="phrase-text">"They're solving the wrong problem"</div>
+          <span class="phrase-badge badge-recurring">Recurring</span>
+        </div>
+        <div class="phrase-card__body">
+          <div class="phrase-meta">
+            <span class="pm-label">Context</span><span class="pm-value">Industry critique, misdiagnosis of what people actually need</span>
+            <span class="pm-label">Use in</span><span class="pm-value">Professional — strong hook or content premise</span>
+          </div>
+          <div class="phrase-card__quote">"They're solving the wrong problem. They think they need more information, but actually what they need is to clear out the trauma."</div>
+        </div>
+      </div>
+
+      <div class="phrase-card">
+        <div class="phrase-card__top">
+          <div class="phrase-text">"Your results will never exceed your self-concept"</div>
+          <span class="phrase-badge badge-recurring">Recurring</span>
+        </div>
+        <div class="phrase-card__body">
+          <div class="phrase-meta">
+            <span class="pm-label">Context</span><span class="pm-value">Core teaching, the reframe, the moment an insight lands</span>
+            <span class="pm-label">Use in</span><span class="pm-value">Professional — clean, quotable, teachable</span>
+          </div>
+          <div class="phrase-card__quote">"I teach them that it goes beyond just mindset. Your results will never exceed what your self-concept is."</div>
+        </div>
+      </div>
+
+      <div class="phrase-card">
+        <div class="phrase-card__top">
+          <div class="phrase-text">"No matter what, no matter the odds, I can do it"</div>
+          <span class="phrase-badge badge-recurring">Recurring</span>
+        </div>
+        <div class="phrase-card__body">
+          <div class="phrase-meta">
+            <span class="pm-label">Context</span><span class="pm-value">Resilience, personal foundation, origin value</span>
+            <span class="pm-label">Use in</span><span class="pm-value">Professional — strong for brand narrative and stage work</span>
+          </div>
+          <div class="phrase-card__quote">"That principle is no matter what, no matter the odds, I can do it, and it's that resilience."</div>
+        </div>
+      </div>
+
+      <div class="phrase-card">
+        <div class="phrase-card__top">
+          <div class="phrase-text">"I felt so trapped and I felt so stuck"</div>
+          <span class="phrase-badge badge-characteristic">Characteristic</span>
+        </div>
+        <div class="phrase-card__body">
+          <div class="phrase-meta">
+            <span class="pm-label">Context</span><span class="pm-value">The emotional texture of constraint — mirror language for his ideal client</span>
+            <span class="pm-label">Use in</span><span class="pm-value">Professional — deeply resonant for the person he serves</span>
+          </div>
+          <div class="phrase-card__quote">"I felt so trapped and I felt so stuck, and it was really like a gut punch."</div>
+        </div>
+      </div>
+
+      <div class="phrase-card">
+        <div class="phrase-card__top">
+          <div class="phrase-text">"I hated it, and I never want to be in that situation ever again"</div>
+          <span class="phrase-badge badge-characteristic">Characteristic</span>
+        </div>
+        <div class="phrase-card__body">
+          <div class="phrase-meta">
+            <span class="pm-label">Context</span><span class="pm-value">Closing a hard chapter with finality and resolve</span>
+            <span class="pm-label">Use in</span><span class="pm-value">Professional — especially in vulnerability content</span>
+          </div>
+          <div class="phrase-card__quote">"Just to not be able to pay for food and not be able to pay bills and to be letting people down, it was just horrible. I hated it, and I never want to be in that situation ever again."</div>
+        </div>
+      </div>
+
+      <div class="phrase-card">
+        <div class="phrase-card__top">
+          <div class="phrase-text">"I love that work"</div>
+          <span class="phrase-badge badge-recurring">Recurring</span>
+        </div>
+        <div class="phrase-card__body">
+          <div class="phrase-meta">
+            <span class="pm-label">Context</span><span class="pm-value">Closing a description of his craft with genuine joy</span>
+            <span class="pm-label">Use in</span><span class="pm-value">Professional — authentic close on any piece about purpose</span>
+          </div>
+          <div class="phrase-card__quote">"Working on people's personal development, helping them grow, helping them get over fear. I love that work."</div>
+        </div>
+      </div>
+
+      <div class="phrase-card">
+        <div class="phrase-card__top">
+          <div class="phrase-text">"My life was back in my control"</div>
+          <span class="phrase-badge badge-characteristic">Characteristic</span>
+        </div>
+        <div class="phrase-card__body">
+          <div class="phrase-meta">
+            <span class="pm-label">Context</span><span class="pm-value">The feeling after choosing himself over comfort or money</span>
+            <span class="pm-label">Use in</span><span class="pm-value">Professional — speaks directly to the ideal client's core desire</span>
+          </div>
+          <div class="phrase-card__quote">"I felt that freedom again, and I felt like it. My life was back in my control."</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- S6: IDEA FLOW -->
+  <section class="section" id="s6">
+    <div class="section-header">
+      <span class="section-num">SECTION 06</span>
+      <h2 class="section-title">Idea Flow Pattern</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">Dominant Pattern</div>
+      <div class="body-text">
+        <p><span class="hl">Personal experience → Lesson → Industry insight → Application</span></p>
+        <p>Tom almost never leads with a principle. He leads with what happened. Then he names what it taught him. Then he extrapolates to a broader pattern. Then he lands the practical implication.</p>
+        <div class="evidence"><div class="evidence-label">Example — Q9 in full</div><p>"The only thing that comes to my mind right now... is that what I see is people buying courses, buying seminars, thinking that's going to be the magic answer. That was the mistake I made. I kept buying courses... because I thought that was going to be the thing that was going to help me get rich. Actually, the thing that's going to help you get rich is working on your own mindset... They're solving the wrong problem. They think they need more information, but actually what they need is to clear out the trauma."</p></div>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">How He Builds Credibility</div>
+      <div class="body-text">
+        <p>Entirely through personal experience — including failure. Tom never name-drops credentials without grounding them in story. His credibility is built through specificity: exact numbers, named clients, named decisions, named feelings.</p>
+        <div class="evidence"><div class="evidence-label">Evidence</div><p>"My salary was like 40 grand with a 6 grand car bonus, and then I'd managed to make 39 thousand in revenue."</p></div>
+        <p>The precision is the proof.</p>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">How He Handles Complexity</div>
+      <div class="body-text">
+        <p>Three techniques, used in combination:</p>
+        <p><strong>1.</strong> Analogy and physical metaphor — "life force particles," "red zone / green zone," "hot sticky mud," "gut punch"</p>
+        <p><strong>2.</strong> Natural threes — self-image, self-ideals, self-esteem. Red zone, green zone, golden magic zone. He sequences in threes without being told to.</p>
+        <p><strong>3.</strong> Worked example — he demonstrates through a specific client: <span class="hl">"He wanted help with his marketing. I didn't teach him anything about marketing. I just processed him..."</span></p>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">How He Closes a Thought</div>
+      <div class="body-text">
+        <p>Short, declarative sentence. A restatement at a higher level of clarity. He never closes with a question and never leaves things hanging.</p>
+        <div class="evidence"><div class="evidence-label">Evidence</div><p>"That has always served me in every situation in my life." / "My life was back in my control." / "I hated it, and I never want to be in that situation ever again." / "I love that work."</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7: AUTHENTICITY MARKERS -->
+  <section class="section" id="s7">
+    <div class="section-header">
+      <span class="section-num">SECTION 07</span>
+      <h2 class="section-title">Authenticity Markers</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">Communication Quirks</div>
+      <div class="body-text">
+        <p><strong>1. Doubles the emotion for emphasis.</strong> He rarely says he felt one thing — he stacks.</p>
+        <div class="evidence"><div class="evidence-label">Evidence</div><p>"I felt so trapped and I felt so stuck." / "I'm gonna quit. I'm gonna quit." / "So tough to get things going, so tough to be noticed."</p></div>
+        <p><strong>2. Names the physical sensation of emotional moments.</strong> He doesn't just say he was disappointed — he says it felt like something specific and bodily.</p>
+        <div class="evidence"><div class="evidence-label">Evidence</div><p>"It was really like a gut punch." / "It felt like walking through hot sticky mud." / "I had tears in my eyes."</p></div>
+        <p><strong>3. Profanity as a precision tool, not decoration.</strong> One expletive in the written answers ("fuck it"), used to mark the exact moment a decision crystallised. Not casual, not repeated.</p>
+        <p><strong>4. Admits uncertainty without apology, then continues anyway.</strong></p>
+        <div class="evidence"><div class="evidence-label">Evidence</div><p>"I'm not too sure that it makes people stop and say, 'I've never seen it that way.'" — states the limit of certainty, then answers the question fully anyway.</p></div>
+        <p><strong>5. Grounds principles in situations before naming them.</strong> The lesson always arrives after the story. Consistent across every single answer.</p>
+        <div class="evidence"><div class="evidence-label">Evidence</div><p>He tells the A-level story in full before saying: "That taught me just to be resilient." Tells the full debt story before naming what it cost and what it taught.</p></div>
+        <p><strong>6. "Screw this" / "you know what" as decision pivots.</strong> These mark genuine turning points — not rhetorical flourishes. The signal that something in Tom changed in that moment.</p>
+        <p><strong>7. Prices and percentages appear naturally, without being led.</strong> "£4,000 a month," "39 thousand," "over 100%," "2,000%," "six years." Specificity as texture, not proof.</p>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">Perspective Patterns</div>
+      <div class="body-text">
+        <p><strong>1. Freedom is the ultimate metric.</strong> Every situation is evaluated through this lens. More money that costs freedom is not a good deal.</p>
+        <div class="evidence"><div class="evidence-label">Evidence</div><p>"I felt that freedom again, and I felt like it. My life was back in my control."</p></div>
+        <p><strong>2. The inner work precedes the outer result.</strong> Consistent across Q9, Q10, Q11, Q15. You cannot achieve outcomes your self-concept doesn't permit.</p>
+        <div class="evidence"><div class="evidence-label">Evidence</div><p>"They're solving the wrong problem. They think they need more information."</p></div>
+        <p><strong>3. Real people are the proof.</strong> Not market research. Not frameworks. Named clients. Named moments. Exact figures. Ben. The client in India. Mac. Blair.</p>
+        <p><strong>4. The coaching industry is broken — and he knows why from both sides.</strong> He positions from having lived it as both buyer and provider.</p>
+        <div class="evidence"><div class="evidence-label">Evidence</div><p>"There were such big promises, and they make you feel so good, but the reality is far different."</p></div>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">Values That Come Through</div>
+      <div class="body-text">
+        <p><strong>Freedom</strong> — mentioned directly and indirectly in Q1, Q3, Q5, Q7, Q12. The most repeated concept across all answers.</p>
+        <p><strong>Integrity</strong> — he uses "out of integrity" as a character verdict and holds himself to the same standard. He left £4,000 a month because the environment violated this.</p>
+        <p><strong>Honesty</strong> — he admits failure, debt, shame, not reaching his millionaire goal. He does not manage his image.</p>
+        <p><strong>Depth over surface</strong> — surface fixes don't work. Real change is internal, deep, spiritual, not motivational. Consistent across Q9, Q10, Q11.</p>
+        <p><strong>Results for real people</strong> — his pride is always anchored in what changed for someone specific. Not his method. Not his reputation. The person.</p>
+        <div class="evidence"><div class="evidence-label">Evidence</div><p>"I love that work."</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S8: RED FLAGS -->
+  <section class="section" id="s8">
+    <div class="section-header">
+      <span class="section-num">SECTION 08</span>
+      <h2 class="section-title">Red Flags — What Tom Would Never Say</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">Language Tom Never Used Across All 15 Answers</div>
+      <div class="body-text" style="margin-bottom:24px;">
+        <p>These words never appeared. Content written in his name should not contain them:</p>
+        <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:8px;">
+          <span class="tag" style="background:rgba(200,60,60,0.08); border-color:rgba(200,60,60,0.25); color:#E07070;">leverage</span>
+          <span class="tag" style="background:rgba(200,60,60,0.08); border-color:rgba(200,60,60,0.25); color:#E07070;">synergy</span>
+          <span class="tag" style="background:rgba(200,60,60,0.08); border-color:rgba(200,60,60,0.25); color:#E07070;">thought leader</span>
+          <span class="tag" style="background:rgba(200,60,60,0.08); border-color:rgba(200,60,60,0.25); color:#E07070;">disruptive</span>
+          <span class="tag" style="background:rgba(200,60,60,0.08); border-color:rgba(200,60,60,0.25); color:#E07070;">pivot</span>
+          <span class="tag" style="background:rgba(200,60,60,0.08); border-color:rgba(200,60,60,0.25); color:#E07070;">authentic (self-description)</span>
+          <span class="tag" style="background:rgba(200,60,60,0.08); border-color:rgba(200,60,60,0.25); color:#E07070;">game-changer</span>
+          <span class="tag" style="background:rgba(200,60,60,0.08); border-color:rgba(200,60,60,0.25); color:#E07070;">hustle (approvingly)</span>
+          <span class="tag" style="background:rgba(200,60,60,0.08); border-color:rgba(200,60,60,0.25); color:#E07070;">journey (generic)</span>
+          <span class="tag" style="background:rgba(200,60,60,0.08); border-color:rgba(200,60,60,0.25); color:#E07070;">empower</span>
+          <span class="tag" style="background:rgba(200,60,60,0.08); border-color:rgba(200,60,60,0.25); color:#E07070;">unlock their potential</span>
+          <span class="tag" style="background:rgba(200,60,60,0.08); border-color:rgba(200,60,60,0.25); color:#E07070;">transformational</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">Specific Violations</div>
+      <div class="red-flags">
+        <div class="flag-item">
+          <div class="flag-phrase">✗ NEVER: "I'm passionate about helping people unlock their potential."</div>
+          <div class="flag-reason">Tom never used "passionate" or "unlock." The polished structure erases his actual voice. He would say something specific and human instead.</div>
+        </div>
+        <div class="flag-item">
+          <div class="flag-phrase">✗ NEVER: "As a thought leader in the personal development space..."</div>
+          <div class="flag-reason">He would not describe himself this way. He names what he does and what it produces — never his position in a landscape.</div>
+        </div>
+        <div class="flag-item">
+          <div class="flag-phrase">✗ NEVER: "By leveraging cutting-edge coaching frameworks..."</div>
+          <div class="flag-reason">He does not use business jargon. His frameworks have specific names — processing, life force particles, self-concept. He uses those.</div>
+        </div>
+        <div class="flag-item">
+          <div class="flag-phrase">✗ NEVER: "I've been on an incredible journey..."</div>
+          <div class="flag-reason">"Journey" in this use is too soft and generic. Tom's language is specific and physical. He uses "climb," "mud," "gut punch" — not journey.</div>
+        </div>
+        <div class="flag-item">
+          <div class="flag-phrase">✗ NEVER: "Success is just around the corner."</div>
+          <div class="flag-reason">Hype phrasing. Tom's relationship with success is complex, earned, clearly defined. He would never trivialise it.</div>
+        </div>
+        <div class="flag-item">
+          <div class="flag-phrase">✗ NEVER: "I'm here to inspire and empower you."</div>
+          <div class="flag-reason">"Empower" is precisely the surface-level coaching language he critiques. He names the specific change — never the generic promise.</div>
+        </div>
+        <div class="flag-item">
+          <div class="flag-phrase">✗ NEVER: "My clients experience transformational breakthroughs every day."</div>
+          <div class="flag-reason">Too generic, too superlative. Tom uses specific results. 100% business growth. 2,000% webinar growth. He names the person, not the aggregate.</div>
+        </div>
+        <div class="flag-item">
+          <div class="flag-phrase">✗ NEVER: "Are you ready to take your business to the next level?"</div>
+          <div class="flag-reason">He would never ask this. His questions are specific and diagnostic. This is generic CTA filler.</div>
+        </div>
+        <div class="flag-item">
+          <div class="flag-phrase">✗ NEVER: "You've got this."</div>
+          <div class="flag-reason">Too lightweight for his register. He would say something specific about what the person is actually capable of and why.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-title">Structural Violations</div>
+      <div class="red-flags">
+        <div class="flag-structural">
+          <div class="flag-phrase">Never open with a statistic.</div>
+          <div class="flag-reason">Tom always opens with a situation or a feeling. Numbers appear mid-story as texture, never as the hook.</div>
+        </div>
+        <div class="flag-structural">
+          <div class="flag-phrase">Never open with the lesson.</div>
+          <div class="flag-reason">The principle always follows the story. If you lead with the takeaway, it doesn't sound like Tom.</div>
+        </div>
+        <div class="flag-structural">
+          <div class="flag-phrase">Never close with a question.</div>
+          <div class="flag-reason">Tom closes with conviction — short declarative sentences. He does not leave things hanging.</div>
+        </div>
+        <div class="flag-structural">
+          <div class="flag-phrase">Never stack three long sentences without a landing beat.</div>
+          <div class="flag-reason">Tom's rhythm requires a short sentence — a landing beat — every few lines. Without it, the voice loses its natural energy.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVATION KEY -->
+  <section class="section" id="key">
+    <div class="section-header">
+      <span class="section-num">ACTIVATION KEY</span>
+      <h2 class="section-title">Claude Activation Key</h2>
+      <div class="section-rule"></div>
+    </div>
+    <p class="body-text" style="margin-bottom:32px;">Paste this at the start of any Claude session where you want content written in your voice. Everything derived from this document.</p>
+
+    <div class="activation-key">
+      <div class="ak-header">
+        <div class="ak-header-title">VOICE ACTIVATION — TOM COOKE</div>
+        <div class="ak-header-label">Copy &amp; Paste to Claude</div>
+      </div>
+      <div class="ak-body">
+        <div class="ak-voice">You are writing LinkedIn content and brand copy for Tom Cooke, a business coach and mentor in Leeds, UK, trading as Power Mindset Ltd. He is a self-made coach who went through debt, lockdown, and the wrong decisions before figuring out the real problem — and now helps business owners do the same, with specificity, warmth, and zero hype.</div>
+        <div class="ak-rules">
+          <div class="ak-rule">
+            <span class="ak-rule-num">1.</span>
+            <span class="ak-rule-text"><strong>Sentence rhythm:</strong> Mix medium explanatory sentences (10–15 words) with short punchy declarations (5–8 words) at emotional peaks. Never three long sentences without a short landing beat. Build, build, land.</span>
+          </div>
+          <div class="ak-rule">
+            <span class="ak-rule-num">2.</span>
+            <span class="ak-rule-text"><strong>Vocabulary:</strong> Plain everyday English. Use Tom's own terms naturally when relevant: processing, life force particles, red zone, green zone, golden magic zone, self-concept, self-image, self-ideals, self-esteem. Grade 7–8 reading level. No jargon outside his own framework.</span>
+          </div>
+          <div class="ak-rule">
+            <span class="ak-rule-num">3.</span>
+            <span class="ak-rule-text"><strong>Emotional register:</strong> Reflective confidence. He has lived through hard things and processed them. Not performing vulnerability — reporting it. Warm authority when describing his work. Direct and calm. Never cold, never hype.</span>
+          </div>
+          <div class="ak-rule">
+            <span class="ak-rule-num">4.</span>
+            <span class="ak-rule-text"><strong>Always include:</strong> Ground every principle in a story or specific situation before naming it. Use physical metaphors for emotional states. Specific numbers where they appear naturally. The personal pivot signal: "you know what," "screw this," or a short declarative that names the decision.</span>
+          </div>
+          <div class="ak-rule">
+            <span class="ak-rule-num">5.</span>
+            <span class="ak-rule-text"><strong>Never write:</strong> "leverage," "synergy," "hustle" (approvingly), "empower," "transformational," "thought leader," "journey" (generic), "unlock their potential," or generic CTA questions ("Are you ready to..."). Never open with a statistic. Never open with the lesson before the story. Never close with a question.</span>
+          </div>
+          <div class="ak-rule">
+            <span class="ak-rule-num">6.</span>
+            <span class="ak-rule-text"><strong>Idea flow:</strong> Situation or personal story first. Emotional impact named. What changed or what was learned. Broader pattern observed. Practical implication or invitation. The principle arrives after the story — never before.</span>
+          </div>
+          <div class="ak-rule">
+            <span class="ak-rule-num">7.</span>
+            <span class="ak-rule-text"><strong>Proof style:</strong> Specific real people with specific real results. Named experiences. Exact figures. Ben grew his business over 100%. Client in India grew 2,000%. Never aggregate client results into a vague claim. Precision is the proof.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<div class="gold-rule"></div>
+<footer class="doc-footer">
+  <div>
+    <div class="footer-brand">Power Mindset Ltd</div>
+    <div class="footer-sub">PERSONAL AUTHORITY FOUNDATION · PURELY PERSONAL</div>
+  </div>
+  <div class="footer-doc">
+    <div>Tom Cooke · June 2026</div>
+    <div style="margin-top:4px;">Document 02 of 02 · Voice DNA</div>
+  </div>
+</footer>
+
+</body>
+</html>

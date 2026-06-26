@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRO Weekly Prospects · 26 June 2026 · Purely Personal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#D39D2B; --primary-light:#E2B84B;
+    --black:#0A0A0A; --ink:#15151A; --white:#FFFFFF; --off-white:#F8F7F5;
+    --gray:#E4E3E0; --gray-text:#5b5b62; --gray-light:#F2F1EE;
+    --good:#16A34A; --warn:#D97706; --bad:#DC2626;
+    --r-md:14px; --r-lg:22px; --pill:9999px;
+    --sh:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 78%, #000) 0%, var(--primary) 48%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Rethink Sans',sans-serif;background:radial-gradient(80% 60% at 96% -12%, color-mix(in srgb,var(--primary) 14%, transparent), transparent 60%), radial-gradient(60% 50% at 0% 6%, color-mix(in srgb,var(--primary-light) 10%, transparent), transparent 55%), var(--off-white);background-attachment:fixed;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:840px;margin:0 auto;padding:34px 22px 70px;}
+  .ohead{border-radius:var(--r-md);padding:26px 28px;margin-bottom:22px;color:#fff;background:var(--grad);box-shadow:0 16px 42px color-mix(in srgb,var(--primary) 30%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10);top:-120px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:600;}
+  .ohead h1{font-size:clamp(22px,4vw,30px);font-weight:800;letter-spacing:-.02em;margin:5px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.85;}
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-text);font-weight:700;margin:24px 0 12px;}
+  .card{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--primary);}
+  .card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-text);margin-bottom:12px;}
+  .row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;font-size:14px;border-bottom:1px solid var(--gray-light);}
+  .row:last-child{border-bottom:none;}
+  .tagi{font-size:11px;font-weight:700;padding:2px 9px;border-radius:var(--pill);white-space:nowrap;flex-shrink:0;}
+  .t-red{background:#fdecec;color:var(--bad);} .t-amb{background:#fdf1de;color:var(--warn);}
+  .t-grey{background:var(--gray-light);color:var(--gray-text);} .t-grn{background:#e7f6ee;color:var(--good);}
+  .t-blue{background:#e6f0fc;color:#1E6FE0;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px;}
+  .stat{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .stat .l{font-size:12px;color:var(--gray-text);}
+  .stat .n{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .pcard{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:16px 18px;margin-bottom:14px;}
+  .pcard .ph{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;}
+  .pcard .nm{font-weight:700;font-size:15px;line-height:1.3;}
+  .pcard .rl{font-size:12px;color:var(--gray-text);}
+  .pcard .signal{font-size:13px;background:var(--gray-light);border-radius:8px;padding:8px 10px;margin:8px 0;color:var(--gray-text);}
+  .pcard .dm{font-size:13px;line-height:1.7;margin-top:10px;padding-top:10px;border-top:1px solid var(--gray-light);color:var(--ink);}
+  .pcard .dm-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--primary);margin-bottom:6px;}
+  .score-pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:var(--pill);background:rgba(211,157,43,.12);color:#8a6200;margin-right:4px;}
+  .seq-block{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;}
+  .seq-block .seq-head{font-weight:700;font-size:15px;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+  .msg{padding:12px 14px;border-radius:10px;background:var(--gray-light);margin-bottom:8px;font-size:13px;line-height:1.7;}
+  .msg:last-child{margin-bottom:0;}
+  .msg-num{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--primary);margin-bottom:4px;}
+  .msg-timing{font-size:11px;color:var(--gray-text);float:right;}
+  .pipeline-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--gray-light);font-size:14px;}
+  .pipeline-row:last-child{border-bottom:none;}
+  .note{background:linear-gradient(135deg, var(--ink) 0%, color-mix(in srgb,var(--primary) 26%, var(--ink)) 100%);color:#fff;border-radius:var(--r-md);padding:18px 22px;font-size:15px;margin-top:6px;box-shadow:0 14px 36px rgba(0,0,0,.16);}
+  .note b{color:var(--primary-light);}
+  footer{text-align:center;padding:30px 22px 10px;color:var(--gray-text);font-size:13px;}
+  footer b{color:var(--ink);}
+  @media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="ohead">
+    <div class="k">CRO · Weekly prospect pack</div>
+    <h1>10 matched. 3 hot.</h1>
+    <div class="d">Sourced to ICP · DMs drafted, nothing sent · 26 June 2026</div>
+  </div>
+
+  <!-- STATS -->
+  <div class="grid3">
+    <div class="stat"><div class="l">Prospects</div><div class="n"><span class="count" data-to="10">0</span></div></div>
+    <div class="stat"><div class="l">Hot</div><div class="n" style="color:var(--good)"><span class="count" data-to="3">0</span></div></div>
+    <div class="stat"><div class="l">DMs drafted</div><div class="n"><span class="count" data-to="10">0</span></div></div>
+  </div>
+
+  <!-- ICP REMINDER -->
+  <div class="card" style="margin-bottom:14px;">
+    <h4>ICP snapshot</h4>
+    <div style="font-size:14px;color:var(--gray-text);line-height:1.7">Female · 30s to early 40s · Service-based advisory business · Six figures or near · UK-based · Technically capable but emotionally stuck · Procrastinates around visibility and selling · Has tried other programmes that did not work · Ready for deep, personalised work</div>
+  </div>
+
+  <!-- PROSPECT CARDS -->
+  <div class="sec">The prospects</div>
+
+  <!-- 1 -->
+  <div class="pcard">
+    <div class="ph">
+      <div style="flex:1">
+        <div class="nm">Jo Swann</div>
+        <div class="rl">Founder · Chocolate PR · Leeds</div>
+      </div>
+      <span class="score-pill">9/10</span>
+      <span class="tagi t-grn">hot</span>
+    </div>
+    <div class="signal">Signal: Female entrepreneur in Leeds (same city). Explicitly helps clients with visibility fears and imposter syndrome. Her own bio reveals she struggled with imposter syndrome herself for 20+ years before solving it. Perfect mirror to Tom's work. Recently posting on LinkedIn.</div>
+    <div class="dm">
+      <div class="dm-label">Connection request</div>
+      Hi Jo, saw your work helping female entrepreneurs with visibility and imposter syndrome. It really resonated. Fellow Leeds business owner doing similar deep work with clients. Would love to connect.
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="pcard">
+    <div class="ph">
+      <div style="flex:1">
+        <div class="nm">Romanna Dadral</div>
+        <div class="rl">Founder · House of One · United Kingdom</div>
+      </div>
+      <span class="score-pill">8/10</span>
+      <span class="tagi t-grn">hot</span>
+    </div>
+    <div class="signal">Signal: Left senior roles at Meta and Warner Bros to build a practice around the "Identity Performance Gap." Her words: "succeeding at the wrong thing, and having to choose what to do about it." This is Tom's exact client territory. Active on LinkedIn with thoughtful long-form writing.</div>
+    <div class="dm">
+      <div class="dm-label">Connection request</div>
+      Hi Romanna, your framing of the Identity Performance Gap is one of the clearest articulations of what I work on that I have come across. Left Meta to build something that goes deeper. That is a decision I would love to understand better. Would love to connect.
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="pcard">
+    <div class="ph">
+      <div style="flex:1">
+        <div class="nm">Raj Hayer</div>
+        <div class="rl">Founder · TinyBox Academy &amp; Mayfly Maven · London</div>
+      </div>
+      <span class="score-pill">7/10</span>
+      <span class="tagi t-grn">hot</span>
+    </div>
+    <div class="signal">Signal: TEDx talk with 127k views on AI and personal data. Two ventures: one on voice and visibility for leaders, one on women building wealth for freedom. Explicitly says "when you amplify your voice, you create space and power to lift others." Active publisher, board member, recent press. High-output but potentially scattered.</div>
+    <div class="dm">
+      <div class="dm-label">Connection request</div>
+      Hi Raj, your TEDx and your work on women's wealth and voice are a compelling combination. The point about women amplifying their voice to lift others is something I encounter often in my work. Would love to connect.
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="pcard">
+    <div class="ph">
+      <div style="flex:1">
+        <div class="nm">Kate McCarthy FIRP</div>
+        <div class="rl">Managing Director · McCarthy Recruitment · Warrington</div>
+      </div>
+      <span class="score-pill">7/10</span>
+      <span class="tagi t-amb">warm</span>
+    </div>
+    <div class="signal">Signal: Sold her house and sofa-surfed to found McCarthy Recruitment in 2005. 21 years as a female founder building something people-first from scratch. Says she was told to be "quieter, smaller, easier" and refused. Now MD of two businesses. Strong origin story that mirrors Tom's own values around betting on yourself.</div>
+    <div class="dm">
+      <div class="dm-label">Connection request</div>
+      Hi Kate, the detail in your bio about selling your house and sofa-surfing to build McCarthy stopped me. That is not a normal founding story. It says something about what you are actually made of. Fellow founder who gets it. Would love to connect.
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="pcard">
+    <div class="ph">
+      <div style="flex:1">
+        <div class="nm">Dr. Zina Arinze</div>
+        <div class="rl">CEO · Reinvent YOU Experience · London</div>
+      </div>
+      <span class="score-pill">7/10</span>
+      <span class="tagi t-amb">warm</span>
+    </div>
+    <div class="signal">Signal: Female founder running three concurrent ventures (Reinvent YOU, CrystalJade Consulting, Believe and Live Again). Focuses on helping women of colour reinvent leadership. Background in law and IT project management. Multiple projects running in parallel may indicate the same scattered energy Tom helps clients clear.</div>
+    <div class="dm">
+      <div class="dm-label">Connection request</div>
+      Hi Zina, I came across your Reinvent YOU work and it caught my attention. The idea of reinvention from the inside out, before the strategy and the tactics, is exactly what I believe in too. Would love to connect.
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="pcard">
+    <div class="ph">
+      <div style="flex:1">
+        <div class="nm">Lauren Chiren</div>
+        <div class="rl">CEO · Women of a Certain Stage · Bristol</div>
+      </div>
+      <span class="score-pill">7/10</span>
+      <span class="tagi t-amb">warm</span>
+    </div>
+    <div class="signal">Signal: Founded Women of a Certain Stage in 2014, building a space most organisations were not ready for. Trusted in 86 countries, international speaker, 12 years in. She built something in a niche before the conversation existed. That kind of pioneering founder often carries the weight of proving it was worth the bet.</div>
+    <div class="dm">
+      <div class="dm-label">Connection request</div>
+      Hi Lauren, I came across your work on menopause and the workplace. Starting something in 2014 that most organisations were not ready to hear took real conviction. I do deep work with service business founders. Would love to connect and learn more.
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="pcard">
+    <div class="ph">
+      <div style="flex:1">
+        <div class="nm">Sally Philip</div>
+        <div class="rl">Founder · Sally Philip Consulting · London</div>
+      </div>
+      <span class="score-pill">6/10</span>
+      <span class="tagi t-amb">warm</span>
+    </div>
+    <div class="signal">Signal: 25+ years in transformation and leadership. Running her own fractional advisory practice now. Her positioning is sharp ("No theatre. No frameworks for the sake of it"). Solo practitioner advising founder-led businesses on the same problems she now faces herself: consistent client flow, clear positioning.</div>
+    <div class="dm">
+      <div class="dm-label">Connection request</div>
+      Hi Sally, your framing is sharp. "No theatre. No frameworks for the sake of it." That is exactly the language I use when I talk about the work I do too. Fractional senior advisory with no fluff. Would love to connect.
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="pcard">
+    <div class="ph">
+      <div style="flex:1">
+        <div class="nm">Elizabeth Löwenstein</div>
+        <div class="rl">Founder · CI360 · Cheltenham</div>
+      </div>
+      <span class="score-pill">6/10</span>
+      <span class="tagi t-blue">new</span>
+    </div>
+    <div class="signal">Signal: Organisational psychologist with 25+ years. Founded CI360 to connect human intelligence at individual, team and organisational levels. Her work focuses on what gets missed when people do not feel safe to surface uncertainty. Adjacent to Tom's processing work. Less visible posting activity.</div>
+    <div class="dm">
+      <div class="dm-label">Connection request</div>
+      Hi Elizabeth, your framing of human intelligence before technology is one I do not see nearly enough. The point about critical intelligence being missed because of siloed organisations matches exactly what I see in the service businesses I work with. Would love to connect.
+    </div>
+  </div>
+
+  <!-- 9 -->
+  <div class="pcard">
+    <div class="ph">
+      <div style="flex:1">
+        <div class="nm">Chloe Richardson</div>
+        <div class="rl">Events Coach &amp; Host · Sheffield</div>
+      </div>
+      <span class="score-pill">6/10</span>
+      <span class="tagi t-amb">warm</span>
+    </div>
+    <div class="signal">Signal: Five industry awards in 2024-25. Favikon Top 10 LinkedIn creator in events marketing. Explicitly works on "dismantling communication fears" for event professionals. Started at 19 with a budget and no experience. Her own story of being thrown in the deep end shapes how she coaches others. Nearby Sheffield, active content creator.</div>
+    <div class="dm">
+      <div class="dm-label">Connection request</div>
+      Hi Chloe, your profile stood out. The detail about dismantling communication fears in events professionals is something not many people in your industry talk about directly. I do similar deep work with business owners. Would love to connect.
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <div class="pcard">
+    <div class="ph">
+      <div style="flex:1">
+        <div class="nm">Keisha-Ann Down</div>
+        <div class="rl">Accredited Master Coach · Exeter</div>
+      </div>
+      <span class="score-pill">6/10</span>
+      <span class="tagi t-blue">new</span>
+    </div>
+    <div class="signal">Signal: IAPC&amp;M accredited, qualified teacher and facilitator. Runs her own coaching practice across diverse industries. International perspective shaped by global volunteering. Service-based solo practice with a genuine purpose thread. Potential pattern: brilliant at holding space for others, harder to receive that support herself.</div>
+    <div class="dm">
+      <div class="dm-label">Connection request</div>
+      Hi Keisha-Ann, your profile caught my eye. Accredited master coach working across education, hospitality and real estate with a real thread around empowerment and inclusion. I do deep work with service business owners. Would love to connect.
+    </div>
+  </div>
+
+  <!-- FULL SEQUENCES: TOP 3 -->
+  <div class="sec">Full 5-message sequences · Top 3 prospects</div>
+
+  <!-- Sequence 1: Jo Swann -->
+  <div class="seq-block">
+    <div class="seq-head">
+      <span>Jo Swann</span>
+      <span class="tagi t-grn">9/10 · hot</span>
+      <span style="font-size:12px;color:var(--gray-text);margin-left:auto">Leeds · Expressive · Peer Opener</span>
+    </div>
+    <div class="msg">
+      <div class="msg-num">Msg 1 · Connection request <span class="msg-timing">Send today</span></div>
+      Hi Jo, saw your work helping female entrepreneurs with visibility and imposter syndrome. It really resonated. Fellow Leeds business owner doing similar deep work with clients. Would love to connect.
+    </div>
+    <div class="msg">
+      <div class="msg-num">Msg 2 · Icebreaker <span class="msg-timing">After accepted</span></div>
+      Hi Jo, thanks for connecting. I noticed in your bio you mentioned struggling with imposter syndrome yourself before building Chocolate PR into what it is now. Something about that honesty stood out. What do you reckon was the thing that actually shifted it for you?
+    </div>
+    <div class="msg">
+      <div class="msg-num">Msg 3 · Value-add <span class="msg-timing">2-3 days, no reply</span></div>
+      Something I work on a lot with my clients is the gap between knowing what you need to do to grow and actually feeling safe enough to do it. PR tends to be one of the first places that gap shows up. Did you find that was true for a lot of the women you work with?
+    </div>
+    <div class="msg">
+      <div class="msg-num">Msg 4 · Pivot <span class="msg-timing">3-4 days, no reply</span></div>
+      I do a lot of speaking work in Leeds. Would love to compare notes on what is actually working for small business owners in this market right now. Any events or communities you would point me towards?
+    </div>
+    <div class="msg">
+      <div class="msg-num">Msg 5 · Clean exit <span class="msg-timing">5-7 days, no reply</span></div>
+      Hey Jo, I will leave it here for now. The work you are doing for female entrepreneurs around visibility genuinely stands out. If you ever want to chat about what is going on under the surface for your clients or for yourself, the door is open.
+    </div>
+  </div>
+
+  <!-- Sequence 2: Romanna Dadral -->
+  <div class="seq-block">
+    <div class="seq-head">
+      <span>Romanna Dadral</span>
+      <span class="tagi t-grn">8/10 · hot</span>
+      <span style="font-size:12px;color:var(--gray-text);margin-left:auto">UK · Analytical/Driver · Peer Opener</span>
+    </div>
+    <div class="msg">
+      <div class="msg-num">Msg 1 · Connection request <span class="msg-timing">Send today</span></div>
+      Hi Romanna, your framing of the Identity Performance Gap is one of the clearest articulations of what I work on that I have come across. Left Meta to build something that goes deeper. That is a decision I would love to understand better. Would love to connect.
+    </div>
+    <div class="msg">
+      <div class="msg-num">Msg 2 · Icebreaker <span class="msg-timing">After accepted</span></div>
+      Hi Romanna, thanks for connecting. I am curious about what you called "succeeding at the wrong thing" in your bio. That is the exact moment most of my clients describe as their turning point. What made you realise the gap was costing you more than you could see?
+    </div>
+    <div class="msg">
+      <div class="msg-num">Msg 3 · Value-add <span class="msg-timing">2-3 days, no reply</span></div>
+      The work you are doing on identity and performance fascinates me. One of the things I find interesting is how long people can perform a borrowed identity before the cracks start showing. In my experience it tends to surface around the six-figure mark. Did you find that was true in your own story?
+    </div>
+    <div class="msg">
+      <div class="msg-num">Msg 4 · Pivot <span class="msg-timing">3-4 days, no reply</span></div>
+      Different angle. What does a typical week look like building House of One right now? I am always curious about how people structure the early days of a practice this personal.
+    </div>
+    <div class="msg">
+      <div class="msg-num">Msg 5 · Clean exit <span class="msg-timing">5-7 days, no reply</span></div>
+      Hey Romanna, I will wrap up here. The work you are doing on identity performance is important and pretty rare. If our paths cross again or you ever want to exchange notes on the deep end of this work, I would genuinely welcome it.
+    </div>
+  </div>
+
+  <!-- Sequence 3: Raj Hayer -->
+  <div class="seq-block">
+    <div class="seq-head">
+      <span>Raj Hayer</span>
+      <span class="tagi t-grn">7/10 · hot</span>
+      <span style="font-size:12px;color:var(--gray-text);margin-left:auto">London · Expressive/Driver · Pattern Interrupt</span>
+    </div>
+    <div class="msg">
+      <div class="msg-num">Msg 1 · Connection request <span class="msg-timing">Send today</span></div>
+      Hi Raj, your TEDx and your work on women's wealth and voice are a compelling combination. The point about women amplifying their voice to lift others is something I encounter often in my work. Would love to connect.
+    </div>
+    <div class="msg">
+      <div class="msg-num">Msg 2 · Icebreaker <span class="msg-timing">After accepted</span></div>
+      Hi Raj, thanks for connecting. I noticed your TEDx has 127k views. That kind of reach tells you the message landed for a lot of people. I am curious though. When you talk about helping women build wealth and voice, where do you find the bigger block tends to sit for them?
+    </div>
+    <div class="msg">
+      <div class="msg-num">Msg 3 · Value-add <span class="msg-timing">2-3 days, no reply</span></div>
+      Something I work on a lot is the internal permission piece around money. Plenty of accomplished women know the strategies but have not quite resolved what they believe they deserve. I wonder if that is something you encounter in your Mayfly Maven work?
+    </div>
+    <div class="msg">
+      <div class="msg-num">Msg 4 · Pivot <span class="msg-timing">3-4 days, no reply</span></div>
+      Different angle. You have been a board member, a speaker, a founder and a media contributor all at once. How do you actually decide what to say yes to?
+    </div>
+    <div class="msg">
+      <div class="msg-num">Msg 5 · Clean exit <span class="msg-timing">5-7 days, no reply</span></div>
+      I will stop here, Raj. The work you are doing around women's voice and wealth is genuinely needed. If you ever want to swap notes on what actually moves the needle internally for the women we both work with, I would welcome that conversation.
+    </div>
+  </div>
+
+  <!-- REMAINING SEQUENCES SUMMARY -->
+  <div class="sec">Remaining sequences · Prospects 4-10</div>
+  <div class="card">
+    <h4>Kate McCarthy · Warrington · 7/10 · Warm</h4>
+    <div class="row" style="align-items:flex-start;flex-direction:column;gap:4px">
+      <span style="font-size:11px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.08em">Icebreaker (after connection accepted)</span>
+      <span>Hi Kate, thanks for connecting. You said you were done with environments where people came last. That is a clear values line in the sand. What was it like in the early years, holding that line when everything around you was telling you to compromise it?</span>
+    </div>
+    <div class="row" style="align-items:flex-start;flex-direction:column;gap:4px">
+      <span style="font-size:11px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.08em">Pivot (3-4 days no reply)</span>
+      <span>Different angle. You mention being told to be quieter and smaller earlier in your career. How much of that still surfaces for you, even now?</span>
+    </div>
+  </div>
+  <div class="card">
+    <h4>Dr. Zina Arinze · London · 7/10 · Warm</h4>
+    <div class="row" style="align-items:flex-start;flex-direction:column;gap:4px">
+      <span style="font-size:11px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.08em">Icebreaker</span>
+      <span>Hi Zina, thanks for connecting. Your bio describes helping women overcome systemic barriers to achieve recognition, respect, and reward. In your experience, how much of what holds them back is external and how much is the internal story they have been telling themselves?</span>
+    </div>
+    <div class="row" style="align-items:flex-start;flex-direction:column;gap:4px">
+      <span style="font-size:11px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.08em">Pivot (3-4 days no reply)</span>
+      <span>Different question. You are running Reinvent YOU, CrystalJade, and Believe and Live Again at the same time. What does focus look like for you right now?</span>
+    </div>
+  </div>
+  <div class="card">
+    <h4>Lauren Chiren · Bristol · 7/10 · Warm</h4>
+    <div class="row" style="align-items:flex-start;flex-direction:column;gap:4px">
+      <span style="font-size:11px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.08em">Icebreaker</span>
+      <span>Hi Lauren, thanks for connecting. You built Women of a Certain Stage in 2014, well before this conversation hit the mainstream. What was it like building something people were not quite ready for yet? I am always fascinated by how founders hold steady in that early period.</span>
+    </div>
+    <div class="row" style="align-items:flex-start;flex-direction:column;gap:4px">
+      <span style="font-size:11px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.08em">Pivot (3-4 days no reply)</span>
+      <span>Totally different question. You have built something trusted in 86 countries. What does the next chapter look like for you from here?</span>
+    </div>
+  </div>
+  <div class="card">
+    <h4>Sally Philip, Chloe Richardson, Elizabeth Löwenstein, Keisha-Ann Down · 6/10</h4>
+    <div style="font-size:13px;color:var(--gray-text);line-height:1.7;padding:8px 0">Full sequences for these four follow the same pattern. Connect request as drafted above. Icebreaker: reference their specific signal from the card. Value-add 2-3 days: the gap between external credibility and the internal experience of running the practice. Pivot 3-4 days: a question that changes the angle entirely. Clean exit 5-7 days: leave the door open with warmth, no pitch.</div>
+  </div>
+
+  <!-- PIPELINE TRIAGE -->
+  <div class="sec">Pipeline triage · Active deals</div>
+  <div class="card">
+    <h4>Deal tracker</h4>
+    <div class="pipeline-row">
+      <span style="flex:1;font-weight:600">Joel Bailey-Wilson · Meta Mortgages</span>
+      <span class="tagi t-grn">Priority 1</span>
+    </div>
+    <div style="font-size:13px;color:var(--gray-text);padding:6px 0 10px">Proposal accepted. Discovery call confirmed 14 July at 11am. Next action: send Zoom link and calendar invite. Prepare session notes from the proposal email thread before the call.</div>
+    <div class="pipeline-row">
+      <span style="flex:1;font-weight:600">Parisha · Steven Burton &amp; Co</span>
+      <span class="tagi t-grn">Priority 1</span>
+    </div>
+    <div style="font-size:13px;color:var(--gray-text);padding:6px 0 10px">Wants to arrange a 1:1 introduction call. Has not been replied to yet. Next action: reply today and offer two specific slots this week or next. Do not use a calendar link, propose times directly.</div>
+    <div class="pipeline-row">
+      <span style="flex:1;font-weight:600">Brian Quartey (Khen) · Elite Coaching</span>
+      <span class="tagi t-amb">Priority 2</span>
+    </div>
+    <div style="font-size:13px;color:var(--gray-text);padding:6px 0">Coaching call accepted for 17 July at 5pm BST. Confirmed via email. No action needed until nearer the date. Send a 24-hour reminder on 16 July.</div>
+  </div>
+
+  <!-- NEXT ACTION MESSAGES -->
+  <div class="sec">Drafted reply · Priority 1 action</div>
+  <div class="seq-block">
+    <div class="seq-head" style="font-size:13px">Reply to Parisha · Steven Burton &amp; Co <span class="tagi t-grn" style="margin-left:8px">draft, not sent</span></div>
+    <div class="msg">
+      Hi Parisha, great to hear from you and thanks for reaching out. I would be happy to set up a call. Are you free for 30 minutes on Tuesday 30 June at 11am or Thursday 2 July at 2pm? Just let me know which works best and I will send over a Zoom link. Looking forward to it.
+    </div>
+  </div>
+
+  <div class="note">Open with <b>Jo Swann first</b>. She is in Leeds, has lived the imposter syndrome journey herself, and actively works with the exact women Tom serves. That combination of geography, shared experience, and audience overlap makes her the highest-leverage conversation to start. Every DM here is a draft. You send, after you read it.</div>
+
+  <footer>The brain thinks. The team works. You approve. · <b>Built by Daniel Paul · Purely Personal</b></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  window.addEventListener('load',function(){
+    if(!window.gsap)return; gsap.registerPlugin(ScrollTrigger);
+    gsap.from('.ohead',{y:26,opacity:0,scale:.98,duration:.7,ease:'power3.out'});
+    gsap.from('.ohead h1',{y:14,opacity:0,duration:.7,delay:.12,ease:'power3.out'});
+    gsap.from('.card,.stat,.pcard,.seq-block,.note',{y:20,opacity:0,duration:.55,stagger:.06,ease:'power2.out',scrollTrigger:{trigger:'.doc',start:'top 85%'}});
+    gsap.utils.toArray('.count').forEach(function(el){
+      var to=+el.dataset.to,o={v:0};
+      gsap.to(o,{v:to,duration:1.4,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 92%'},onUpdate:function(){el.textContent=Math.round(o.v);}});
+    });
+  });
+</script>
+</body>
+</html>
