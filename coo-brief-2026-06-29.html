@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COO Morning Brief — 29 June 2026</title>
+  <style>
+    :root {
+      --primary: #E8294C;
+      --primary-dim: rgba(232, 41, 76, 0.15);
+      --primary-glow: rgba(232, 41, 76, 0.35);
+      --bg: #0A0A0A;
+      --surface: #111111;
+      --surface2: #181818;
+      --border: #222222;
+      --text: #F0F0F0;
+      --text-muted: #888888;
+      --green: #22C55E;
+      --green-dim: rgba(34, 197, 94, 0.12);
+      --amber: #F59E0B;
+      --amber-dim: rgba(245, 158, 11, 0.12);
+      --red: #EF4444;
+      --red-dim: rgba(239, 68, 68, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      padding: 32px 24px 64px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-left {}
+    .brief-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .header-date {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .accent-bar {
+      width: 4px;
+      height: 52px;
+      background: linear-gradient(180deg, var(--primary) 0%, transparent 100%);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    /* ── Grid ── */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .grid .span-2 { grid-column: span 2; }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      .grid .span-2 { grid-column: span 1; }
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .card-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--primary-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .card-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ── Status dots ── */
+    .dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-green { background: var(--green); box-shadow: 0 0 6px var(--green); }
+    .dot-amber { background: var(--amber); box-shadow: 0 0 6px var(--amber); }
+    .dot-red   { background: var(--red);   box-shadow: 0 0 6px var(--red);   }
+
+    /* ── Schedule ── */
+    .event-list { display: flex; flex-direction: column; gap: 10px; }
+    .event {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--surface2);
+    }
+    .event-time {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      padding-top: 1px;
+      min-width: 90px;
+    }
+    .event-body { flex: 1; }
+    .event-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .event-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .event-link {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      background: var(--primary-dim);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .event-link:hover { background: var(--primary-glow); }
+
+    /* ── Inbox ── */
+    .inbox-list { display: flex; flex-direction: column; gap: 8px; }
+    .inbox-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 8px;
+      background: var(--surface2);
+    }
+    .inbox-item.flag-amber { border-left: 3px solid var(--amber); }
+    .inbox-item.flag-green { border-left: 3px solid var(--green); }
+    .inbox-item.flag-red   { border-left: 3px solid var(--red); }
+    .inbox-body { flex: 1; }
+    .inbox-subject {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .inbox-from {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+    .inbox-note {
+      font-size: 11px;
+      margin-top: 4px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      font-weight: 600;
+    }
+    .inbox-note.amber { color: var(--amber); background: var(--amber-dim); }
+    .inbox-note.green { color: var(--green); background: var(--green-dim); }
+    .inbox-note.red   { color: var(--red);   background: var(--red-dim); }
+
+    /* ── Tasks ── */
+    .unavailable {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      color: var(--text-muted);
+      font-size: 12px;
+      gap: 6px;
+      text-align: center;
+    }
+    .unavailable-icon { font-size: 24px; opacity: 0.4; }
+
+    /* ── Key Metric ── */
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .metric-item {
+      padding: 14px;
+      background: var(--surface2);
+      border-radius: 8px;
+      text-align: center;
+    }
+    .metric-value {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .metric-value.red   { color: var(--red); }
+    .metric-value.green { color: var(--green); }
+    .metric-value.amber { color: var(--amber); }
+    .metric-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .metric-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--red-dim);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      border-radius: 7px;
+      font-size: 12px;
+      color: var(--red);
+      font-weight: 500;
+    }
+    .metric-refreshed {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    /* ── Status badge ── */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .status-badge.green { color: var(--green); background: var(--green-dim); }
+    .status-badge.amber { color: var(--amber); background: var(--amber-dim); }
+    .status-badge.red   { color: var(--red);   background: var(--red-dim); }
+
+    /* ── Content slot ── */
+    .content-slot-body {
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--surface2);
+    }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .footer-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <div class="header">
+    <div class="header-left">
+      <div class="brief-label">COO Morning Brief</div>
+      <h1>Monday, 29 June 2026</h1>
+      <div class="header-date">Power Mindset Ltd &nbsp;·&nbsp; Weekly kickoff</div>
+    </div>
+    <div class="accent-bar"></div>
+  </div>
+
+  <div class="grid">
+
+    <!-- ── Today's Schedule ── -->
+    <div class="card span-2">
+      <div class="card-header">
+        <div class="card-icon">📅</div>
+        <span class="card-title">Today's Schedule</span>
+        <span class="status-badge green"><span class="dot dot-green"></span>3 events</span>
+      </div>
+      <div class="event-list">
+
+        <div class="event">
+          <div class="event-time">10:30 – 11:00</div>
+          <div class="event-body">
+            <div class="event-name">Simon</div>
+            <div class="event-meta">30 min &nbsp;·&nbsp; No meeting link attached</div>
+          </div>
+          <span class="status-badge green"><span class="dot dot-green"></span>On track</span>
+        </div>
+
+        <div class="event">
+          <div class="event-time">12:00 – 13:00</div>
+          <div class="event-body">
+            <div class="event-name">Paul H — MBA Coaching</div>
+            <div class="event-meta">60 min &nbsp;·&nbsp; Zoom &nbsp;·&nbsp; Paul Halladay</div>
+            <a class="event-link" href="https://us02web.zoom.us/j/83943915311" target="_blank">Join Zoom &rarr; 839 4391 5311</a>
+          </div>
+          <span class="status-badge green"><span class="dot dot-green"></span>On track</span>
+        </div>
+
+        <div class="event">
+          <div class="event-time">13:00 – 20:00</div>
+          <div class="event-body">
+            <div class="event-name">Family Time</div>
+            <div class="event-meta">7 hrs &nbsp;·&nbsp; Protected block — minimise work interruptions</div>
+          </div>
+          <span class="status-badge green"><span class="dot dot-green"></span>Blocked</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── Inbox Priorities ── -->
+    <div class="card span-2">
+      <div class="card-header">
+        <div class="card-icon">📬</div>
+        <span class="card-title">Inbox Priorities</span>
+        <span class="status-badge amber"><span class="dot dot-amber"></span>1 action needed</span>
+      </div>
+      <div class="inbox-list">
+
+        <div class="inbox-item flag-amber">
+          <span class="dot dot-amber" style="margin-top:3px;"></span>
+          <div class="inbox-body">
+            <div class="inbox-subject">FINALIZED: Layaway_Agreement_PowerMindset_PDF.pdf</div>
+            <div class="inbox-from">DocHub &nbsp;·&nbsp; no-reply@dochub.com &nbsp;·&nbsp; 28 Jun 10:01</div>
+            <span class="inbox-note amber">Review &amp; file — layaway agreement is signed and waiting for your attention</span>
+          </div>
+        </div>
+
+        <div class="inbox-item flag-green">
+          <span class="dot dot-green" style="margin-top:3px;"></span>
+          <div class="inbox-body">
+            <div class="inbox-subject">LinkedIn: New lead in Lahore</div>
+            <div class="inbox-from">LinkedIn Sales Navigator &nbsp;·&nbsp; 29 Jun 04:55 (+ 8 more leads since yesterday)</div>
+            <span class="inbox-note green">Pipeline — batch review leads when convenient; several flagged Important by Gmail</span>
+          </div>
+        </div>
+
+      </div>
+      <div style="margin-top:10px; font-size:11px; color:var(--text-muted);">
+        No emails flagged "urgent", "deadline", or "response needed" in the last 24 hours.
+      </div>
+    </div>
+
+    <!-- ── Tasks ── -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">✅</div>
+        <span class="card-title">Tasks</span>
+      </div>
+      <div class="unavailable">
+        <div class="unavailable-icon">🔌</div>
+        <strong style="color:var(--text-muted);">Notion not connected</strong>
+        <span>No tasks due today could be retrieved. Connect a Notion integration to populate this section.</span>
+      </div>
+    </div>
+
+    <!-- ── Content Slot ── -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">✍️</div>
+        <span class="card-title">Content Slot</span>
+      </div>
+      <div class="unavailable">
+        <div class="unavailable-icon">🔌</div>
+        <strong style="color:var(--text-muted);">Notion not connected</strong>
+        <span>Today's content calendar entry could not be retrieved. Connect Notion to show your scheduled post or content task.</span>
+      </div>
+    </div>
+
+    <!-- ── Key Metric ── -->
+    <div class="card span-2">
+      <div class="card-header">
+        <div class="card-icon">📊</div>
+        <span class="card-title">Key Metric &nbsp;—&nbsp; Power Mindset Ltd (Xero)</span>
+        <span class="status-badge red"><span class="dot dot-red"></span>Attention needed</span>
+      </div>
+      <div class="metric-grid">
+        <div class="metric-item">
+          <div class="metric-value red">£641</div>
+          <div class="metric-label">Cash Balance</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value green">£0</div>
+          <div class="metric-label">Receivables (owed to you)</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value green">£0</div>
+          <div class="metric-label">Payables (you owe)</div>
+        </div>
+      </div>
+      <div class="metric-note">
+        Cash balance of £641.29 is very low. No outstanding receivables means no incoming cash in the pipeline from invoices. Review cash runway and consider raising an invoice or following up on any off-system income today.
+      </div>
+      <div class="metric-refreshed">Xero last synced: 26 Jun 2026 &nbsp;·&nbsp; Currency: GBP</div>
+    </div>
+
+  </div>
+
+  <!-- ── Footer ── -->
+  <div class="footer">
+    <div class="footer-brand">
+      <div class="footer-dot"></div>
+      <span>Power Mindset Ltd &nbsp;·&nbsp; COO Brief generated 29 Jun 2026</span>
+    </div>
+    <span>Connectors: Google Calendar ✓ &nbsp; Gmail ✓ &nbsp; Xero ✓ &nbsp; Notion ✗</span>
+  </div>
+
+</body>
+</html>
