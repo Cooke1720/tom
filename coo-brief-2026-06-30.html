@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Morning Brief · 30 June 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --bg:#0A0A0A; --card:#16161A; --card-2:#1C1C20;
+    --border: rgba(255,255,255,.08); --text:#F5F5F5; --text-soft:#9A9AA2;
+    --good:#16A34A; --warn:#D97706; --bad:#DC2626;
+    --good-bg:rgba(22,163,74,.12); --warn-bg:rgba(217,119,6,.14); --bad-bg:rgba(220,38,38,.14); --grey-bg:rgba(255,255,255,.06);
+    --r-md:14px; --r-lg:22px; --pill:9999px;
+    --sh:0 1px 2px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.45);
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 78%, #000) 0%, var(--primary) 48%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Rethink Sans',sans-serif;background:radial-gradient(70% 50% at 96% -8%, color-mix(in srgb,var(--primary) 16%, transparent), transparent 60%), radial-gradient(55% 45% at 0% 4%, color-mix(in srgb,var(--primary-light) 9%, transparent), transparent 55%), var(--bg);background-attachment:fixed;color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:840px;margin:0 auto;padding:34px 22px 70px;}
+  .ohead{border-radius:var(--r-md);padding:26px 28px;margin-bottom:22px;color:#fff;background:var(--grad);box-shadow:0 16px 42px color-mix(in srgb,var(--primary) 35%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10);top:-120px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600;}
+  .ohead h1{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;margin:5px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.88;}
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-soft);font-weight:700;margin:24px 0 12px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--primary);}
+  .card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-soft);margin-bottom:12px;}
+  .lead{font-size:16px;color:var(--text);}
+  .row{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:15px;border-bottom:1px solid var(--border);}
+  .row:last-child{border-bottom:none;}
+  .row .when{color:var(--text-soft);font-size:13px;width:84px;flex-shrink:0;}
+  .row .label{font-size:14px;flex:1;color:var(--text);}
+  .row .sub{display:block;font-size:12px;color:var(--text-soft);margin-top:2px;}
+  .row .sub a{color:var(--primary-light);text-decoration:none;}
+  .flag{font-size:11px;color:var(--warn);font-weight:700;margin-left:4px;}
+  .tagi{font-size:11px;font-weight:700;padding:3px 10px;border-radius:var(--pill);margin-left:auto;white-space:nowrap;flex-shrink:0;}
+  .t-red{background:var(--bad-bg);color:#FF6B6B;} .t-amb{background:var(--warn-bg);color:#F0A93D;}
+  .t-grey{background:var(--grey-bg);color:var(--text-soft);} .t-grn{background:var(--good-bg);color:#3FCB7C;}
+  .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+  .d-grn{background:var(--good);} .d-amb{background:var(--warn);} .d-red{background:var(--bad);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .stat .l{font-size:12px;color:var(--text-soft);} .stat .n{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat .delta{font-size:13px;font-weight:700;margin-top:2px;} .up{color:#3FCB7C;} .down{color:#FF6B6B;} .flat{color:#F0A93D;}
+  .stat .setup{font-size:13px;color:var(--text-soft);margin-top:6px;line-height:1.5;}
+  .note{background:linear-gradient(135deg, #000 0%, color-mix(in srgb,var(--primary) 30%, #000) 100%);color:#fff;border-radius:var(--r-md);padding:18px 22px;font-size:15px;margin-top:6px;box-shadow:0 14px 36px rgba(0,0,0,.4);border:1px solid color-mix(in srgb,var(--primary) 40%, transparent);}
+  .note b{color:var(--primary-light);}
+  .unavailable{background:var(--card-2);border:1px dashed var(--border);border-radius:var(--r-md);padding:16px 18px;color:var(--text-soft);font-size:13.5px;margin-bottom:14px;}
+  .unavailable b{color:var(--text);}
+  footer{text-align:center;padding:30px 22px 10px;color:var(--text-soft);font-size:13px;}
+  footer b{color:var(--text);}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body data-theme="standard">
+  <div class="doc">
+
+    <div class="ohead">
+      <div class="k">COO · Morning brief</div>
+      <h1>Good morning, Tom</h1>
+      <div class="d">Tuesday, 30 June 2026 · ran while you slept</div>
+    </div>
+
+    <div class="card">
+      <h4>Today, in one line</h4>
+      <div class="lead">You're double-booked at 09:00 across two calls, 5 fresh LinkedIn leads need triage, and a £173 TaxAssist invoice is due in a week.</div>
+    </div>
+
+    <div class="sec">Today's Schedule · 5 blocks</div>
+    <div class="card">
+      <div class="row">
+        <span class="when">08:00</span>
+        <span class="label">Elite Coaching with Bobby<span class="sub"><a href="https://us02web.zoom.us/j/85752364394">Zoom</a></span></span>
+        <span class="dot d-grn"></span>
+        <span class="tagi t-grn">on track</span>
+      </div>
+      <div class="row">
+        <span class="when">09:00</span>
+        <span class="label">Mac &amp; Tom Cooke (BDM)<span class="flag">clashes with next</span><span class="sub"><a href="https://us02web.zoom.us/j/2275422626">Zoom</a></span></span>
+        <span class="dot d-amb"></span>
+        <span class="tagi t-amb">conflict</span>
+      </div>
+      <div class="row">
+        <span class="when">09:00</span>
+        <span class="label">Call with Mac, Ed, Caroline<span class="flag">double-booked, no link</span></span>
+        <span class="dot d-amb"></span>
+        <span class="tagi t-amb">conflict</span>
+      </div>
+      <div class="row">
+        <span class="when">10:00</span>
+        <span class="label">Scaline edge meeting<span class="sub">no link set</span></span>
+        <span class="dot d-amb"></span>
+        <span class="tagi t-amb">add link</span>
+      </div>
+      <div class="row">
+        <span class="when">14:30</span>
+        <span class="label">Gym<span class="sub">personal block</span></span>
+        <span class="dot d-grn"></span>
+        <span class="tagi t-grey">free</span>
+      </div>
+    </div>
+
+    <div class="sec">Inbox Priorities · top 5 of 11 unread</div>
+    <div class="card">
+      <div class="row">
+        <span class="label">TaxAssist Accountants · Invoice INV-1370 (Power Mindset Ltd)<span class="sub">£173.00 · due 7 Jul 2026</span></span>
+        <span class="dot d-amb"></span>
+        <span class="tagi t-amb">deadline · pay</span>
+      </div>
+      <div class="row">
+        <span class="label">Network B2B · 10-minute guest speaker slot offered<span class="sub">Member opportunity, needs a yes/no</span></span>
+        <span class="dot d-amb"></span>
+        <span class="tagi t-amb">response needed</span>
+      </div>
+      <div class="row">
+        <span class="label">Steve Twynham · Cash is King, Business Hour Ep.2<span class="sub">Asking you to like/comment the LinkedIn post</span></span>
+        <span class="dot d-amb"></span>
+        <span class="tagi t-amb">response needed</span>
+      </div>
+      <div class="row">
+        <span class="label">LinkedIn · Mark (Personal Coach, Live Better Coaching)<span class="sub">Connection invite waiting on you</span></span>
+        <span class="dot d-amb"></span>
+        <span class="tagi t-grey">respond</span>
+      </div>
+      <div class="row">
+        <span class="label">LinkedIn Lead Gen · 5 new leads (Mumbai, Lilongwe, Chandigarh, London, Alexandria)<span class="sub">All arrived overnight, none actioned yet</span></span>
+        <span class="dot d-amb"></span>
+        <span class="tagi t-grey">review</span>
+      </div>
+    </div>
+
+    <div class="sec">Tasks</div>
+    <div class="unavailable"><b>Notion isn't connected</b> to this session, so overdue/due-today tasks couldn't be pulled. Connect the Notion integration to populate this section.</div>
+
+    <div class="sec">Content Slot</div>
+    <div class="unavailable"><b>Notion isn't connected</b> to this session, so today's content calendar entry couldn't be pulled. Connect the Notion integration to populate this section.</div>
+
+    <div class="grid2">
+      <div class="stat">
+        <div class="l">Key Metric · LinkedIn leads (24h)</div>
+        <div class="n">5</div>
+        <div class="delta flat">0 of 5 actioned</div>
+        <div class="setup">Mumbai, Lilongwe, Chandigarh, London and Alexandria all came in overnight via LinkedIn Lead Gen. None have a follow-up logged yet — they go cold fast if left past 24–48h.</div>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <h4>Calendar health</h4>
+        <div class="row">
+          <span class="label">09:00 double-booking</span>
+          <span class="dot d-amb"></span>
+          <span class="tagi t-amb">resolve</span>
+        </div>
+        <div class="row">
+          <span class="label">Scaline edge meeting · no video link</span>
+          <span class="dot d-amb"></span>
+          <span class="tagi t-amb">add link</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">One thing to move the needle today: <b>resolve the 09:00 clash between "Mac &amp; Tom Cooke (BDM)" and "Call with Mac, Ed, Caroline" before they start</b>, then follow up on the 5 overnight LinkedIn leads while they're still warm. The TaxAssist invoice has a week of runway, so it can wait until tomorrow.</div>
+
+    <footer>The brain thinks. The team works. You approve. · <b>Built by Daniel Paul · Purely Personal</b></footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    window.addEventListener('load',function(){
+      if(!window.gsap)return; gsap.registerPlugin(ScrollTrigger);
+      gsap.from('.ohead',{y:26,opacity:0,scale:.98,duration:.7,ease:'power3.out'});
+      gsap.from('.ohead h1',{y:14,opacity:0,duration:.7,delay:.12,ease:'power3.out'});
+      gsap.from('.card,.stat,.note,.unavailable',{y:20,opacity:0,duration:.55,stagger:.07,ease:'power2.out',scrollTrigger:{trigger:'.doc',start:'top 85%'}});
+    });
+  </script>
+</body>
+</html>
