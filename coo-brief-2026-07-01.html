@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Morning Brief · 1 July 2026 · Tom Cooke</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --bg:#0A0A0A; --card:#15151A; --card-hi:#1D1D24; --border:rgba(255,255,255,.08);
+    --text:#F5F5F5; --text-soft:#C9C9CF; --text-muted:rgba(245,245,245,.46);
+    --good:#22C55E; --warn:#F5A524; --bad:#F0475A;
+    --good-bg:rgba(34,197,94,.12); --warn-bg:rgba(245,165,36,.12); --bad-bg:rgba(240,71,90,.14); --grey-bg:rgba(255,255,255,.06);
+    --r-md:14px; --r-lg:22px; --pill:9999px;
+    --sh:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.4);
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 78%, #000) 0%, var(--primary) 48%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Rethink Sans',sans-serif;background:radial-gradient(80% 60% at 96% -12%, color-mix(in srgb,var(--primary) 16%, transparent), transparent 60%), radial-gradient(60% 50% at 0% 6%, color-mix(in srgb,var(--primary-light) 10%, transparent), transparent 55%), var(--bg);background-attachment:fixed;color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:840px;margin:0 auto;padding:34px 22px 70px;}
+  .ohead{border-radius:var(--r-md);padding:26px 28px;margin-bottom:22px;color:#fff;background:var(--grad);box-shadow:0 16px 42px color-mix(in srgb,var(--primary) 35%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10);top:-120px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:600;}
+  .ohead h1{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;margin:5px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.85;}
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);font-weight:700;margin:26px 0 12px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--primary);}
+  .card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;}
+  .lead{font-size:16px;color:var(--text-soft);}
+  .row{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:15px;border-bottom:1px solid var(--border);}
+  .row:last-child{border-bottom:none;}
+  .row .when{color:var(--text-muted);font-size:13px;width:78px;flex-shrink:0;font-variant-numeric:tabular-nums;}
+  .row .label{font-size:14.5px;flex:1;color:var(--text);}
+  .row .label a{color:var(--primary-light);text-decoration:none;}
+  .row .label a:hover{text-decoration:underline;}
+  .row .sub{display:block;font-size:12px;color:var(--text-muted);margin-top:2px;}
+  .flag{font-size:11px;color:var(--warn);font-weight:700;margin-left:4px;}
+  .tagi{font-size:11px;font-weight:700;padding:3px 10px;border-radius:var(--pill);margin-left:auto;white-space:nowrap;flex-shrink:0;}
+  .t-red{background:var(--bad-bg);color:var(--bad);} .t-amb{background:var(--warn-bg);color:var(--warn);}
+  .t-grey{background:var(--grey-bg);color:var(--text-muted);} .t-grn{background:var(--good-bg);color:var(--good);} .t-blue{background:rgba(90,150,240,.14);color:#7AA6F5;}
+  .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+  .dot.grn{background:var(--good);} .dot.amb{background:var(--warn);} .dot.red{background:var(--bad);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .stat .l{font-size:12px;color:var(--text-muted);} .stat .n{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat .delta{font-size:13px;font-weight:700;margin-top:2px;} .up{color:var(--good);} .down{color:var(--bad);}
+  .stat .setup{font-size:13px;color:var(--text-muted);margin-top:6px;line-height:1.5;}
+  .note{background:linear-gradient(135deg, #101014 0%, color-mix(in srgb,var(--primary) 30%, #101014) 100%);color:#fff;border-radius:var(--r-md);padding:18px 22px;font-size:15px;margin-top:6px;box-shadow:0 14px 36px rgba(0,0,0,.4);border:1px solid var(--border);}
+  .note b{color:var(--primary-light);}
+  .gap-banner{background:var(--grey-bg);border:1px solid var(--border);border-radius:var(--r-md);padding:12px 18px;margin-bottom:14px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-muted);}
+  footer{text-align:center;padding:30px 22px 10px;color:var(--text-muted);font-size:13px;}
+  footer b{color:var(--text-soft);}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body data-theme="dark">
+  <div class="doc">
+
+    <div class="ohead">
+      <div class="k">COO · Morning brief</div>
+      <h1>Good morning, Tom</h1>
+      <div class="d">Wednesday, 1 July 2026 · ran while you slept</div>
+    </div>
+
+    <div class="card">
+      <h4>Today, in one line</h4>
+      <div class="lead">6 calendar blocks with a tight hospital-to-gym turnaround, 5 inbox items worth 10 minutes, 2 open action items from Friday's networking meeting, and your FBA launch group session tonight lines up with the webinar reminder that landed yesterday.</div>
+    </div>
+
+    <div class="sec">Today's Schedule · 6 blocks</div>
+    <div class="card">
+      <div class="row">
+        <span class="dot amb"></span>
+        <span class="when">All day</span>
+        <span class="label">Complete Role Scorecard & upload bank statements<span class="sub">Admin task, due today</span></span>
+        <span class="tagi t-amb">not yet done</span>
+      </div>
+      <div class="row">
+        <span class="dot grn"></span>
+        <span class="when">10:00</span>
+        <span class="label">Coffee with Richard<span class="sub">92 Degrees Coffee, 100 Clay Pit Ln, Leeds LS2 8EU · in person</span></span>
+        <span class="tagi t-grn">1 hr</span>
+      </div>
+      <div class="row">
+        <span class="dot amb"></span>
+        <span class="when">13:30</span>
+        <span class="label">Hospital appointment<span class="sub">1 hr, runs straight into gym below</span></span>
+        <span class="tagi t-amb">1 hr</span>
+      </div>
+      <div class="row">
+        <span class="dot amb"></span>
+        <span class="when">14:30</span>
+        <span class="label">GYM <span class="flag">back-to-back</span><span class="sub">Starts the moment the hospital slot ends &mdash; build in a buffer if the appointment overruns</span></span>
+        <span class="tagi t-amb">1.5 hrs</span>
+      </div>
+      <div class="row">
+        <span class="dot grn"></span>
+        <span class="when">17:30</span>
+        <span class="label">MindSpace meeting with Claudia Arria<span class="sub">Purpose coaching session · <a href="https://us02web.zoom.us/j/81307506562?pwd=QZaapE02oqwJFYT8GyefPFbRmXgMGm.1" target="_blank" rel="noopener">Zoom link</a></span></span>
+        <span class="tagi t-grn">30 min</span>
+      </div>
+      <div class="row">
+        <span class="dot grn"></span>
+        <span class="when">19:00</span>
+        <span class="label">FBA launch group<span class="sub">Matches the "Freedom Business Blueprint" live reminder from your inbox &mdash; worth a 5-min skim beforehand</span></span>
+        <span class="tagi t-grn">1.5 hrs</span>
+      </div>
+    </div>
+
+    <div class="sec">Inbox Priorities · 5 need you</div>
+    <div class="card">
+      <div class="row">
+        <span class="dot amb"></span>
+        <span class="label">Mac Attram · Weekly BDM catch-up invite<span class="sub">Recurring Tuesdays 9&ndash;10am, next on 7 Jul · you haven't RSVP'd yet</span></span>
+        <span class="tagi t-amb">RSVP</span>
+      </div>
+      <div class="row">
+        <span class="dot amb"></span>
+        <span class="label">Steve Twynham · Friday's Network B2B contact sheet<span class="sub">Two actions land on you: follow up with Dan on the estate agent referral, and reach out to Candlelighters for Brooke</span></span>
+        <span class="tagi t-amb">2 actions</span>
+      </div>
+      <div class="row">
+        <span class="dot grn"></span>
+        <span class="label">Opus.pro · 3 clip batches ready<span class="sub">Overnight exports from your recent recordings, ready to review and post</span></span>
+        <span class="tagi t-grn">assets ready</span>
+      </div>
+      <div class="row">
+        <span class="dot grn"></span>
+        <span class="label">Joel (Meta Mortgages) · Accepted your growth proposal<span class="sub">Discovery call confirmed Tue 14 Jul, 11:00&ndash;11:30 BST</span></span>
+        <span class="tagi t-grn">confirmed</span>
+      </div>
+      <div class="row">
+        <span class="dot grn"></span>
+        <span class="label">MindSpace Coaching · "Why revenue isn't creating freedom"<span class="sub">Reminder for tonight's 7pm live &mdash; same slot as your FBA launch group above</span></span>
+        <span class="tagi t-grn">today 19:00</span>
+      </div>
+    </div>
+
+    <div class="sec">Tasks</div>
+    <div class="gap-banner">Notion isn't connected in this session, so tasks below are pulled from Calendar and Gmail only &mdash; connect Notion for the full due/overdue list.</div>
+    <div class="card">
+      <div class="row">
+        <span class="dot amb"></span>
+        <span class="label">Complete Role Scorecard & upload bank statements<span class="sub">All-day calendar task, due today</span></span>
+        <span class="tagi t-amb">due today</span>
+      </div>
+      <div class="row">
+        <span class="dot amb"></span>
+        <span class="label">Follow up with Dan on the estate agent referral<span class="sub">From Friday's Network B2B meeting notes &mdash; no due date set</span></span>
+        <span class="tagi t-grey">no due date</span>
+      </div>
+      <div class="row">
+        <span class="dot amb"></span>
+        <span class="label">Reach out to Candlelighters on behalf of Brooke<span class="sub">From Friday's Network B2B meeting notes &mdash; no due date set</span></span>
+        <span class="tagi t-grey">no due date</span>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h4>Content Slot</h4>
+        <div class="gap-banner" style="margin-bottom:10px;">No Notion content calendar entry available for today.</div>
+        <div class="lead" style="font-size:14px;">Best available signal: tonight's FBA launch group (19:00) pairs with the "Freedom Business Blueprint" live promo, and 3 fresh Opus clip batches are sitting ready to cut into posts.</div>
+      </div>
+
+      <div class="stat">
+        <div class="l">Key Metric &middot; Pipeline</div>
+        <div class="n">1</div>
+        <div class="delta up">Discovery call confirmed</div>
+        <div class="setup">Joel (Meta Mortgages) accepted your proposal; call locked in for 14 July at 11am. Log it in your pipeline tracker so next week's brief can show the trend.</div>
+      </div>
+    </div>
+
+    <div class="note">One thing to move the needle today: <b>protect the hospital&rarr;gym turnaround and clear Mac's RSVP plus the two Network B2B follow-ups before your 17:30 with Claudia.</b> Everything else on the calendar is already on track.</div>
+
+    <footer>The brain thinks. The team works. You approve. · <b>Built by Daniel Paul · Purely Personal</b></footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    window.addEventListener('load',function(){
+      if(!window.gsap)return; gsap.registerPlugin(ScrollTrigger);
+      gsap.from('.ohead',{y:26,opacity:0,scale:.98,duration:.7,ease:'power3.out'});
+      gsap.from('.ohead h1',{y:14,opacity:0,duration:.7,delay:.12,ease:'power3.out'});
+      gsap.from('.card,.stat,.note',{y:20,opacity:0,duration:.55,stagger:.07,ease:'power2.out',scrollTrigger:{trigger:'.doc',start:'top 85%'}});
+    });
+  </script>
+</body>
+</html>
