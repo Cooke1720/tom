@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Morning Brief · 3 July 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --bg:#0A0A0A; --card:#141416; --card-border:#232326;
+    --ink:#F5F4F2; --text:#D8D7D4; --muted:#8B8A90;
+    --good:#22C55E; --warn:#E8A33D; --bad:#F0475A;
+    --good-bg:rgba(34,197,94,.12); --warn-bg:rgba(232,163,61,.14); --bad-bg:rgba(240,71,90,.14); --grey-bg:rgba(255,255,255,.06);
+    --r-md:14px; --r-lg:20px; --pill:9999px;
+    --sh:0 1px 2px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.45);
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 78%, #000) 0%, var(--primary) 48%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Rethink Sans',sans-serif;background:
+      radial-gradient(70% 55% at 100% -10%, color-mix(in srgb,var(--primary) 16%, transparent), transparent 60%),
+      radial-gradient(55% 45% at 0% 4%, color-mix(in srgb,var(--primary-light) 9%, transparent), transparent 55%),
+      var(--bg);
+    background-attachment:fixed;color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:840px;margin:0 auto;padding:34px 22px 70px;}
+  .ohead{border-radius:var(--r-md);padding:26px 28px;margin-bottom:22px;color:#fff;background:var(--grad);box-shadow:0 16px 42px color-mix(in srgb,var(--primary) 38%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10);top:-120px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600;}
+  .ohead h1{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;margin:5px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.88;}
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:26px 0 12px;}
+  .card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--primary);}
+  .card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+  .lead{font-size:16px;color:var(--ink);}
+  .row{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:15px;border-bottom:1px solid rgba(255,255,255,.06);}
+  .row:last-child{border-bottom:none;}
+  .row .when{color:var(--muted);font-size:13px;width:76px;flex-shrink:0;}
+  .row .label{font-size:14px;flex:1;color:var(--text);}
+  .row .label b{color:var(--ink);}
+  .flag{font-size:11px;color:var(--warn);font-weight:700;margin-left:4px;}
+  .tagi{font-size:11px;font-weight:700;padding:3px 10px;border-radius:var(--pill);margin-left:auto;white-space:nowrap;flex-shrink:0;}
+  .t-red{background:var(--bad-bg);color:var(--bad);} .t-amb{background:var(--warn-bg);color:var(--warn);}
+  .t-grey{background:var(--grey-bg);color:var(--muted);} .t-grn{background:var(--good-bg);color:var(--good);}
+  .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+  .d-grn{background:var(--good);} .d-amb{background:var(--warn);} .d-red{background:var(--bad);} .d-grey{background:var(--muted);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .stat{background:var(--card);border:1px solid var(--card-border);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .stat .l{font-size:12px;color:var(--muted);} .stat .n{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat .delta{font-size:13px;font-weight:700;margin-top:2px;} .up{color:var(--good);} .down{color:var(--bad);} .flat{color:var(--muted);}
+  .stat .setup{font-size:13px;color:var(--text);margin-top:6px;line-height:1.5;}
+  .note{background:linear-gradient(135deg, #17171A 0%, color-mix(in srgb,var(--primary) 22%, #17171A) 100%);color:#fff;border:1px solid var(--card-border);border-radius:var(--r-md);padding:18px 22px;font-size:15px;margin-top:6px;box-shadow:0 14px 36px rgba(0,0,0,.35);}
+  .note b{color:var(--primary-light);}
+  .empty-note{font-size:13px;color:var(--muted);padding:6px 0;}
+  .pill-conn{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:var(--pill);background:var(--grey-bg);color:var(--muted);margin-left:6px;}
+  footer{text-align:center;padding:30px 22px 10px;color:var(--muted);font-size:13px;}
+  footer b{color:var(--ink);}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+  <div class="doc">
+
+    <div class="ohead">
+      <div class="k">COO · Morning brief</div>
+      <h1>Good morning, Tom</h1>
+      <div class="d">Friday, 3 July 2026 · ran while you slept</div>
+    </div>
+
+    <div class="card">
+      <h4>Today, in one line</h4>
+      <div class="lead">Your calendar still shows the West Yorkshire networking slot you already cancelled — your real day is the BAB training block, and the KDP payment deadline (1 Aug) is the one thing that needs a decision this week.</div>
+    </div>
+
+    <div class="sec">Today's Schedule</div>
+    <div class="card">
+      <h4>Calendar · 2 blocks (1 stale)</h4>
+      <div class="row">
+        <span class="when">08:00</span>
+        <span class="label"><b>Network B2B West Yorkshire</b> <span class="flag">already cancelled by you</span></span>
+        <span class="tagi t-red">remove</span>
+      </div>
+      <div class="row">
+        <span class="when">08:00–15:00</span>
+        <span class="label"><b>Training with BAB</b> <span class="flag">no meeting link on event</span></span>
+        <span class="tagi t-amb">7 hrs</span>
+      </div>
+    </div>
+    <div class="empty-note">Jessica (Network B2B) confirmed by email yesterday she's slotted you into August instead — the 08:00 event is a leftover recurring instance. Worth deleting so it stops showing as a live conflict against the BAB training block.</div>
+
+    <div class="sec">Inbox Priorities <span class="pill-conn">max 5 of 18 · last 24h</span></div>
+    <div class="card">
+      <h4>Needs you</h4>
+      <div class="row">
+        <span class="dot d-amb"></span>
+        <span class="label"><b>Amazon KDP</b> · update bank account (PSP program) or royalty payments are held from 1 Aug</span>
+        <span class="tagi t-amb">deadline · Aug 1</span>
+      </div>
+      <div class="row">
+        <span class="dot d-amb"></span>
+        <span class="label"><b>Steve Twynham</b> · "Two Visitors" — expecting you this morning, no matching calendar entry found</span>
+        <span class="tagi t-amb">response needed</span>
+      </div>
+      <div class="row">
+        <span class="dot d-grn"></span>
+        <span class="label"><b>Eason Stays Ltd</b> · June statement for Penny Bridge Grove, St Helens</span>
+        <span class="tagi t-grn">review</span>
+      </div>
+      <div class="row">
+        <span class="dot d-grn"></span>
+        <span class="label"><b>Healthy Mind Healthy Life</b> · your podcast episode is live — good share opportunity today</span>
+        <span class="tagi t-grn">share</span>
+      </div>
+      <div class="row">
+        <span class="dot d-grey"></span>
+        <span class="label"><b>Network B2B West Yorkshire</b> thread · already resolved, rescheduled to August</span>
+        <span class="tagi t-grey">no action</span>
+      </div>
+    </div>
+    <div class="empty-note">Not shown: 8 LinkedIn lead-notification emails, 2 Evri parcel updates, 2 Mindspace Coaching cold outreach emails, and 2 newsletters (Apify, Acquisition.com) — low priority, filtered out of the top 5.</div>
+
+    <div class="sec">Tasks</div>
+    <div class="card">
+      <h4>Notion · not connected</h4>
+      <div class="empty-note">No Notion connector is linked in this workspace, so tasks due today or overdue can't be pulled in. Connect Notion to populate this section — until then, treat the KDP deadline and the Steve Twynham reply above as your de facto task list.</div>
+    </div>
+
+    <div class="sec">Content Slot</div>
+    <div class="card">
+      <h4>Today's content calendar entry · not connected</h4>
+      <div class="empty-note">Same gap as Tasks — no live Notion content calendar to read from. The most relevant thing on hand is the freshly published Healthy Mind Healthy Life podcast episode above, which is a ready-made share for today's slot if nothing else is scheduled.</div>
+    </div>
+
+    <div class="sec">Key Metric</div>
+    <div class="grid2">
+      <div class="stat">
+        <div class="l">Inbox signal · 24h</div>
+        <div class="n">18</div>
+        <div class="delta flat">3 flagged for action</div>
+        <div class="setup">18 threads landed in the last day; only the KDP deadline and Steve Twynham's note genuinely need a reply — the rest is LinkedIn leads, parcel tracking, and newsletters.</div>
+      </div>
+      <div class="stat">
+        <div class="l">Calendar integrity</div>
+        <div class="n">1</div>
+        <div class="delta down">stale event flagged</div>
+        <div class="setup">The Network B2B slot is still on your calendar a day after you and Jessica agreed it wouldn't happen. Delete it so tomorrow's brief doesn't flag it again.</div>
+      </div>
+    </div>
+
+    <div class="note">One thing to move the needle today: <b>reply to Steve Twynham to confirm this morning's plan, since there's no calendar event backing up his "see you in the morning" note.</b> Then update the KDP bank details before 1 August so royalty payments don't get held. Notion isn't connected yet, so today's brief is running on Calendar + Gmail only — connect it to get tasks and the content slot back.</div>
+
+    <footer>The brain thinks. The team works. You approve. · <b>COO Morning Brief</b></footer>
+  </div>
+</body>
+</html>
