@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Morning Brief · 4 July 2026</title>
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --bg:#0A0A0A; --card:#141416; --card-2:#1B1B1E;
+    --border:#2A2A2E; --text:#F2F1EE; --text-muted:#9A9AA2;
+    --good:#16A34A; --good-bg:rgba(22,163,74,.14); --good-bd:rgba(22,163,74,.35);
+    --warn:#D97706; --warn-bg:rgba(217,153,6,.14); --warn-bd:rgba(217,153,6,.35);
+    --bad:#DC2626; --bad-bg:rgba(220,38,38,.14); --bad-bd:rgba(220,38,38,.35);
+    --r-md:14px; --r-lg:20px; --pill:9999px;
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 78%, #000) 0%, var(--primary) 48%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:radial-gradient(70% 50% at 100% -10%, color-mix(in srgb,var(--primary) 16%, transparent), transparent 60%), var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;}
+  .doc{max-width:820px;margin:0 auto;padding:34px 20px 60px;}
+  .ohead{border-radius:var(--r-lg);padding:26px 28px;margin-bottom:20px;color:#fff;background:var(--grad);box-shadow:0 16px 42px rgba(232,41,76,.25);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.10);top:-110px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600;}
+  .ohead h1{font-size:clamp(22px,4vw,30px);font-weight:800;letter-spacing:-.02em;margin:6px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.85;}
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);font-weight:700;margin:26px 0 12px;}
+  .sec:first-of-type{margin-top:4px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:0 8px 24px rgba(0,0,0,.35);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--primary);}
+  .card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;}
+  .row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);}
+  .row:last-child{border-bottom:none;}
+  .row .when{color:var(--text-muted);font-size:13px;width:98px;flex-shrink:0;font-variant-numeric:tabular-nums;}
+  .row .label{font-size:14.5px;flex:1;}
+  .row .sub{display:block;font-size:12px;color:var(--text-muted);margin-top:2px;}
+  .tagi{font-size:11px;font-weight:700;padding:3px 10px;border-radius:var(--pill);white-space:nowrap;flex-shrink:0;}
+  .t-red{background:var(--bad-bg);color:#F87171;border:1px solid var(--bad-bd);}
+  .t-amb{background:var(--warn-bg);color:#FBBF24;border:1px solid var(--warn-bd);}
+  .t-grn{background:var(--good-bg);color:#4ADE80;border:1px solid var(--good-bd);}
+  .empty{font-size:14px;color:var(--text-muted);padding:6px 0;}
+  .empty .fix{display:block;font-size:12.5px;color:var(--text-muted);margin-top:6px;opacity:.8;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:0 8px 24px rgba(0,0,0,.35);padding:18px 20px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .stat .l{font-size:12px;color:var(--text-muted);}
+  .stat .n{font-size:32px;font-weight:800;letter-spacing:-.02em;margin-top:4px;}
+  .stat .n.bad{color:#F87171;}
+  .stat .sub2{font-size:13px;color:var(--text-muted);margin-top:8px;line-height:1.5;}
+  .stat .sub2 b{color:var(--text);}
+  footer{text-align:center;padding:28px 22px 10px;color:var(--text-muted);font-size:12.5px;}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+  <div class="doc">
+
+    <div class="ohead">
+      <div class="k">COO · Morning brief</div>
+      <h1>Good morning, Tom</h1>
+      <div class="d">Saturday, 4 July 2026</div>
+    </div>
+
+    <div class="sec">Today's Schedule</div>
+    <div class="card">
+      <h4>Calendar · 2 blocks</h4>
+      <div class="row">
+        <span class="when">08:00–15:00</span>
+        <span class="label">Training with BAB</span>
+        <span class="tagi t-amb">overlaps GYM</span>
+      </div>
+      <div class="row">
+        <span class="when">14:30–16:00</span>
+        <span class="label">GYM <span class="sub">recurring</span></span>
+        <span class="tagi t-amb">overlaps Training</span>
+      </div>
+    </div>
+
+    <div class="sec">Inbox Priorities</div>
+    <div class="card">
+      <h4>Last 24 hours · top 5</h4>
+      <div class="row">
+        <span class="label">Wise · "We need to verify your identity"<span class="sub">noreply@wise.com · 3 Jul, 14:56 — account access risk if ignored</span></span>
+        <span class="tagi t-amb">response needed</span>
+      </div>
+      <div class="row">
+        <span class="label">Steve Twynham · Today's Contact Sheet and meeting notes<span class="sub">steve@stevetwynham.com · 3 Jul, 10:08 — follow-ups to arrange from today's contacts</span></span>
+        <span class="tagi t-amb">response needed</span>
+      </div>
+      <div class="row">
+        <span class="label">LinkedIn · New lead available in Ghaziabad<span class="sub">notifications-noreply@linkedin.com · 3 Jul, 11:44</span></span>
+        <span class="tagi t-amb">respond</span>
+      </div>
+      <div class="row">
+        <span class="label">LinkedIn · New lead available in Thrissur<span class="sub">notifications-noreply@linkedin.com · 3 Jul, 11:44</span></span>
+        <span class="tagi t-amb">respond</span>
+      </div>
+      <div class="row">
+        <span class="label">Xero · Invoice for Power Mindset Ltd<span class="sub">subscription.notifications@post.xero.com · 4 Jul, 03:31 — debited on/after today</span></span>
+        <span class="tagi t-grn">on track</span>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="sec" style="margin:0 0 10px;">Tasks</div>
+        <h4>Notion · not connected</h4>
+        <div class="empty">Could not pull tasks due today or overdue — no Notion connector is authorized for this account.
+          <span class="fix">Connect Notion via claude.ai connector settings to enable this section.</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec" style="margin:0 0 10px;">Content Slot</div>
+        <h4>Notion · not connected</h4>
+        <div class="empty">Could not pull today's content calendar entry — no Notion connector is authorized for this account.
+          <span class="fix">Connect Notion via claude.ai connector settings to enable this section.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">Key Metric</div>
+    <div class="grid2">
+      <div class="stat">
+        <div class="l">Cash balance · Power Mindset Ltd</div>
+        <div class="n bad">£641.29</div>
+        <div class="sub2"><b>£3,400</b> owed to you in receivables · <b>£0</b> payable due. Cash on hand is thin against what's outstanding — chasing receivables would meaningfully change this picture.</div>
+      </div>
+      <div class="stat">
+        <div class="l">Status</div>
+        <div class="n" style="color:#FBBF24;">Attention</div>
+        <div class="sub2">Source: Xero, refreshed 30 Jun 2026. Figures reflect the connected organisation only.</div>
+      </div>
+    </div>
+
+    <footer>Generated automatically · Google Calendar &amp; Gmail live, Notion unavailable, Xero for Key Metric.</footer>
+  </div>
+</body>
+</html>
