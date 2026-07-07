@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Morning Brief · 7 July 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --bg:#0A0A0A; --card:#15151A; --card-2:#1B1B21; --border:#2A2A31;
+    --text:#F2F1EE; --text-dim:#9B9BA5; --text-faint:#68686f;
+    --good:#22C55E; --good-bg:rgba(34,197,94,.12);
+    --warn:#F5A524; --warn-bg:rgba(245,165,36,.12);
+    --bad:#F5455C; --bad-bg:rgba(245,69,92,.14);
+    --r-md:14px; --r-lg:20px; --pill:9999px;
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 78%, #000) 0%, var(--primary) 48%, var(--primary-light) 100%);
+    --sh:0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Rethink Sans',sans-serif;background:
+      radial-gradient(70% 55% at 100% -10%, color-mix(in srgb,var(--primary) 16%, transparent), transparent 60%),
+      radial-gradient(55% 45% at 0% 0%, color-mix(in srgb,var(--primary-light) 8%, transparent), transparent 55%),
+      var(--bg);
+    background-attachment:fixed;color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:840px;margin:0 auto;padding:34px 22px 70px;}
+  .ohead{border-radius:var(--r-md);padding:26px 28px;margin-bottom:22px;color:#fff;background:var(--grad);box-shadow:0 16px 42px color-mix(in srgb,var(--primary) 35%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10);top:-120px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600;}
+  .ohead h1{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;margin:5px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.88;}
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);font-weight:700;margin:26px 0 12px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--primary);}
+  .card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:12px;}
+  .lead{font-size:16px;color:var(--text);}
+  .row{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:15px;border-bottom:1px solid var(--border);}
+  .row:last-child{border-bottom:none;}
+  .row .when{color:var(--text-dim);font-size:13px;width:80px;flex-shrink:0;font-variant-numeric:tabular-nums;}
+  .row .label{font-size:14px;flex:1;color:var(--text);}
+  .row .sub{display:block;font-size:12px;color:var(--text-faint);margin-top:2px;}
+  .row a{color:var(--primary-light);text-decoration:none;}
+  .row a:hover{text-decoration:underline;}
+  .tagi{font-size:11px;font-weight:700;padding:3px 10px;border-radius:var(--pill);margin-left:auto;white-space:nowrap;flex-shrink:0;}
+  .t-red{background:var(--bad-bg);color:var(--bad);}
+  .t-amb{background:var(--warn-bg);color:var(--warn);}
+  .t-grn{background:var(--good-bg);color:var(--good);}
+  .t-grey{background:rgba(255,255,255,.06);color:var(--text-dim);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .stat .l{font-size:12px;color:var(--text-dim);}
+  .stat .n{font-size:32px;font-weight:800;letter-spacing:-.02em;margin-top:4px;}
+  .stat .n.amt-bad{color:var(--bad);}
+  .stat .sub{font-size:13px;color:var(--text-dim);margin-top:4px;}
+  .stat .setup{font-size:13px;color:var(--text-dim);margin-top:8px;line-height:1.5;}
+  .missing{background:var(--card-2);border:1px dashed var(--border);border-radius:var(--r-md);padding:16px 20px;font-size:14px;color:var(--text-dim);margin-bottom:14px;}
+  .missing b{color:var(--text);}
+  .note{background:linear-gradient(135deg, #101014 0%, color-mix(in srgb,var(--primary) 22%, #101014) 100%);color:#fff;border-radius:var(--r-md);padding:18px 22px;font-size:15px;margin-top:6px;box-shadow:0 14px 36px rgba(0,0,0,.4);border:1px solid color-mix(in srgb,var(--primary) 30%, var(--border));}
+  .note b{color:var(--primary-light);}
+  footer{text-align:center;padding:30px 22px 10px;color:var(--text-faint);font-size:13px;}
+  footer b{color:var(--text-dim);}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+  <div class="doc">
+
+    <div class="ohead">
+      <div class="k">COO · Morning brief</div>
+      <h1>Good morning, Tom</h1>
+      <div class="d">Tuesday, 7 July 2026 · ran while you slept</div>
+    </div>
+
+    <div class="card">
+      <h4>Today, in one line</h4>
+      <div class="lead">Your 9am and 10am blocks are both double-booked, the British Gas debt collector needs a reply, Openreach still wants you to rebook the fibre install, and cash in the business is down to £641 — Notion isn't connected so tasks and today's content slot couldn't be pulled.</div>
+    </div>
+
+    <div class="sec">Today's Schedule</div>
+    <div class="card">
+      <h4>Calendar · 4 time blocks (2 double-booked)</h4>
+      <div class="row">
+        <span class="when">09:00</span>
+        <span class="label">Ed, Caroline &amp; Mac — consulting clients strategy<span class="sub"><a href="https://us02web.zoom.us/j/2275422626">Zoom · 2275422626</a></span></span>
+        <span class="tagi t-amb">clash</span>
+      </div>
+      <div class="row">
+        <span class="when">09:00</span>
+        <span class="label">Mac &amp; Tom Cooke (BDM) <span class="sub">duplicate entry on two synced calendars · same 09:00–10:00 slot</span></span>
+        <span class="tagi t-amb">clash</span>
+      </div>
+      <div class="row">
+        <span class="when">10:00</span>
+        <span class="label">MSC MasterMinding / MSC Team Call <span class="sub">same Zoom room (85318125877) — likely one meeting listed twice</span></span>
+        <span class="tagi t-amb">check</span>
+      </div>
+      <div class="row">
+        <span class="when">11:30</span>
+        <span class="label">MBA Clarity Call — Gilbert Trani<span class="sub"><a href="https://us02web.zoom.us/j/85347605518">Zoom · 85347605518</a> · 20 min</span></span>
+        <span class="tagi t-grn">confirmed</span>
+      </div>
+      <div class="row">
+        <span class="when">14:30</span>
+        <span class="label">Gym</span>
+        <span class="tagi t-grey">personal</span>
+      </div>
+    </div>
+
+    <div class="sec">Inbox Priorities</div>
+    <div class="card">
+      <h4>Last 24 hours · top 5</h4>
+      <div class="row">
+        <span class="label">LCS (debt recovery) · "Remember to pay your British Gas bill" — ref 47696345<span class="sub">reply must keep the case ref in the subject line; this follows the unresolved April–May meter-read dispute</span></span>
+        <span class="tagi t-red">reply today</span>
+      </div>
+      <div class="row">
+        <span class="label">Openreach · missed Full Fibre install, contacted twice (14:14 &amp; 18:14 yesterday)<span class="sub">needs a new appointment booked</span></span>
+        <span class="tagi t-amb">rebook</span>
+      </div>
+      <div class="row">
+        <span class="label">LinkedIn · Amrutha (Satori Mindset Institute) waiting on your response to connect</span>
+        <span class="tagi t-amb">respond</span>
+      </div>
+      <div class="row">
+        <span class="label">NetworkB2B · joint online networking session, Thu 16 July</span>
+        <span class="tagi t-grey">decide</span>
+      </div>
+      <div class="row">
+        <span class="label">Anca Mihailescu · accepted MBA Coaching Call, Fri 24 July 12–1pm</span>
+        <span class="tagi t-grn">no action</span>
+      </div>
+    </div>
+
+    <div class="sec">Tasks &amp; Content Slot</div>
+    <div class="missing">
+      <b>Notion isn't connected to this workspace.</b> Tasks due/overdue and today's content-calendar entry couldn't be pulled — connect Notion via your claude.ai connector settings to include them in tomorrow's brief.
+    </div>
+
+    <div class="sec">Key Metric</div>
+    <div class="grid2">
+      <div class="stat">
+        <div class="l">Cash balance (Xero, live)</div>
+        <div class="n amt-bad">£641</div>
+        <div class="sub">£3,400 owed to you · £0 owed by you right now</div>
+        <div class="setup">Cash cushion is thin against £3,400 outstanding receivables. The British Gas collection notice from LCS sits outside Xero — factor it in before assuming you're clear.</div>
+      </div>
+      <div class="stat">
+        <div class="l">Status</div>
+        <div class="n" style="color:var(--warn);font-size:26px;">Attention needed</div>
+        <div class="sub" style="margin-top:8px;">Nothing due today per Xero, but cash on hand won't absorb a surprise bill.</div>
+      </div>
+    </div>
+
+    <div class="note">One thing to move the needle today: <b>untangle the 9am/10am double-booking before it hits, and reply to LCS on the British Gas ref today</b> — it's the only inbox item with a real deadline behind it. Rebook Openreach once that's clear.</div>
+
+    <footer>The brain thinks. The team works. You approve. · <b>COO Morning Brief</b></footer>
+  </div>
+</body>
+</html>
