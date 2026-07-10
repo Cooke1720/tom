@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Morning Brief · 10 July 2026 · Power Mindset Ltd</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#D39D2B; --primary-light:#E2B84B; --primary-hi:#DAA733;
+    --bg:#0A0A0A; --card:#141414; --card-2:#191919; --border:#262620;
+    --text:#F5F5F5; --text-soft:#C9C6BE; --text-mute:#8A8578;
+    --good:#3FBE72; --warn:#E2A93A; --bad:#E5605A;
+    --r-md:14px; --r-lg:22px; --pill:9999px;
+    --sh:0 1px 2px rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.45);
+    --grad:linear-gradient(135deg, #8a651b 0%, var(--primary) 48%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Rethink Sans',sans-serif;background:radial-gradient(70% 55% at 92% -10%, rgba(211,157,43,.10), transparent 60%), radial-gradient(55% 45% at 4% 4%, rgba(226,184,75,.06), transparent 55%), var(--bg);background-attachment:fixed;color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:840px;margin:0 auto;padding:34px 22px 70px;}
+  .ohead{border-radius:var(--r-md);padding:26px 28px;margin-bottom:22px;color:#0A0A0A;background:var(--grad);box-shadow:0 16px 42px rgba(211,157,43,.25);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.14);top:-120px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;font-weight:700;}
+  .ohead h1{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;margin:5px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.75;}
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-mute);font-weight:700;margin:24px 0 12px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--primary);}
+  .card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-mute);margin-bottom:12px;}
+  .lead{font-size:16px;color:var(--text-soft);}
+  .row{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:15px;border-bottom:1px solid var(--border);}
+  .row:last-child{border-bottom:none;}
+  .row .when{color:var(--text-mute);font-size:13px;width:74px;flex-shrink:0;}
+  .row .label{font-size:14px;flex:1;color:var(--text);}
+  .row .label a{color:var(--primary-light);text-decoration:none;}
+  .row .sub{font-size:12px;color:var(--text-mute);}
+  .flag{font-size:11px;color:var(--warn);font-weight:700;margin-left:4px;}
+  .tagi{font-size:11px;font-weight:700;padding:3px 9px;border-radius:var(--pill);margin-left:auto;white-space:nowrap;flex-shrink:0;}
+  .t-red{background:rgba(229,96,90,.14);color:var(--bad);}
+  .t-amb{background:rgba(226,169,58,.14);color:var(--warn);}
+  .t-grey{background:rgba(255,255,255,.06);color:var(--text-mute);}
+  .t-grn{background:rgba(63,190,114,.14);color:var(--good);}
+  .t-blue{background:rgba(120,170,220,.14);color:#7AAADC;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .stat .l{font-size:12px;color:var(--text-mute);}
+  .stat .n{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat .delta{font-size:13px;font-weight:700;margin-top:2px;} .up{color:var(--good);} .down{color:var(--bad);} .flat{color:var(--warn);}
+  .stat .setup{font-size:13px;color:var(--text-soft);margin-top:6px;line-height:1.5;}
+  .note{background:linear-gradient(135deg, #1c1c1c 0%, rgba(211,157,43,.16) 100%);color:var(--text);border:1px solid var(--border);border-radius:var(--r-md);padding:18px 22px;font-size:15px;margin-top:6px;box-shadow:0 14px 36px rgba(0,0,0,.4);}
+  .note b{color:var(--primary-light);}
+  .empty{font-size:13px;color:var(--text-mute);font-style:italic;padding:6px 0;}
+  .banner{border-radius:var(--r-md);padding:14px 18px;margin-bottom:14px;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;border:1px solid;}
+  .banner.bad{background:rgba(229,96,90,.10);border-color:rgba(229,96,90,.35);color:var(--bad);}
+  .banner .amt{font-size:22px;font-weight:800;}
+  footer{text-align:center;padding:30px 22px 10px;color:var(--text-mute);font-size:13px;}
+  footer b{color:var(--text-soft);}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body data-theme="dark">
+  <div class="doc">
+
+    <div class="ohead">
+      <div class="k">COO · Morning brief</div>
+      <h1>Good morning, Tom</h1>
+      <div class="d">Friday, 10 July 2026 · ran while you slept</div>
+    </div>
+
+    <div class="card">
+      <h4>Today, in one line</h4>
+      <div class="lead">You have 4 calendar blocks starting with Network B2B at 8am, 2 inbox items worth a decision today, and cash on hand is down to £641 against £3,400 owed to you — worth a look before anything else moves.</div>
+    </div>
+
+    <div class="sec">Today's schedule</div>
+    <div class="card">
+      <h4>Calendar · 4 blocks</h4>
+      <div class="row">
+        <span class="when">08:00</span>
+        <span class="label"><a href="https://us02web.zoom.us/j/81154939247?pwd=NXpxREd5eURGYkpMSS93UmNueDgzQT09" target="_blank" rel="noopener">Network B2B West Yorkshire</a></span>
+        <span class="tagi t-grn">Zoom</span>
+      </div>
+      <div class="row">
+        <span class="when">09:00</span>
+        <span class="label">Brooke <span class="flag">no link set</span></span>
+        <span class="tagi t-amb">1 hr</span>
+      </div>
+      <div class="row">
+        <span class="when">10:00</span>
+        <span class="label">Call Dave <span class="flag">no link set</span></span>
+        <span class="tagi t-amb">1 hr</span>
+      </div>
+      <div class="row">
+        <span class="when">14:30</span>
+        <span class="label">GYM</span>
+        <span class="tagi t-grey">personal</span>
+      </div>
+    </div>
+
+    <div class="sec">Inbox priorities</div>
+    <div class="card">
+      <h4>Last 24 hours · top 5</h4>
+      <div class="row">
+        <span class="label">GoDaddy · renewal notice, auto-charge coming on domains/hosting</span>
+        <span class="tagi t-amb">review</span>
+      </div>
+      <div class="row">
+        <span class="label">Anthropic billing · reminder to confirm £18.00 payment</span>
+        <span class="tagi t-amb">confirm</span>
+      </div>
+      <div class="row">
+        <span class="label">Brooke Mimms (Virtalent) · your VA support request from yesterday, no reply yet</span>
+        <span class="tagi t-blue">awaiting reply</span>
+      </div>
+      <div class="row">
+        <span class="label">Network B2B (Jessica) · attendee sheet for this morning's 8am meeting</span>
+        <span class="tagi t-grey">fyi</span>
+      </div>
+      <div class="row">
+        <span class="label">Elliot Tierney · accepted your MBA coaching call invite, unread</span>
+        <span class="tagi t-grey">fyi</span>
+      </div>
+    </div>
+
+    <div class="sec">Tasks</div>
+    <div class="card">
+      <h4>Due today or overdue</h4>
+      <div class="empty">Notion is not connected to this workspace, so task data could not be pulled. Connect the Notion integration to bring due and overdue tasks into this brief.</div>
+    </div>
+
+    <div class="sec">Content slot</div>
+    <div class="card">
+      <h4>Today's content calendar entry</h4>
+      <div class="empty">Notion is not connected, so today's scheduled content slot could not be retrieved. The content calendar files found in Drive are old templates, not a live source of truth.</div>
+    </div>
+
+    <div class="sec">Key metric</div>
+    <div class="grid2">
+      <div class="stat">
+        <div class="l">Cash on hand</div>
+        <div class="n">£641</div>
+        <div class="delta down">£3,400 owed to you, unpaid</div>
+        <div class="setup">Power Mindset Ltd's cash balance sits at £641.29 against £3,400 in outstanding receivables and nothing currently due out. Chasing even one of those invoices in would meaningfully change your position this week.</div>
+      </div>
+
+      <div class="stat">
+        <div class="l">Inbox this morning</div>
+        <div class="n">5</div>
+        <div class="delta flat">Items needing a decision</div>
+        <div class="setup">None flagged as urgent or deadline-driven in the last 24 hours, but the GoDaddy renewal and Anthropic payment reminder are both time-sensitive admin.</div>
+      </div>
+    </div>
+
+    <div class="note">One thing to move the needle today: <b>chase the £3,400 in outstanding receivables before your 09:00 with Brooke</b>, since cash on hand is down to £641. After that, confirm the Anthropic payment and check the GoDaddy renewal dates so nothing auto-charges without you seeing it first.</div>
+
+    <footer>The brain thinks. The team works. You approve. · <b>Built by Daniel Paul · Purely Personal</b></footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    window.addEventListener('load',function(){
+      if(!window.gsap)return; gsap.registerPlugin(ScrollTrigger);
+      gsap.from('.ohead',{y:26,opacity:0,scale:.98,duration:.7,ease:'power3.out'});
+      gsap.from('.ohead h1',{y:14,opacity:0,duration:.7,delay:.12,ease:'power3.out'});
+      gsap.from('.card,.stat,.note',{y:20,opacity:0,duration:.55,stagger:.07,ease:'power2.out',scrollTrigger:{trigger:'.doc',start:'top 85%'}});
+    });
+  </script>
+</body>
+</html>
