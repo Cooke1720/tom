@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Morning Brief · 11 July 2026 · Purely Personal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --bg:#0A0A0A; --card:#141416; --card-border:#242428;
+    --ink:#F4F3F1; --ink-dim:#A8A7AD; --ink-faint:#6E6D73;
+    --good:#22C55E; --warn:#E8A93B; --bad:#EF4444;
+    --r-md:14px; --r-lg:22px; --pill:9999px;
+    --sh:0 1px 2px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.45);
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 78%, #000) 0%, var(--primary) 48%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Rethink Sans',sans-serif;background:
+      radial-gradient(70% 50% at 100% -10%, color-mix(in srgb,var(--primary) 20%, transparent), transparent 60%),
+      radial-gradient(50% 40% at 0% 0%, color-mix(in srgb,var(--primary-light) 10%, transparent), transparent 55%),
+      var(--bg);
+    background-attachment:fixed;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:840px;margin:0 auto;padding:34px 22px 70px;}
+  .ohead{border-radius:var(--r-md);padding:26px 28px;margin-bottom:22px;color:#fff;background:var(--grad);box-shadow:0 16px 42px color-mix(in srgb,var(--primary) 35%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10);top:-120px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600;}
+  .ohead h1{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;margin:5px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.88;}
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);font-weight:700;margin:24px 0 12px;}
+  .card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--primary);}
+  .card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:12px;}
+  .lead{font-size:16px;color:var(--ink);}
+  .row{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:15px;border-bottom:1px solid #202024;}
+  .row:last-child{border-bottom:none;}
+  .row .when{color:var(--ink-dim);font-size:13px;width:74px;flex-shrink:0;font-family:'DM Mono',monospace;}
+  .row .label{font-size:14px;flex:1;color:var(--ink);}
+  .row .sub{font-size:12px;color:var(--ink-faint);display:block;margin-top:1px;}
+  .flag{font-size:11px;color:var(--warn);font-weight:700;margin-left:4px;}
+  .tagi{font-size:11px;font-weight:700;padding:2px 9px;border-radius:var(--pill);margin-left:auto;white-space:nowrap;flex-shrink:0;}
+  .t-red{background:rgba(239,68,68,.14);color:var(--bad);}
+  .t-amb{background:rgba(232,169,59,.14);color:var(--warn);}
+  .t-grey{background:rgba(168,167,173,.12);color:var(--ink-dim);}
+  .t-grn{background:rgba(34,197,94,.14);color:var(--good);}
+  .t-blue{background:rgba(96,165,250,.14);color:#60A5FA;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .stat{background:var(--card);border:1px solid var(--card-border);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .stat .l{font-size:12px;color:var(--ink-faint);}
+  .stat .n{font-size:32px;font-weight:800;letter-spacing:-.02em;margin-top:4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat .delta{font-size:13px;font-weight:700;margin-top:2px;}
+  .up{color:var(--good);} .down{color:var(--bad);} .flat{color:var(--warn);}
+  .stat .setup{font-size:13px;color:var(--ink-dim);margin-top:8px;line-height:1.5;}
+  .stat .breakdown{display:flex;gap:16px;margin-top:12px;padding-top:12px;border-top:1px solid #202024;}
+  .stat .breakdown div{flex:1;}
+  .stat .breakdown .bl{font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;}
+  .stat .breakdown .bn{font-size:17px;font-weight:700;color:var(--ink);margin-top:2px;}
+  .note{background:linear-gradient(135deg, #000 0%, color-mix(in srgb,var(--primary) 30%, #000) 100%);color:#fff;border-radius:var(--r-md);padding:18px 22px;font-size:15px;margin-top:6px;box-shadow:0 14px 36px rgba(0,0,0,.5);border:1px solid color-mix(in srgb,var(--primary) 40%, transparent);}
+  .note b{color:var(--primary-light);}
+  .unavailable{background:rgba(232,169,59,.08);border:1px dashed rgba(232,169,59,.4);border-radius:var(--r-md);padding:14px 18px;margin-bottom:14px;font-size:13px;color:var(--ink-dim);}
+  .unavailable b{color:var(--warn);}
+  footer{text-align:center;padding:30px 22px 10px;color:var(--ink-faint);font-size:13px;}
+  footer b{color:var(--ink-dim);}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body data-theme="standard">
+  <div class="doc">
+
+    <div class="ohead">
+      <div class="k">COO · Morning brief</div>
+      <h1>Good morning, Tom</h1>
+      <div class="d">Saturday, 11 July 2026 · ran while you slept</div>
+    </div>
+
+    <div class="card">
+      <h4>Today, in one line</h4>
+      <div class="lead">4 calendar blocks (plus Mariana's race), 5 inbox items worth a glance, and cash on hand has dropped to £641 against £3,400 still owed to you — chasing that receivable is today's highest-leverage move.</div>
+    </div>
+
+    <div class="sec">Today's schedule</div>
+    <div class="card">
+      <h4>Calendar · 5 blocks</h4>
+      <div class="row">
+        <span class="when">All day</span>
+        <span class="label">Mariana race</span>
+        <span class="tagi t-grey">personal</span>
+      </div>
+      <div class="row">
+        <span class="when">08:30</span>
+        <span class="label">Results Coaching with Massimo</span>
+        <span class="tagi t-blue">Zoom</span>
+      </div>
+      <div class="row">
+        <span class="when">09:45</span>
+        <span class="label">Mukesh recordings <span class="flag">no link set</span></span>
+        <span class="tagi t-amb">1 hr</span>
+      </div>
+      <div class="row">
+        <span class="when">11:00</span>
+        <span class="label">MBA Clarity Call · Philly Naidoo</span>
+        <span class="tagi t-blue">Zoom</span>
+      </div>
+      <div class="row">
+        <span class="when">14:30</span>
+        <span class="label">GYM</span>
+        <span class="tagi t-grey">personal</span>
+      </div>
+    </div>
+
+    <div class="sec">Inbox priorities</div>
+    <div class="card">
+      <h4>Last 24 hours · top 5</h4>
+      <div class="row">
+        <span class="label">Brooke Mimms (Virtalent) · call notes + 10hr report<span class="sub">"Thanks for the call" — check the notes look right</span></span>
+        <span class="tagi t-amb">review</span>
+      </div>
+      <div class="row">
+        <span class="label">Podmatch · Podcasting Made Simple Live<span class="sub">Free ticket via code VIPLIVE — event framed as time-sensitive</span></span>
+        <span class="tagi t-amb">decide</span>
+      </div>
+      <div class="row">
+        <span class="label">WhatsApp for Business (Meta) · onboarding incomplete<span class="sub">Started but not finished</span></span>
+        <span class="tagi t-amb">finish</span>
+      </div>
+      <div class="row">
+        <span class="label">Dripify · subscription renewed<span class="sub">£55/mo, next charge 15 Sep 2026</span></span>
+        <span class="tagi t-grn">fyi</span>
+      </div>
+      <div class="row">
+        <span class="label">Acquisition.com · $100M Offers workshop invite<span class="sub">Marketing — low priority</span></span>
+        <span class="tagi t-grey">fyi</span>
+      </div>
+    </div>
+
+    <div class="sec">Tasks &amp; content</div>
+    <div class="unavailable"><b>Notion not connected.</b> Tasks due/overdue and today's content calendar entry couldn't be pulled this run — connect the Notion connector to restore this section.</div>
+
+    <div class="sec">Key metric</div>
+    <div class="stat">
+      <div class="l">Cash position · Power Mindset Ltd</div>
+      <div class="n">£641</div>
+      <div class="delta flat">Amber — thin cash buffer</div>
+      <div class="setup">Cash balance sits at £641.29 while £3,400 is owed to you and nothing is currently due out. Chasing that receivable would more than 5x your cash on hand.</div>
+      <div class="breakdown">
+        <div><div class="bl">Owed to you</div><div class="bn">£3,400</div></div>
+        <div><div class="bl">Owed by you</div><div class="bn">£0</div></div>
+        <div><div class="bl">As of</div><div class="bn" style="font-size:13px;">30 Jun</div></div>
+      </div>
+    </div>
+
+    <div class="note">One thing to move the needle today: <b>chase the £3,400 outstanding receivable</b> — with only £641 cash on hand, collecting even part of that resets your buffer. After that, finish the WhatsApp Business onboarding and give Brooke a quick nod on her call notes before your 11:00 with Philly.</div>
+
+    <footer>The brain thinks. The team works. You approve. · <b>Built by Daniel Paul · Purely Personal</b></footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    window.addEventListener('load',function(){
+      if(!window.gsap)return; gsap.registerPlugin(ScrollTrigger);
+      gsap.from('.ohead',{y:26,opacity:0,scale:.98,duration:.7,ease:'power3.out'});
+      gsap.from('.ohead h1',{y:14,opacity:0,duration:.7,delay:.12,ease:'power3.out'});
+      gsap.from('.card,.stat,.note,.unavailable',{y:20,opacity:0,duration:.55,stagger:.07,ease:'power2.out',scrollTrigger:{trigger:'.doc',start:'top 85%'}});
+    });
+  </script>
+</body>
+</html>
