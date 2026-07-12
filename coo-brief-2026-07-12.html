@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Morning Brief · 12 July 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --bg:#0A0A0A; --card:#141414; --card-hi:#1B1B1B;
+    --text:#F5F5F5; --text-soft:#E4E4E4; --text-muted:rgba(245,245,245,0.46);
+    --rule:rgba(232,41,76,0.24); --rule-soft:rgba(255,255,255,0.08);
+    --good:#22C55E; --warn:#E8A23D; --bad:#EF4444;
+    --good-bg:rgba(34,197,94,0.12); --warn-bg:rgba(232,162,61,0.14); --bad-bg:rgba(239,68,68,0.13);
+    --r-md:14px; --r-lg:20px; --pill:9999px;
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 80%, #000) 0%, var(--primary) 50%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'DM Sans',system-ui,sans-serif;background:
+      radial-gradient(70% 50% at 100% -10%, color-mix(in srgb,var(--primary) 16%, transparent), transparent 60%),
+      radial-gradient(55% 45% at 0% 0%, color-mix(in srgb,var(--primary-light) 8%, transparent), transparent 55%),
+      var(--bg);
+    background-attachment:fixed;color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:860px;margin:0 auto;padding:34px 22px 70px;}
+
+  .ohead{border-radius:var(--r-lg);padding:28px 30px;margin-bottom:24px;color:#fff;background:var(--grad);box-shadow:0 20px 50px color-mix(in srgb,var(--primary) 35%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08);top:-130px;right:-60px;pointer-events:none;}
+  .ohead .k{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.85;font-weight:500;}
+  .ohead h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:-.01em;margin:8px 0 4px;}
+  .ohead .d{font-size:13px;opacity:.85;}
+
+  .sec{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);font-weight:500;margin:26px 0 12px;display:flex;align-items:center;gap:10px;}
+  .sec::after{content:"";flex:1;height:1px;background:var(--rule-soft);}
+
+  .card{background:var(--card);border:1px solid var(--rule-soft);border-radius:var(--r-md);box-shadow:0 10px 28px rgba(0,0,0,.35);padding:18px 20px;margin-bottom:14px;border-left:3px solid var(--primary);}
+  .card h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;font-weight:600;}
+
+  .row{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:14.5px;border-bottom:1px solid var(--rule-soft);}
+  .row:last-child{border-bottom:none;padding-bottom:0;}
+  .row:first-child{padding-top:0;}
+  .row .when{color:var(--text-muted);font-family:'DM Mono',monospace;font-size:12.5px;width:76px;flex-shrink:0;}
+  .row .label{flex:1;color:var(--text-soft);}
+  .row .sub{display:block;font-size:12px;color:var(--text-muted);margin-top:2px;}
+
+  .pill{font-size:11px;font-weight:700;padding:3px 10px;border-radius:var(--pill);white-space:nowrap;flex-shrink:0;}
+  .p-grn{background:var(--good-bg);color:var(--good);} .p-amb{background:var(--warn-bg);color:var(--warn);} .p-red{background:var(--bad-bg);color:var(--bad);}
+
+  .empty{color:var(--text-muted);font-size:14px;font-style:italic;}
+
+  .stat{background:var(--card);border:1px solid var(--rule-soft);border-radius:var(--r-md);box-shadow:0 10px 28px rgba(0,0,0,.35);padding:20px 22px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:4px;}
+  .statgrid .l{font-size:11.5px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;}
+  .statgrid .n{font-family:'Playfair Display',Georgia,serif;font-size:26px;font-weight:800;margin-top:4px;color:var(--text);}
+  .statgrid .n.accent{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat .setup{font-size:13px;color:var(--text-muted);margin-top:14px;line-height:1.55;border-top:1px solid var(--rule-soft);padding-top:14px;}
+
+  .note{background:linear-gradient(135deg, #000 0%, color-mix(in srgb,var(--primary) 22%, #000) 100%);color:#fff;border-radius:var(--r-md);padding:18px 22px;font-size:14.5px;margin-top:8px;border:1px solid var(--rule);}
+  .note b{color:var(--primary-light);}
+
+  .connector-flag{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--warn);background:var(--warn-bg);border:1px solid rgba(232,162,61,0.3);border-radius:var(--r-md);padding:12px 16px;margin-bottom:8px;}
+
+  footer{text-align:center;padding:34px 22px 10px;color:var(--text-muted);font-size:12.5px;}
+  footer b{color:var(--text-soft);}
+
+  @media(max-width:640px){.statgrid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body data-theme="dark">
+  <div class="doc">
+
+    <div class="ohead">
+      <div class="k">COO · Morning Brief</div>
+      <h1>Good morning, Tom</h1>
+      <div class="d">Sunday, 12 July 2026 · ran while you slept</div>
+    </div>
+
+    <div class="sec">Today's Schedule</div>
+    <div class="card">
+      <h4>Calendar · 1 block</h4>
+      <div class="row">
+        <span class="when">14:30</span>
+        <span class="label">Gym<span class="sub">1.5 hrs · no other events today</span></span>
+        <span class="pill p-grn">on track</span>
+      </div>
+    </div>
+
+    <div class="sec">Inbox Priorities</div>
+    <div class="card">
+      <h4>Last 24 hours · 3 threads · none matched urgent / deadline / response-needed</h4>
+      <div class="row">
+        <span class="label">Openreach (EE/BT) · "It's not too late" — rebook your Full Fibre install<span class="sub">09:01 today · unread</span></span>
+        <span class="pill p-amb">rebook</span>
+      </div>
+      <div class="row">
+        <span class="label">Opus.pro · Clips ready (×4 notifications)<span class="sub">Fri 13:57 · last of 4 alerts</span></span>
+        <span class="pill p-grn">review when free</span>
+      </div>
+      <div class="row">
+        <span class="label">HighLevel Inc. · Receipt #2317-0946<span class="sub">Fri 11:28 · unread</span></span>
+        <span class="pill p-grn">no action</span>
+      </div>
+    </div>
+
+    <div class="sec">Tasks</div>
+    <div class="connector-flag">Notion isn't connected in this session, so I couldn't pull tasks due today or overdue. Connect it in your connector settings to enable this section.</div>
+
+    <div class="sec">Content Slot</div>
+    <div class="connector-flag">Notion isn't connected, so today's content-calendar entry couldn't be pulled.</div>
+    <div class="card">
+      <h4>Signal from inbox</h4>
+      <div class="row">
+        <span class="label">4 short-form clips finished rendering in Opus.pro yesterday afternoon and haven't been opened yet<span class="sub">could fill today's slot if reviewed</span></span>
+        <span class="pill p-amb">unreviewed</span>
+      </div>
+    </div>
+
+    <div class="sec">Key Metric</div>
+    <div class="stat">
+      <h4 style="margin-bottom:6px;">Cash position · Power Mindset Ltd</h4>
+      <div class="statgrid">
+        <div>
+          <div class="l">Cash balance</div>
+          <div class="n">£1,241</div>
+        </div>
+        <div>
+          <div class="l">Owed to you</div>
+          <div class="n accent">£5,800</div>
+        </div>
+        <div>
+          <div class="l">You owe</div>
+          <div class="n" style="color:var(--good);">£0</div>
+        </div>
+      </div>
+      <div class="setup">Nothing payable is due, but cash on hand covers less than a quarter of what's outstanding to you. <b style="color:var(--warn);">Chasing the £5,800 in receivables would meaningfully rebuild the buffer.</b></div>
+    </div>
+
+    <div class="note">One thing to move the needle today: <b>decide on the Openreach fibre rebooking before the window closes, then review the 4 unopened Opus.pro clips</b> — one of them could fill today's content slot since the Notion calendar couldn't be checked automatically.</div>
+
+    <footer>The brain thinks. The team works. You approve. · <b>COO Morning Brief</b></footer>
+  </div>
+</body>
+</html>
