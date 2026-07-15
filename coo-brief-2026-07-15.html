@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Morning Brief · 15 July 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --bg:#0A0A0A; --card:#151517; --card-border:#26262A;
+    --text:#F5F5F5; --text-soft:#B7B7BE; --text-dim:#7A7A82;
+    --good:#22C55E; --warn:#F59E0B; --bad:#EF4444;
+    --good-bg:rgba(34,197,94,.12); --warn-bg:rgba(245,158,11,.13); --bad-bg:rgba(239,68,68,.13);
+    --r:16px; --pill:9999px;
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 78%, #000) 0%, var(--primary) 48%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Rethink Sans',sans-serif;background:radial-gradient(70% 55% at 92% -10%, color-mix(in srgb,var(--primary) 16%, transparent), transparent 60%), var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:840px;margin:0 auto;padding:34px 20px 70px;}
+  .ohead{border-radius:var(--r);padding:26px 28px;margin-bottom:22px;color:#fff;background:var(--grad);box-shadow:0 16px 42px color-mix(in srgb,var(--primary) 35%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10);top:-120px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600;}
+  .ohead h1{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;margin:5px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.85;}
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);font-weight:700;margin:26px 0 12px;}
+  .card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--r);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--primary);}
+  .card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:12px;}
+  .lead{font-size:16px;color:var(--text-soft);}
+  .row{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:14.5px;border-bottom:1px solid var(--card-border);}
+  .row:last-child{border-bottom:none;}
+  .row .when{color:var(--text-dim);font-size:13px;width:78px;flex-shrink:0;font-variant-numeric:tabular-nums;}
+  .row .label{flex:1;color:var(--text);}
+  .row .sub{display:block;font-size:12px;color:var(--text-dim);margin-top:2px;}
+  .row a{color:var(--primary-light);text-decoration:none;}
+  .flag{font-size:11px;color:var(--warn);font-weight:700;margin-left:4px;}
+  .tagi{font-size:11px;font-weight:700;padding:3px 10px;border-radius:var(--pill);margin-left:auto;white-space:nowrap;flex-shrink:0;}
+  .t-red{background:var(--bad-bg);color:var(--bad);}
+  .t-amb{background:var(--warn-bg);color:var(--warn);}
+  .t-grn{background:var(--good-bg);color:var(--good);}
+  .t-grey{background:rgba(255,255,255,.06);color:var(--text-dim);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .stat{background:var(--card);border:1px solid var(--card-border);border-radius:var(--r);padding:18px 20px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .stat .l{font-size:12px;color:var(--text-dim);}
+  .stat .n{font-size:32px;font-weight:800;letter-spacing:-.02em;margin-top:4px;}
+  .stat .delta{font-size:13px;font-weight:700;margin-top:2px;}
+  .stat .setup{font-size:13px;color:var(--text-dim);margin-top:6px;line-height:1.5;}
+  .note{background:linear-gradient(135deg, #1a1a1d 0%, color-mix(in srgb,var(--primary) 24%, #1a1a1d) 100%);color:#fff;border-radius:var(--r);padding:18px 22px;font-size:15px;margin-top:6px;border:1px solid var(--card-border);}
+  .note b{color:var(--primary-light);}
+  .empty{font-size:13.5px;color:var(--text-dim);padding:6px 0;}
+  .empty b{color:var(--text-soft);}
+  footer{text-align:center;padding:30px 22px 10px;color:var(--text-dim);font-size:12.5px;}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+  <div class="doc">
+
+    <div class="ohead">
+      <div class="k">COO · Morning brief</div>
+      <h1>Good morning, Tom</h1>
+      <div class="d">Wednesday, 15 July 2026 · ran while you slept</div>
+    </div>
+
+    <div class="card">
+      <h4>Today, in one line</h4>
+      <div class="lead">4 calendar blocks starting with Dave at 10:30, 2 inbox items genuinely need a reply, and MindSpace Associates' £3,400 invoice went overdue yesterday against a cash balance of just £1,241.</div>
+    </div>
+
+    <div class="sec">Today's Schedule · 4 blocks</div>
+    <div class="card">
+      <div class="row">
+        <span class="when">10:30</span>
+        <span class="label">Pre-Coaching Meeting with Dave
+          <span class="sub">Starbucks Coffee, City Point, 9 St Paul's St, Leeds</span>
+        </span>
+        <span class="tagi t-amb">unconfirmed</span>
+      </div>
+      <div class="row">
+        <span class="when">14:00</span>
+        <span class="label">FBA Q&amp;A</span>
+        <span class="tagi t-grn">45 min</span>
+      </div>
+      <div class="row">
+        <span class="when">15:00</span>
+        <span class="label">Gym <span class="flag">recurring</span></span>
+        <span class="tagi t-grey">personal</span>
+      </div>
+      <div class="row">
+        <span class="when">17:00</span>
+        <span class="label">MBA Welcome Call with Don
+          <span class="sub"><a href="https://us02web.zoom.us/j/83209266673?jst=2">Zoom · 832 0926 6673</a></span>
+        </span>
+        <span class="tagi t-amb">unconfirmed</span>
+      </div>
+    </div>
+
+    <div class="sec">Inbox Priorities · top 5</div>
+    <div class="card">
+      <div class="row">
+        <span class="label">Steve Twynham · "Thursdays Call"
+          <span class="sub">Forgot he's hosting NetworkB2B Thu 11am–12:30, asking to push your call to after 2pm Thursday</span>
+        </span>
+        <span class="tagi t-red">response needed</span>
+      </div>
+      <div class="row">
+        <span class="label">Adam (SalesChief) · Invitation for Fri 17 Jul, 3–3:45pm
+          <span class="sub">Booked via Google Meet, no reply on record yet</span>
+        </span>
+        <span class="tagi t-amb">confirm</span>
+      </div>
+      <div class="row">
+        <span class="label">Mariana Valero · Accepted "MBA Coaching with Mariana"</span>
+        <span class="tagi t-grn">on track</span>
+      </div>
+      <div class="row">
+        <span class="label">Richard Cawthra · Accepted "MBA Coaching with Richard"
+          <span class="sub">Note: booking shows Wed 3 Mar 2027 — worth a sense-check</span>
+        </span>
+        <span class="tagi t-amb">verify date</span>
+      </div>
+      <div class="row">
+        <span class="label">Marleen · Accepted recurring "MBA Coaching Call"</span>
+        <span class="tagi t-grn">on track</span>
+      </div>
+    </div>
+
+    <div class="sec">Tasks</div>
+    <div class="card">
+      <div class="empty">Notion isn't connected to this session, so due/overdue tasks couldn't be pulled. <b>Connect Notion</b> to populate this section automatically.</div>
+    </div>
+
+    <div class="sec">Content Slot</div>
+    <div class="card">
+      <div class="empty">Notion isn't connected, so today's content calendar entry is unavailable. Last known inbox signal: your LinkedIn posts logged <b>444 impressions</b> last week.</div>
+    </div>
+
+    <div class="sec">Key Metric</div>
+    <div class="grid2">
+      <div class="stat">
+        <div class="l">Cash balance</div>
+        <div class="n">£1,241</div>
+        <div class="delta" style="color:var(--warn);">Thin — one bad week away from a squeeze</div>
+        <div class="setup">£5,800 owed to you across 2 invoices. £0 owed by you.</div>
+      </div>
+      <div class="stat">
+        <div class="l">Overdue receivable</div>
+        <div class="n" style="color:var(--bad);">£3,400</div>
+        <div class="delta" style="color:var(--bad);">MindSpace Associates · INV-0101 · 1 day overdue</div>
+        <div class="setup">Dave Monaghan's £2,400 (INV-0102) is not yet due — 19 Jul.</div>
+      </div>
+    </div>
+
+    <div class="note">One thing to move the needle today: <b>chase MindSpace Associates on the £3,400 overdue invoice</b> — your cash balance is only £1,241, so this is the one that changes your week. Reply to Steve Twynham about Thursday before you head into Dave's 10:30, and confirm Friday's SalesChief slot so it doesn't fall through.</div>
+
+    <footer>Notion connector missing — Tasks and Content Slot sections are incomplete this run.</footer>
+  </div>
+</body>
+</html>
