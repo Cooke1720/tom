@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Morning Brief · 16 July 2026 · Purely Personal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --bg:#0A0A0A; --card:#141416; --card-2:#1B1B1F; --border:#28282D;
+    --ink:#F5F4F2; --gray-text:#9A9AA2; --gray-faint:#6E6E77;
+    --good:#22C55E; --warn:#F0A93E; --bad:#F0554C;
+    --r-md:14px; --r-lg:22px; --pill:9999px;
+    --sh:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.45);
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 78%, #000) 0%, var(--primary) 48%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Rethink Sans',sans-serif;background:
+      radial-gradient(70% 55% at 96% -10%, color-mix(in srgb,var(--primary) 16%, transparent), transparent 60%),
+      radial-gradient(55% 45% at 0% 4%, color-mix(in srgb,var(--primary-light) 8%, transparent), transparent 55%),
+      var(--bg);
+    background-attachment:fixed;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:840px;margin:0 auto;padding:34px 22px 70px;}
+  .ohead{border-radius:var(--r-md);padding:26px 28px;margin-bottom:22px;color:#fff;background:var(--grad);box-shadow:0 16px 42px color-mix(in srgb,var(--primary) 35%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10);top:-120px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600;}
+  .ohead h1{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;margin:5px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.85;}
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-text);font-weight:700;margin:24px 0 12px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--primary);}
+  .card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-text);margin-bottom:12px;}
+  .lead{font-size:16px;color:var(--ink);}
+  .row{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:15px;border-bottom:1px solid var(--border);}
+  .row:last-child{border-bottom:none;}
+  .row .when{color:var(--gray-text);font-size:13px;width:78px;flex-shrink:0;}
+  .row .label{font-size:14px;flex:1;color:var(--ink);}
+  .row .sub{font-size:12px;color:var(--gray-text);display:block;margin-top:2px;}
+  .flag{font-size:11px;color:var(--warn);font-weight:700;margin-left:4px;}
+  .tagi{font-size:11px;font-weight:700;padding:3px 10px;border-radius:var(--pill);margin-left:auto;white-space:nowrap;flex-shrink:0;}
+  .t-red{background:rgba(240,85,76,.14);color:var(--bad);}
+  .t-amb{background:rgba(240,169,62,.14);color:var(--warn);}
+  .t-grey{background:rgba(154,154,162,.14);color:var(--gray-text);}
+  .t-grn{background:rgba(34,197,94,.14);color:var(--good);}
+  .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+  .d-grn{background:var(--good);} .d-amb{background:var(--warn);} .d-red{background:var(--bad);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .stat .l{font-size:12px;color:var(--gray-text);}
+  .stat .n{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat .delta{font-size:13px;font-weight:700;margin-top:2px;}
+  .stat .setup{font-size:13px;color:var(--gray-text);margin-top:8px;line-height:1.5;}
+  .stat .foot{font-size:11px;color:var(--gray-faint);margin-top:10px;}
+  .note{background:linear-gradient(135deg, var(--card-2) 0%, color-mix(in srgb,var(--primary) 22%, var(--card-2)) 100%);color:#fff;border:1px solid var(--border);border-radius:var(--r-md);padding:18px 22px;font-size:15px;margin-top:6px;box-shadow:0 14px 36px rgba(0,0,0,.35);}
+  .note b{color:var(--primary-light);}
+  .empty{background:var(--card-2);border:1px dashed var(--border);border-radius:var(--r-md);padding:16px 18px;font-size:14px;color:var(--gray-text);display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  footer{text-align:center;padding:30px 22px 10px;color:var(--gray-faint);font-size:13px;}
+  footer b{color:var(--ink);}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body data-theme="dark">
+  <div class="doc">
+
+    <div class="ohead">
+      <div class="k">COO · Morning brief</div>
+      <h1>Good morning, Tom</h1>
+      <div class="d">Thursday, 16 July 2026 · ran while you slept</div>
+    </div>
+
+    <div class="card">
+      <h4>Today, in one line</h4>
+      <div class="lead">4 calendar blocks including a client coaching call at 10:00, one inbox item genuinely needs you &mdash; update your KDP bank account before 1 August &mdash; and cash on hand is sitting low at &pound;1,241 against &pound;5,800 owed to you. Notion isn't connected, so tasks and today's content slot couldn't be pulled.</div>
+    </div>
+
+    <div class="sec">Today's Schedule</div>
+    <div class="card">
+      <h4>Calendar · 4 blocks · Europe/London</h4>
+      <div class="row">
+        <span class="dot d-grn"></span>
+        <span class="when">08:30</span>
+        <span class="label">Car tyre</span>
+        <span class="tagi t-grey">personal</span>
+      </div>
+      <div class="row">
+        <span class="dot d-grn"></span>
+        <span class="when">10:00</span>
+        <span class="label">MindSpace Meeting with Philly Naidoo <span class="sub">Zoom &middot; attendee accepted</span></span>
+        <span class="tagi t-grn">confirmed</span>
+      </div>
+      <div class="row">
+        <span class="dot d-amb"></span>
+        <span class="when">10:45</span>
+        <span class="label">Scaling Edge <span class="flag">no location/link set</span></span>
+        <span class="tagi t-amb">check details</span>
+      </div>
+      <div class="row">
+        <span class="dot d-amb"></span>
+        <span class="when">12:00</span>
+        <span class="label">Out <span class="sub">blocks the rest of the afternoon, 12:00&ndash;18:00</span></span>
+        <span class="tagi t-amb">6 hrs</span>
+      </div>
+    </div>
+
+    <div class="sec">Inbox Priorities</div>
+    <div class="card">
+      <h4>Last 24 hours · top 5 of 9 threads</h4>
+      <div class="row">
+        <span class="dot d-amb"></span>
+        <span class="label">Amazon KDP &middot; Action required: update bank account <span class="sub">Payments held from 1 Aug 2026 if not updated &mdash; new PSP verification rule</span></span>
+        <span class="tagi t-amb">due 1 Aug</span>
+      </div>
+      <div class="row">
+        <span class="dot d-grn"></span>
+        <span class="label">Rajes Govender &middot; MBA Welcome Call <span class="sub">Invitation accepted &mdash; call held yesterday 4&ndash;5pm</span></span>
+        <span class="tagi t-grn">on track</span>
+      </div>
+      <div class="row">
+        <span class="dot d-grn"></span>
+        <span class="label">Worldpay &middot; Payment successful <span class="sub">&pound;250.00 to British Gas</span></span>
+        <span class="tagi t-grn">paid</span>
+      </div>
+      <div class="row">
+        <span class="dot d-grn"></span>
+        <span class="label">Dripify &middot; Subscription renewed <span class="sub">Basic monthly &pound;55/mo &middot; next charge 15 Sep 2026</span></span>
+        <span class="tagi t-grn">renewed</span>
+      </div>
+      <div class="row">
+        <span class="dot d-grn"></span>
+        <span class="label">MindSpace Coaching &middot; Newsletter sent <span class="sub">&ldquo;More money shouldn't cost you your life&rdquo;</span></span>
+        <span class="tagi t-grn">sent</span>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <div class="sec">Tasks</div>
+        <div class="empty">
+          <span>Notion isn't connected in this session &mdash; couldn't pull tasks due today or overdue.</span>
+          <span class="tagi t-red">connect Notion</span>
+        </div>
+      </div>
+      <div>
+        <div class="sec">Content Slot</div>
+        <div class="empty">
+          <span>Notion isn't connected &mdash; today's content calendar entry couldn't be pulled.</span>
+          <span class="tagi t-red">connect Notion</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">Key Metric</div>
+    <div class="stat">
+      <div class="l">Cash on hand &middot; Power Mindset Ltd</div>
+      <div class="n">&pound;1,241</div>
+      <div class="delta" style="color:var(--warn)">&pound;5,800 owed to you &middot; &pound;0 owed by you</div>
+      <div class="setup">Cash balance is thin relative to outstanding receivables. Nothing is overdue on the payables side, but the &pound;5,800 in unpaid invoices is doing a lot of work &mdash; worth a chase this week if any of it is aging.</div>
+      <div class="foot">Source: Xero &middot; snapshot 16 Jul 2026 &middot; figures last refreshed 11 Jul 2026</div>
+    </div>
+
+    <div class="note">One thing to move the needle today: <b>update your KDP bank account before 1 August</b> so royalty payments don't get held. After that, your 10:00 with Philly is the only external commitment before the afternoon opens up &mdash; worth using the "Scaling Edge" block at 10:45 to chase down any aging invoices behind that &pound;5,800 receivables number.</div>
+
+    <footer>The brain thinks. The team works. You approve. &middot; <b>Built by Daniel Paul &middot; Purely Personal</b></footer>
+  </div>
+</body>
+</html>
