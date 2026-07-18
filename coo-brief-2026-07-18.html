@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Morning Brief · 18 July 2026 · Power Mindset Ltd</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --bg:#0A0A0A; --card:#141414; --card-hi:#1B1B1B; --border:#242424; --border-soft:#1E1E1E;
+    --text:#F5F5F3; --text-soft:#A8A8A6; --text-faint:#6B6B69;
+    --green:#22C55E; --amber:#F59E0B; --red:#EF4444;
+    --green-bg:rgba(34,197,94,.12); --amber-bg:rgba(245,158,11,.12); --red-bg:rgba(239,68,68,.12);
+    --grey-bg:rgba(255,255,255,.06);
+    --r-md:14px; --r-lg:20px; --pill:9999px;
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 75%, #000) 0%, var(--primary) 50%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Rethink Sans',sans-serif;background:
+      radial-gradient(70% 55% at 100% -10%, color-mix(in srgb,var(--primary) 18%, transparent), transparent 60%),
+      radial-gradient(55% 45% at 0% 0%, color-mix(in srgb,var(--primary-light) 10%, transparent), transparent 55%),
+      var(--bg);
+    background-attachment:fixed;color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:860px;margin:0 auto;padding:34px 22px 70px;}
+  .ohead{border-radius:var(--r-md);padding:26px 28px;margin-bottom:22px;color:#fff;background:var(--grad);box-shadow:0 16px 44px color-mix(in srgb,var(--primary) 35%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10);top:-120px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600;}
+  .ohead h1{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;margin:5px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.85;}
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);font-weight:700;margin:26px 0 12px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:0 10px 30px rgba(0,0,0,.35);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--primary);}
+  .card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint);margin-bottom:12px;}
+  .lead{font-size:16px;color:var(--text);}
+  .row{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:15px;border-bottom:1px solid var(--border-soft);}
+  .row:last-child{border-bottom:none;}
+  .row .when{color:var(--text-soft);font-size:13px;width:98px;flex-shrink:0;}
+  .row .label{font-size:14px;flex:1;color:var(--text);}
+  .row .label a{color:var(--text);text-decoration:underline;text-decoration-color:var(--text-faint);text-underline-offset:2px;}
+  .row .sub{font-size:12px;color:var(--text-faint);}
+  .tagi{font-size:11px;font-weight:700;padding:3px 10px;border-radius:var(--pill);margin-left:auto;white-space:nowrap;flex-shrink:0;}
+  .t-red{background:var(--red-bg);color:var(--red);} .t-amb{background:var(--amber-bg);color:var(--amber);}
+  .t-grey{background:var(--grey-bg);color:var(--text-soft);} .t-grn{background:var(--green-bg);color:var(--green);}
+  .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+  .dot-red{background:var(--red);} .dot-amb{background:var(--amber);} .dot-grn{background:var(--green);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:0 10px 30px rgba(0,0,0,.35);padding:18px 20px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .stat .l{font-size:12px;color:var(--text-faint);} .stat .n{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat .setup{font-size:13px;color:var(--text-soft);margin-top:8px;line-height:1.55;}
+  .stat .kv{display:flex;justify-content:space-between;font-size:13px;color:var(--text-soft);padding:5px 0;border-top:1px solid var(--border-soft);margin-top:10px;}
+  .stat .kv:first-of-type{margin-top:12px;}
+  .stat .kv b{color:var(--text);font-weight:700;}
+  .empty{color:var(--text-faint);font-size:14px;font-style:normal;padding:4px 0;}
+  .note{background:linear-gradient(135deg, #1a1a1a 0%, color-mix(in srgb,var(--primary) 22%, #1a1a1a) 100%);color:#fff;border-radius:var(--r-md);padding:18px 22px;font-size:15px;margin-top:6px;border:1px solid var(--border);}
+  .note b{color:var(--primary-light);}
+  footer{text-align:center;padding:30px 22px 10px;color:var(--text-faint);font-size:13px;}
+  footer b{color:var(--text-soft);}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body data-theme="dark">
+  <div class="doc">
+
+    <div class="ohead">
+      <div class="k">COO · Morning brief</div>
+      <h1>Good morning, Tom</h1>
+      <div class="d">Saturday, 18 July 2026 · ran while you slept</div>
+    </div>
+
+    <div class="card">
+      <h4>Today, in one line</h4>
+      <div class="lead">You have 4 calendar blocks today, 2 NatWest items blocking your business account application, and cash on hand is £1,241 against £5,800 owed to you.</div>
+    </div>
+
+    <div class="sec">Today's Schedule</div>
+    <div class="card">
+      <h4>Calendar · 4 blocks</h4>
+      <div class="row">
+        <span class="when">8:30 – 9 AM</span>
+        <span class="label">Accountability Call with Massimo</span>
+        <span class="tagi t-grey">call</span>
+      </div>
+      <div class="row">
+        <span class="when">9 – 10 AM</span>
+        <span class="label"><a href="https://us02web.zoom.us/j/89985866083?jst=2" target="_blank" rel="noopener">MBA Coaching with Rajes</a></span>
+        <span class="tagi t-grn">Zoom</span>
+      </div>
+      <div class="row">
+        <span class="when">2:30 – 4 PM</span>
+        <span class="label">GYM</span>
+        <span class="tagi t-grey">block</span>
+      </div>
+      <div class="row">
+        <span class="when">4 – 4:30 PM</span>
+        <span class="label">Massimo</span>
+        <span class="tagi t-grey">call</span>
+      </div>
+    </div>
+
+    <div class="sec">Inbox Priorities</div>
+    <div class="card">
+      <h4>Last 24 hours · 5 flagged</h4>
+      <div class="row">
+        <span class="dot dot-red"></span>
+        <span class="label">NatWest · signature requested on business account documents (NB23584667)</span>
+        <span class="tagi t-red">sign</span>
+      </div>
+      <div class="row">
+        <span class="dot dot-red"></span>
+        <span class="label">NatWest · identity verification needed to complete the application</span>
+        <span class="tagi t-red">upload docs</span>
+      </div>
+      <div class="row">
+        <span class="dot dot-amb"></span>
+        <span class="label">LinkedIn · Alex, Founder at The Spark Engine, waiting on your response</span>
+        <span class="tagi t-amb">respond</span>
+      </div>
+      <div class="row">
+        <span class="dot dot-amb"></span>
+        <span class="label">LinkedIn · Om, Growth Marketing Intern at navaan, waiting on your response</span>
+        <span class="tagi t-amb">respond</span>
+      </div>
+      <div class="row">
+        <span class="dot dot-grn"></span>
+        <span class="label">TaxAssist · Linda confirmed she'll code the British Gas / card entries correctly</span>
+        <span class="tagi t-grn">no action</span>
+      </div>
+    </div>
+
+    <div class="sec">Tasks</div>
+    <div class="card">
+      <h4>Due today &amp; overdue</h4>
+      <div class="empty">Notion isn't connected yet, so tasks can't be pulled in. Connect it to see what's due today and overdue here.</div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h4>Content Slot</h4>
+        <div class="empty">Notion isn't connected yet, so today's content calendar entry can't be pulled in.</div>
+      </div>
+
+      <div class="stat">
+        <div class="l">Key Metric · Cash position</div>
+        <div class="n">£1,241</div>
+        <div class="kv"><span>Owed to you</span><b>£5,800.00</b></div>
+        <div class="kv"><span>Owed by you</span><b>£0.00</b></div>
+        <div class="setup">Cash on hand is thin against what's outstanding. Chasing the £5,800 receivable would meaningfully change your runway this month.</div>
+      </div>
+    </div>
+
+    <div class="note">One thing to move the needle today: <b>clear the two NatWest items before anything else</b> — sign the Adobe Sign documents and upload identity verification, since both are blocking the Power Mindset Ltd business account from going live.</div>
+
+    <footer>The brain thinks. The team works. You approve. · <b>Built by Daniel Paul · Purely Personal</b></footer>
+  </div>
+</body>
+</html>
