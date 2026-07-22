@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Morning Brief · 22 July 2026 · Power Mindset</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --bg:#0A0A0A; --card:#161616; --card-hi:#1D1D1D;
+    --border:#2A2A2A; --border-soft:#232323;
+    --text:#F5F5F3; --text-soft:#B8B7B3; --text-dim:#77766F;
+    --good:#2FBE6E; --warn:#E0A02E; --bad:#F0455C;
+    --r-md:14px; --r-lg:20px; --pill:9999px;
+    --sh:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.5);
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 80%, #000) 0%, var(--primary) 48%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Rethink Sans',sans-serif;background:
+      radial-gradient(70% 55% at 96% -10%, color-mix(in srgb,var(--primary) 16%, transparent), transparent 60%),
+      radial-gradient(55% 45% at 0% 4%, color-mix(in srgb,var(--primary-light) 8%, transparent), transparent 55%),
+      var(--bg);
+    background-attachment:fixed;color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:840px;margin:0 auto;padding:34px 22px 70px;}
+  .ohead{border-radius:var(--r-md);padding:26px 28px;margin-bottom:22px;color:#fff;background:var(--grad);box-shadow:0 16px 42px color-mix(in srgb,var(--primary) 35%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10);top:-120px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600;}
+  .ohead h1{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;margin:5px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.88;}
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);font-weight:700;margin:26px 0 12px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--primary);}
+  .card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:12px;}
+  .lead{font-size:16px;color:var(--text);}
+  .row{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:15px;border-bottom:1px solid var(--border-soft);}
+  .row:last-child{border-bottom:none;}
+  .row .when{color:var(--text-dim);font-size:13px;width:78px;flex-shrink:0;}
+  .row .label{font-size:14px;flex:1;color:var(--text);}
+  .row .sub{font-size:12px;color:var(--text-dim);display:block;margin-top:2px;}
+  .flag{font-size:11px;color:var(--warn);font-weight:700;margin-left:4px;}
+  .tagi{font-size:11px;font-weight:700;padding:3px 10px;border-radius:var(--pill);margin-left:auto;white-space:nowrap;flex-shrink:0;}
+  .t-red{background:rgba(240,69,92,.14);color:var(--bad);}
+  .t-amb{background:rgba(224,160,46,.14);color:var(--warn);}
+  .t-grey{background:rgba(255,255,255,.06);color:var(--text-dim);}
+  .t-grn{background:rgba(47,190,110,.14);color:var(--good);}
+  .t-blue{background:rgba(79,140,240,.14);color:#6FA3F5;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .stat .l{font-size:12px;color:var(--text-dim);}
+  .stat .n{font-size:32px;font-weight:800;letter-spacing:-.02em;margin-top:4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat .delta{font-size:13px;font-weight:700;margin-top:2px;}
+  .stat .delta.bad-c{color:var(--bad);} .stat .delta.warn-c{color:var(--warn);} .stat .delta.good-c{color:var(--good);}
+  .stat .setup{font-size:13px;color:var(--text-soft);margin-top:6px;line-height:1.5;}
+  .note{background:linear-gradient(135deg, #000 0%, color-mix(in srgb,var(--primary) 30%, #000) 100%);color:#fff;border-radius:var(--r-md);padding:18px 22px;font-size:15px;margin-top:6px;box-shadow:0 14px 36px rgba(0,0,0,.4);border:1px solid color-mix(in srgb,var(--primary) 40%, var(--border));}
+  .note b{color:var(--primary-light);}
+  .empty-note{background:var(--card);border:1px dashed var(--border);border-radius:var(--r-md);padding:16px 20px;font-size:13px;color:var(--text-dim);margin-bottom:14px;}
+  footer{text-align:center;padding:30px 22px 10px;color:var(--text-dim);font-size:13px;}
+  footer b{color:var(--text-soft);}
+  a{color:var(--primary-light);}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body data-theme="standard">
+  <div class="doc">
+
+    <div class="ohead">
+      <div class="k">COO · Morning brief</div>
+      <h1>Good morning, Tom</h1>
+      <div class="d">Wednesday, 22 July 2026 · ran while you slept</div>
+    </div>
+
+    <div class="card">
+      <h4>Today, in one line</h4>
+      <div class="lead">6 calendar blocks with two unlinked meetings to firm up, a NatWest business account still waiting on ID verification, and cash on hand is down to £868 against £2,400 owed to you.</div>
+    </div>
+
+    <div class="sec">Today's Schedule</div>
+    <div class="card">
+      <h4>Calendar · 6 blocks</h4>
+      <div class="row">
+        <span class="when">08:55</span>
+        <span class="label">Immunizations at the grange</span>
+        <span class="tagi t-grey">personal</span>
+      </div>
+      <div class="row">
+        <span class="when">11:00</span>
+        <span class="label">Syrene <span class="flag">no link set</span></span>
+        <span class="tagi t-amb">1 hr</span>
+      </div>
+      <div class="row">
+        <span class="when">12:00</span>
+        <span class="label">MSC Scale &amp; Authority Strategy Session · Anushree Agarwal</span>
+        <span class="tagi t-grn">Zoom</span>
+      </div>
+      <div class="row">
+        <span class="when">13:00</span>
+        <span class="label">Marco <span class="flag">no link set</span></span>
+        <span class="tagi t-amb">1 hr</span>
+      </div>
+      <div class="row">
+        <span class="when">14:30</span>
+        <span class="label">GYM</span>
+        <span class="tagi t-grey">personal</span>
+      </div>
+      <div class="row">
+        <span class="when">17:00</span>
+        <span class="label">MBA Coaching Call · Don</span>
+        <span class="tagi t-grn">Zoom</span>
+      </div>
+    </div>
+
+    <div class="sec">Inbox Priorities</div>
+    <div class="card">
+      <h4>Last 24 hours · top 5</h4>
+      <div class="row">
+        <span class="label">NatWest Business Account · ID verification still outstanding via Mitek<span class="sub">Application can't proceed until you complete identity verification</span></span>
+        <span class="tagi t-red">action needed</span>
+      </div>
+      <div class="row">
+        <span class="label">Laura Cunningham · Fox Business segment on burnout, asking about your podcast appearance<span class="sub">superpathos.org · response needed</span></span>
+        <span class="tagi t-amb">reply</span>
+      </div>
+      <div class="row">
+        <span class="label">NatWest · confirms your ID documents were received and application is under review<span class="sub">Power Mindset Ltd business account</span></span>
+        <span class="tagi t-grn">on track</span>
+      </div>
+      <div class="row">
+        <span class="label">Silver Saints · small decorating job offer<span class="sub">low priority, no deadline</span></span>
+        <span class="tagi t-grey">decide</span>
+      </div>
+      <div class="row">
+        <span class="label">Christian accepted the recurring MBA Coaching Call booking<span class="sub">Tuesdays 3:30–4:30pm, 24 sessions</span></span>
+        <span class="tagi t-grn">confirmed</span>
+      </div>
+    </div>
+
+    <div class="sec">Tasks</div>
+    <div class="empty-note">Notion isn't connected, so tasks due today or overdue can't be pulled in. Connect Notion to populate this section.</div>
+
+    <div class="sec">Content Slot</div>
+    <div class="empty-note">Notion isn't connected, so today's content calendar entry can't be pulled in. Connect Notion to populate this section.</div>
+
+    <div class="sec">Key Metric</div>
+    <div class="grid2">
+      <div class="stat">
+        <div class="l">Cash balance</div>
+        <div class="n">£868</div>
+        <div class="delta bad-c">Low</div>
+        <div class="setup">Power Mindset Ltd cash on hand, per Xero (refreshed 20 Jul). £2,400 is owed to you and nothing is currently due out — chasing receivables would rebuild the buffer fast.</div>
+      </div>
+      <div class="stat">
+        <div class="l">LinkedIn reach</div>
+        <div class="n">1,031</div>
+        <div class="delta good-c">Last 7 days</div>
+        <div class="setup">Impressions on your posts last week, per LinkedIn's weekly digest in your inbox.</div>
+      </div>
+    </div>
+
+    <div class="note">One thing to move the needle today: <b>finish NatWest's Mitek identity check so the business account isn't stuck behind it, and lock in a Zoom link for Syrene and Marco before they roll around at 11 and 1.</b> Reply to Laura Cunningham while the media window is open, and with cash at £868 against £2,400 owed to you, a quick nudge on that receivable is worth more than anything else on the list today.</div>
+
+    <footer>The brain thinks. The team works. You approve. · <b>Built by Daniel Paul · Purely Personal</b></footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    window.addEventListener('load',function(){
+      if(!window.gsap)return; gsap.registerPlugin(ScrollTrigger);
+      gsap.from('.ohead',{y:26,opacity:0,scale:.98,duration:.7,ease:'power3.out'});
+      gsap.from('.ohead h1',{y:14,opacity:0,duration:.7,delay:.12,ease:'power3.out'});
+      gsap.from('.card,.stat,.note,.empty-note',{y:20,opacity:0,duration:.55,stagger:.06,ease:'power2.out',scrollTrigger:{trigger:'.doc',start:'top 85%'}});
+    });
+  </script>
+</body>
+</html>
