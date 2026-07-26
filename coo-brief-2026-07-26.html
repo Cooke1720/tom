@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Morning Brief · 26 July 2026</title>
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --bg:#0A0A0A; --card:#151517; --card-hover:#1B1B1E;
+    --ink:#F4F3F1; --ink-soft:#9C9BA1; --ink-faint:#65646A;
+    --border:#232226;
+    --green:#22C55E; --green-bg:rgba(34,197,94,.12);
+    --amber:#F59E0B; --amber-bg:rgba(245,158,11,.12);
+    --red:#EF4444; --red-bg:rgba(239,68,68,.12);
+    --r:14px; --pill:9999px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:760px;margin:0 auto;padding:40px 20px 70px;}
+  header{margin-bottom:28px;}
+  header .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-light);font-weight:700;margin-bottom:6px;}
+  header h1{font-size:clamp(24px,4vw,30px);font-weight:700;letter-spacing:-.02em;color:var(--ink);}
+  header .d{font-size:13px;color:var(--ink-soft);margin-top:4px;}
+  .sec-title{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:30px 0 12px;}
+  .sec-title:first-of-type{margin-top:0;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;margin-bottom:10px;border-left:3px solid var(--border);}
+  .card.s-green{border-left-color:var(--green);}
+  .card.s-amber{border-left-color:var(--amber);}
+  .card.s-red{border-left-color:var(--red);}
+  .row{display:flex;align-items:flex-start;gap:12px;}
+  .row .when{color:var(--ink-soft);font-size:13px;width:82px;flex-shrink:0;padding-top:1px;font-variant-numeric:tabular-nums;}
+  .row .body{flex:1;min-width:0;}
+  .row .title{font-size:15px;font-weight:600;color:var(--ink);}
+  .row .sub{font-size:13px;color:var(--ink-soft);margin-top:2px;}
+  .row .sub a{color:var(--primary-light);text-decoration:none;}
+  .row .sub a:hover{text-decoration:underline;}
+  .tag{font-size:11px;font-weight:700;padding:3px 10px;border-radius:var(--pill);flex-shrink:0;white-space:nowrap;margin-top:1px;}
+  .t-green{background:var(--green-bg);color:var(--green);}
+  .t-amber{background:var(--amber-bg);color:var(--amber);}
+  .t-red{background:var(--red-bg);color:var(--red);}
+  .empty{color:var(--ink-faint);font-size:14px;font-style:italic;padding:4px 2px;}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px;}
+  .stat .l{font-size:12px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.08em;font-weight:700;}
+  .stat .n{font-size:15px;color:var(--ink-soft);margin-top:8px;line-height:1.6;}
+  footer{text-align:center;padding:34px 20px 0;color:var(--ink-faint);font-size:12px;}
+</style>
+</head>
+<body>
+  <div class="doc">
+
+    <header>
+      <div class="k">COO · Morning brief</div>
+      <h1>Good morning, Tom</h1>
+      <div class="d">Sunday, 26 July 2026</div>
+    </header>
+
+    <div class="sec-title">Today's Schedule</div>
+    <div class="card s-green">
+      <div class="row">
+        <span class="when">2:30 PM</span>
+        <div class="body">
+          <div class="title">GYM</div>
+          <div class="sub">Until 4 PM · no other events on any connected calendar today</div>
+        </div>
+        <span class="tag t-green">free day</span>
+      </div>
+    </div>
+
+    <div class="sec-title">Inbox Priorities</div>
+    <div class="card s-red">
+      <div class="row">
+        <div class="body">
+          <div class="title">GoDaddy · Product failed billing notification</div>
+          <div class="sub">Landed yesterday 5:24 PM — "Renew now to save it. But first, update your payment." A domain or product renewal is at risk of lapsing until the payment method is updated.</div>
+        </div>
+        <span class="tag t-red">payment needed</span>
+      </div>
+    </div>
+
+    <div class="sec-title">Tasks</div>
+    <div class="card">
+      <div class="empty">Notion isn't connected to this session, so tasks due today or overdue can't be pulled in. Connect Notion to populate this section.</div>
+    </div>
+
+    <div class="sec-title">Content Slot</div>
+    <div class="card">
+      <div class="empty">Notion isn't connected, so today's content calendar entry can't be pulled in.</div>
+    </div>
+
+    <div class="sec-title">Key Metric</div>
+    <div class="stat">
+      <div class="l">No metric source connected</div>
+      <div class="n">Notion isn't connected this run, so no live metric is available to show here.</div>
+    </div>
+
+    <footer>Generated automatically · 26 July 2026</footer>
+  </div>
+</body>
+</html>
