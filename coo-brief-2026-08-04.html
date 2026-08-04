@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Morning Brief · 4 August 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --bg:#0A0A0A; --card:#151515; --card-border:#262422;
+    --text:#F2F1EE; --text-soft:#9A9894; --text-dim:#6E6C69;
+    --good:#16A34A; --good-bg:rgba(22,163,74,.14);
+    --warn:#D97706; --warn-bg:rgba(217,119,6,.14);
+    --bad:#DC2626; --bad-bg:rgba(220,38,38,.14);
+    --r-md:14px; --r-lg:20px; --pill:9999px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Rethink Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:800px;margin:0 auto;padding:40px 20px 70px;}
+  .ohead{margin-bottom:28px;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-light);font-weight:700;}
+  .ohead h1{font-family:'Rethink Sans',sans-serif;font-size:clamp(26px,4vw,34px);font-weight:800;letter-spacing:-.02em;margin:8px 0 4px;}
+  .ohead .d{font-size:13px;color:var(--text-soft);}
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-soft);font-weight:700;margin:30px 0 12px;display:flex;align-items:center;gap:8px;}
+  .sec::after{content:"";flex:1;height:1px;background:var(--card-border);}
+  .card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--r-md);padding:6px 18px;}
+  .row{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--card-border);}
+  .row:last-child{border-bottom:none;}
+  .dot{width:9px;height:9px;border-radius:50%;margin-top:6px;flex-shrink:0;}
+  .dot.green{background:var(--good);} .dot.amber{background:var(--warn);} .dot.red{background:var(--bad);}
+  .row-main{flex:1;min-width:0;}
+  .row .when{font-size:12px;color:var(--text-dim);font-weight:600;letter-spacing:.03em;text-transform:uppercase;margin-bottom:2px;}
+  .row .title{font-size:15px;font-weight:600;color:var(--text);}
+  .row .title a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--text-dim);}
+  .row .title a:hover{border-color:var(--primary-light);color:var(--primary-light);}
+  .row .sub{font-size:13px;color:var(--text-soft);margin-top:3px;}
+  .row .sub b{color:var(--text);font-weight:600;}
+  .tag{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:var(--pill);flex-shrink:0;white-space:nowrap;margin-top:2px;}
+  .tag.green{background:var(--good-bg);color:var(--good);} .tag.amber{background:var(--warn-bg);color:var(--warn);} .tag.red{background:var(--bad-bg);color:#F87171;}
+  .empty-note{padding:20px 0;font-size:14px;color:var(--text-soft);}
+  .empty-note b{color:var(--text);}
+  .metric-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+  .metric{background:var(--card);border:1px solid var(--card-border);border-radius:var(--r-md);padding:18px;position:relative;overflow:hidden;}
+  .metric::before{content:"";position:absolute;top:0;left:0;bottom:0;width:3px;}
+  .metric.red::before{background:var(--bad);} .metric.amber::before{background:var(--warn);} .metric.green::before{background:var(--good);}
+  .metric .l{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-soft);font-weight:700;}
+  .metric .n{font-size:26px;font-weight:800;letter-spacing:-.01em;margin-top:6px;}
+  .metric.red .n{color:#F87171;} .metric.amber .n{color:#FBBF24;} .metric.green .n{color:#4ADE80;}
+  .metric .s{font-size:12px;color:var(--text-dim);margin-top:4px;}
+  footer{text-align:center;padding:36px 20px 10px;color:var(--text-dim);font-size:12px;}
+  @media(max-width:640px){.metric-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+  <div class="doc">
+
+    <div class="ohead">
+      <div class="k">COO · Morning Brief</div>
+      <h1>Good morning, Tom</h1>
+      <div class="d">Tuesday, 4 August 2026</div>
+    </div>
+
+    <div class="sec">Today's Schedule</div>
+    <div class="card">
+      <div class="row">
+        <span class="dot amber"></span>
+        <div class="row-main">
+          <div class="when">9:00 – 10:00 AM</div>
+          <div class="title"><a href="https://us02web.zoom.us/j/2275422626" target="_blank" rel="noopener">Mac &amp; Tom Cooke (BDM)</a></div>
+          <div class="sub">On your calendar twice — one invite from Mac is still <b>awaiting your response</b>.</div>
+        </div>
+        <span class="tag amber">respond</span>
+      </div>
+      <div class="row">
+        <span class="dot green"></span>
+        <div class="row-main">
+          <div class="when">10:00 – 11:30 AM</div>
+          <div class="title"><a href="https://us02web.zoom.us/j/85318125877" target="_blank" rel="noopener">MSC MasterMinding / Team Call</a></div>
+          <div class="sub">Appears as two linked entries on your calendar, same Zoom room — both confirmed.</div>
+        </div>
+        <span class="tag green">confirmed</span>
+      </div>
+      <div class="row">
+        <span class="dot green"></span>
+        <div class="row-main">
+          <div class="when">11:30 – 11:50 AM</div>
+          <div class="title"><a href="https://us02web.zoom.us/j/85061228226?pwd=sWfRaEkv9O2TN0gCKame2t4jOboZUa.1" target="_blank" rel="noopener">MBA Clarity Call with Alika Agidi-Jeffs</a></div>
+          <div class="sub">Confirmed booking.</div>
+        </div>
+        <span class="tag green">confirmed</span>
+      </div>
+      <div class="row">
+        <span class="dot green"></span>
+        <div class="row-main">
+          <div class="when">12:30 – 1:00 PM</div>
+          <div class="title">Call Thomas</div>
+          <div class="sub">No meeting link set.</div>
+        </div>
+        <span class="tag green">on track</span>
+      </div>
+      <div class="row">
+        <span class="dot green"></span>
+        <div class="row-main">
+          <div class="when">1:30 – 3:00 PM</div>
+          <div class="title">GYM</div>
+        </div>
+        <span class="tag green">on track</span>
+      </div>
+      <div class="row">
+        <span class="dot green"></span>
+        <div class="row-main">
+          <div class="when">3:00 – 4:00 PM</div>
+          <div class="title">Chris Wray / Roots &amp; Respect</div>
+        </div>
+        <span class="tag green">on track</span>
+      </div>
+    </div>
+
+    <div class="sec">Inbox Priorities</div>
+    <div class="card">
+      <div class="row">
+        <span class="dot amber"></span>
+        <div class="row-main">
+          <div class="title">Shadowfax Funding — eSign the Initial Disclosure Document</div>
+          <div class="sub">Steve Smith needs this signed to keep the <b>£6,000 marketing loan</b> moving.</div>
+        </div>
+        <span class="tag amber">sign</span>
+      </div>
+      <div class="row">
+        <span class="dot amber"></span>
+        <div class="row-main">
+          <div class="title">Shadowfax Funding — complete requested information</div>
+          <div class="sub">Two forms sent via doc2.co still need your details for the loan application.</div>
+        </div>
+        <span class="tag amber">action</span>
+      </div>
+      <div class="row">
+        <span class="dot amber"></span>
+        <div class="row-main">
+          <div class="title">Steve Smith is free to talk today after 11am</div>
+          <div class="sub">"My availability this week is... 04.08.2026 - Tuesday - Anytime after 11am" — you told him you're busy chipping away at the paperwork.</div>
+        </div>
+        <span class="tag amber">reply</span>
+      </div>
+      <div class="row">
+        <span class="dot red"></span>
+        <div class="row-main">
+          <div class="title">Utility Warehouse — Direct Debit failed, bill overdue</div>
+          <div class="sub">"Your Direct Debit payment hasn't gone through" for last month's bill.</div>
+        </div>
+        <span class="tag red">overdue</span>
+      </div>
+      <div class="row">
+        <span class="dot green"></span>
+        <div class="row-main">
+          <div class="title">Xero — subscription invoice debiting today</div>
+          <div class="sub">Power Mindset Ltd's Xero subscription will be taken from your account on or after today.</div>
+        </div>
+        <span class="tag green">fyi</span>
+      </div>
+    </div>
+
+    <div class="sec">Tasks</div>
+    <div class="card">
+      <div class="empty-note">Notion isn't connected to this brief yet, so due and overdue tasks can't be pulled in. Connect Notion to see them here tomorrow.</div>
+    </div>
+
+    <div class="sec">Content Slot</div>
+    <div class="card">
+      <div class="empty-note">Notion isn't connected, so today's content calendar entry can't be pulled in. Connect Notion to see it here tomorrow.</div>
+    </div>
+
+    <div class="sec">Key Metric</div>
+    <div class="metric-grid">
+      <div class="metric red">
+        <div class="l">Cash Balance</div>
+        <div class="n">£868</div>
+        <div class="s">Power Mindset Ltd, as of today</div>
+      </div>
+      <div class="metric green">
+        <div class="l">Owed To You</div>
+        <div class="n">£6,811</div>
+        <div class="s">Outstanding receivables</div>
+      </div>
+      <div class="metric green">
+        <div class="l">Owed By You</div>
+        <div class="n">£0</div>
+        <div class="s">No outstanding payables</div>
+      </div>
+    </div>
+
+    <footer>Built for Tom Cooke · Power Mindset Ltd</footer>
+  </div>
+</body>
+</html>
