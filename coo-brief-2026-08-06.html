@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Brief — 6 Aug 2026</title>
+<style>
+  :root {
+    --primary: #E8294C;
+    --bg: #0A0A0A;
+    --card: #161616;
+    --card-border: #262626;
+    --text: #F2F2F0;
+    --text-soft: #A3A3A0;
+    --text-faint: #6B6B68;
+    --green: #3DDC84;
+    --amber: #F5A623;
+    --red: #FF5C5C;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 32px 16px 64px;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  header { margin-bottom: 32px; }
+  .eyebrow {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0 0 6px;
+  }
+  h1 { font-size: 28px; margin: 0 0 4px; font-weight: 700; }
+  .subhead { color: var(--text-soft); font-size: 15px; margin: 0; }
+
+  .section { margin-bottom: 36px; }
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin: 0 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::before {
+    content: "";
+    width: 3px;
+    height: 14px;
+    background: var(--primary);
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 10px;
+  }
+  .card:last-child { margin-bottom: 0; }
+
+  .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .row-main { flex: 1; min-width: 0; }
+  .item-title { font-size: 15px; font-weight: 600; margin: 0 0 4px; color: var(--text); }
+  .item-title a { color: var(--text); text-decoration: none; }
+  .item-title a:hover { color: var(--primary); }
+  .item-meta { font-size: 13px; color: var(--text-soft); margin: 0; }
+  .item-sub { font-size: 13px; color: var(--text-faint); margin: 4px 0 0; }
+
+  .badge {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .badge.green { background: rgba(61,220,132,0.12); color: var(--green); }
+  .badge.amber { background: rgba(245,166,35,0.12); color: var(--amber); }
+  .badge.red   { background: rgba(255,92,92,0.12); color: var(--red); }
+
+  .empty-note {
+    font-size: 14px;
+    color: var(--text-faint);
+    font-style: italic;
+  }
+
+  .metric-card {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+  }
+  .metric-stat { min-width: 140px; }
+  .metric-value { font-size: 26px; font-weight: 700; color: var(--text); }
+  .metric-label { font-size: 12px; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+
+  footer {
+    margin-top: 40px;
+    font-size: 12px;
+    color: var(--text-faint);
+    text-align: center;
+  }
+
+  @media (max-width: 520px) {
+    .row { flex-direction: column; }
+    .badge { align-self: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">COO Morning Brief</p>
+    <h1>Thursday, 6 August 2026</h1>
+    <p class="subhead">Power Mindset Ltd</p>
+  </header>
+
+  <section class="section">
+    <p class="section-title">Today's Schedule</p>
+
+    <div class="card">
+      <div class="row">
+        <div class="row-main">
+          <p class="item-title">Firefly Networking</p>
+          <p class="item-meta">8:00 – 10:30 AM</p>
+        </div>
+        <span class="badge green">On Track</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div class="row-main">
+          <p class="item-title">Haircut for Elena</p>
+          <p class="item-meta">10:45 AM – 1:15 PM · Springs</p>
+        </div>
+        <span class="badge green">On Track</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div class="row-main">
+          <p class="item-title"><a href="https://us02web.zoom.us/j/81197878643?jst=2" target="_blank" rel="noopener">MBA Coaching Call with Christian</a></p>
+          <p class="item-meta">3:30 – 4:30 PM · Zoom</p>
+        </div>
+        <span class="badge green">On Track</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div class="row-main">
+          <p class="item-title"><a href="https://us02web.zoom.us/j/81248734924?jst=2" target="_blank" rel="noopener">MBA Coaching Call with Don</a></p>
+          <p class="item-meta">5:00 – 6:00 PM · Zoom</p>
+        </div>
+        <span class="badge green">On Track</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div class="row-main">
+          <p class="item-title"><a href="https://us02web.zoom.us/w/82451586265?tk=20MJ6zJtM1R9xsSTaNpUvYgzYbOpkFzcMroKNp7UZU0.DQkAAAATMn9c2RZpMUtscHB1Y1Q2YVV5dm1id1ltc1BRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA&pwd=RXh6NdCyiDN2gaUmn2Bo2k7UQb1jLl.1" target="_blank" rel="noopener">The Business Accelerator Masterclass</a></p>
+          <p class="item-meta">6:30 – 8:00 PM · Zoom · You're organizing</p>
+        </div>
+        <span class="badge amber">Prep</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="section-title">Inbox Priorities</p>
+
+    <div class="card">
+      <div class="row">
+        <div class="row-main">
+          <p class="item-title">Steve Smith — funding options chat</p>
+          <p class="item-meta">Shadowfax Funding · steve.smith@shadowfaxfunding.com</p>
+          <p class="item-sub">Offered availability including today, "anytime before" — thread still open, no reply sent since his last message.</p>
+        </div>
+        <span class="badge amber">Response Needed</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div class="row-main">
+          <p class="item-title">Meta ads: identity verification failed</p>
+          <p class="item-meta">Facebook Business · noreply@support.facebook.com</p>
+          <p class="item-sub">Ads are not being delivered to certain locations until the ID issue is resolved.</p>
+        </div>
+        <span class="badge red">Overdue</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div class="row-main">
+          <p class="item-title">Dripify subscription deactivated</p>
+          <p class="item-meta">FastSpring · mailer@fastspring.com</p>
+          <p class="item-sub">"Basic monthly" plan was deactivated 5 Aug — LinkedIn automation tool now inactive.</p>
+        </div>
+        <span class="badge red">Overdue</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div class="row-main">
+          <p class="item-title">Confirm your Facebook Business email</p>
+          <p class="item-meta">Facebook Business · noreply@business.facebook.com</p>
+          <p class="item-sub">Sent twice in the last 24h — likely tied to the ad verification issue above.</p>
+        </div>
+        <span class="badge amber">Attention Needed</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div class="row-main">
+          <p class="item-title">Sponsored video pitch</p>
+          <p class="item-meta">Ella S. · Ella.s@gologin.com</p>
+          <p class="item-sub">Follow-up outreach offering payment for a channel video — no urgency stated, decide if worth pursuing.</p>
+        </div>
+        <span class="badge green">Optional</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="section-title">Tasks</p>
+    <div class="card">
+      <p class="empty-note">Notion isn't connected in this workspace, so tasks due today or overdue couldn't be pulled. Connect Notion to populate this section.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="section-title">Content Slot</p>
+    <div class="card">
+      <p class="empty-note">Notion isn't connected in this workspace, so today's content calendar entry couldn't be pulled. Connect Notion to populate this section.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="section-title">Key Metric</p>
+    <div class="card metric-card">
+      <div class="metric-stat">
+        <div class="metric-value">£868</div>
+        <div class="metric-label">Cash Balance</div>
+      </div>
+      <div class="metric-stat">
+        <div class="metric-value">£6,811</div>
+        <div class="metric-label">Owed To You</div>
+      </div>
+      <div class="metric-stat">
+        <div class="metric-value">£0</div>
+        <div class="metric-label">You Owe</div>
+      </div>
+      <div class="metric-stat">
+        <span class="badge amber">Attention Needed</span>
+        <div class="item-sub" style="margin-top:8px;">Cash on hand is thin against ~£6.8k in receivables. Xero data last refreshed 30 Jul.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Generated automatically · Power Mindset Ltd</footer>
+
+</div>
+</body>
+</html>
