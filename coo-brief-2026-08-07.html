@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Morning Brief · 7 August 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --black:#0A0A0A; --ink:#15151A; --white:#FFFFFF;
+    --card:#151517; --card-border:#232326; --card-hover:#1B1B1E;
+    --text:#F3F2F0; --text-soft:#A9A8A4; --text-faint:#6E6D6A;
+    --good:#3DD16F; --good-bg:rgba(61,209,111,.12);
+    --warn:#F5A623; --warn-bg:rgba(245,166,35,.13);
+    --bad:#FF5C5C; --bad-bg:rgba(255,92,92,.13);
+    --r-md:14px; --r-lg:20px; --pill:9999px;
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 78%, #000) 0%, var(--primary) 48%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Rethink Sans',sans-serif;background:var(--black);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:840px;margin:0 auto;padding:34px 22px 70px;}
+  .ohead{border-radius:var(--r-lg);padding:26px 28px;margin-bottom:22px;color:#fff;background:var(--grad);box-shadow:0 16px 42px color-mix(in srgb,var(--primary) 32%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10);top:-120px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600;}
+  .ohead h1{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;margin:5px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.88;}
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-soft);font-weight:700;margin:26px 0 12px;}
+  .card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--r-md);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--primary);}
+  .card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-soft);margin-bottom:12px;}
+  .row{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:15px;border-bottom:1px solid var(--card-border);}
+  .row:last-child{border-bottom:none;}
+  .row .when{color:var(--text-soft);font-size:13px;width:96px;flex-shrink:0;}
+  .row .label{font-size:14px;flex:1;}
+  .row .label a{color:var(--text);text-decoration:none;border-bottom:1px dotted var(--text-faint);}
+  .row .sub{display:block;font-size:12px;color:var(--text-faint);margin-top:2px;}
+  .tagi{font-size:11px;font-weight:700;padding:3px 10px;border-radius:var(--pill);margin-left:auto;white-space:nowrap;flex-shrink:0;}
+  .t-red{background:var(--bad-bg);color:var(--bad);}
+  .t-amb{background:var(--warn-bg);color:var(--warn);}
+  .t-grn{background:var(--good-bg);color:var(--good);}
+  .empty{font-size:14px;color:var(--text-faint);padding:6px 0;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .stat{background:var(--card);border:1px solid var(--card-border);border-radius:var(--r-md);padding:20px 22px;position:relative;overflow:hidden;margin-bottom:14px;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .stat .l{font-size:12px;color:var(--text-soft);text-transform:uppercase;letter-spacing:.06em;}
+  .stat .n{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:6px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat .n2{font-size:15px;font-weight:600;color:var(--text-soft);margin-left:6px;-webkit-text-fill-color:var(--text-soft);}
+  .stat .setup{font-size:13px;color:var(--text-soft);margin-top:8px;line-height:1.55;}
+  footer{text-align:center;padding:30px 22px 10px;color:var(--text-faint);font-size:13px;}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+  <div class="doc">
+
+    <div class="ohead">
+      <div class="k">COO · Morning brief</div>
+      <h1>Good morning, Tom</h1>
+      <div class="d">Friday, 7 August 2026 · ran while you slept</div>
+    </div>
+
+    <div class="sec">Today's Schedule</div>
+    <div class="card">
+      <h4>6 blocks · Europe/London</h4>
+      <div class="row">
+        <span class="when">8:00 – 9 AM</span>
+        <span class="label"><a href="https://us02web.zoom.us/j/81154939247?pwd=NXpxREd5eURGYkpMSS93UmNueDgzQT09" target="_blank" rel="noopener">Network B2B West Yorkshire</a><span class="sub">Zoom</span></span>
+        <span class="tagi t-grn">on track</span>
+      </div>
+      <div class="row">
+        <span class="when">9:15 – 10:15 AM</span>
+        <span class="label"><a href="https://us02web.zoom.us/j/89763564991?jst=2" target="_blank" rel="noopener">Results Coaching with Dave</a><span class="sub">Zoom</span></span>
+        <span class="tagi t-grn">on track</span>
+      </div>
+      <div class="row">
+        <span class="when">11 – 11:20 AM</span>
+        <span class="label"><a href="https://us02web.zoom.us/j/81438410399?pwd=564QkDgYeg2VspXkDyLwSbwfeDbUK2.1" target="_blank" rel="noopener">MBA Clarity Call · Albert Mfula</a><span class="sub">Zoom</span></span>
+        <span class="tagi t-grn">on track</span>
+      </div>
+      <div class="row">
+        <span class="when">1:30 – 1:50 PM</span>
+        <span class="label"><a href="https://us02web.zoom.us/j/84292911728?pwd=WKSibdH5aYNnDBzE9vkWrrPjfuVHVN.1" target="_blank" rel="noopener">MBA Clarity Call · Lenka Quaye</a><span class="sub">Zoom</span></span>
+        <span class="tagi t-grn">on track</span>
+      </div>
+      <div class="row">
+        <span class="when">2:30 – 2:50 PM</span>
+        <span class="label"><a href="https://us02web.zoom.us/j/88252020227?pwd=yuhAaUzg74FFotHlwsGk79p0UbUdqN.1" target="_blank" rel="noopener">MBA Clarity Call · Paul Kebba Saleem Fritz</a><span class="sub">Zoom</span></span>
+        <span class="tagi t-grn">on track</span>
+      </div>
+      <div class="row">
+        <span class="when">4 – 5 PM</span>
+        <span class="label">Haircut<span class="sub">no link</span></span>
+        <span class="tagi t-grn">on track</span>
+      </div>
+    </div>
+
+    <div class="sec">Inbox Priorities</div>
+    <div class="card">
+      <h4>Last 24 hours · top 4</h4>
+      <div class="row">
+        <span class="label">Tricia Mae Asuncion (LinkedIn)<span class="sub">"Tom, I'm still waiting for your response" · Aug 6, 07:42</span></span>
+        <span class="tagi t-amb">reply</span>
+      </div>
+      <div class="row">
+        <span class="label">LCS Debt Recovery · British Gas, ref 47696345<span class="sub">Balance £59.49 outstanding, flagged for collection · Aug 6, 10:16</span></span>
+        <span class="tagi t-red">overdue</span>
+      </div>
+      <div class="row">
+        <span class="label">Jessica, Network B2B West Yorkshire<span class="sub">Attendee sheet sent ahead of today's 8am meeting, asks if you've followed up with the network · Aug 6, 13:51</span></span>
+        <span class="tagi t-amb">review</span>
+      </div>
+      <div class="row">
+        <span class="label">Don (MBA Coaching)<span class="sub">Accepted your invite for Tue 25 Aug, 2:30–3:30pm · Aug 6, 19:00</span></span>
+        <span class="tagi t-grn">confirmed</span>
+      </div>
+    </div>
+
+    <div class="sec">Tasks</div>
+    <div class="card">
+      <h4>Due today / overdue</h4>
+      <div class="empty">Notion isn't connected, so tasks couldn't be pulled. Connect Notion to have due and overdue items appear here.</div>
+    </div>
+
+    <div class="sec">Content Slot</div>
+    <div class="card">
+      <h4>Today's content calendar entry</h4>
+      <div class="empty">Notion isn't connected, so today's content slot couldn't be pulled. Connect Notion to have it appear here.</div>
+    </div>
+
+    <div class="sec">Key Metric</div>
+    <div class="stat">
+      <div class="l">Cash position · Power Mindset Ltd</div>
+      <div class="n">£868<span class="n2">cash on hand</span></div>
+      <div class="setup">£6,811.03 owed to you in outstanding receivables against £0.00 payable. Cash on hand is thin relative to what's outstanding — worth a nudge on collections this week. (Xero, refreshed 30 Jul)</div>
+    </div>
+
+    <footer>Generated automatically · coo-morning-brief</footer>
+  </div>
+</body>
+</html>
