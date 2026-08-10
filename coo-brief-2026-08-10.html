@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Morning Brief · 10 August 2026</title>
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --bg:#0A0A0A; --card:#151517; --card-border:#26262A;
+    --ink:#F5F4F2; --ink-soft:#A6A5A2; --ink-faint:#6F6E6C;
+    --green:#22C55E; --amber:#F59E0B; --red:#EF4444;
+    --green-bg:rgba(34,197,94,.12); --amber-bg:rgba(245,158,11,.12); --red-bg:rgba(239,68,68,.12);
+    --r:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:800px;margin:0 auto;padding:36px 20px 64px;}
+  header{margin-bottom:28px;}
+  header .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-light);font-weight:700;}
+  header h1{font-size:clamp(24px,4vw,30px);font-weight:800;letter-spacing:-.02em;margin:6px 0 4px;}
+  header .date{font-size:13px;color:var(--ink-soft);}
+  .section{margin-bottom:26px;}
+  .section h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin-bottom:12px;}
+  .card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--r);padding:16px 18px;margin-bottom:10px;border-left:3px solid var(--primary);}
+  .card:last-child{margin-bottom:0;}
+  .row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--card-border);}
+  .row:last-child{border-bottom:none;padding-bottom:0;}
+  .row:first-child{padding-top:0;}
+  .row .when{font-size:12px;color:var(--ink-soft);width:98px;flex-shrink:0;font-variant-numeric:tabular-nums;}
+  .row .label{font-size:14.5px;flex:1;color:var(--ink);}
+  .row .label .sub{display:block;font-size:12px;color:var(--ink-faint);margin-top:2px;}
+  .pill{font-size:10.5px;font-weight:700;letter-spacing:.02em;padding:3px 9px;border-radius:999px;white-space:nowrap;flex-shrink:0;}
+  .p-green{background:var(--green-bg);color:var(--green);}
+  .p-amber{background:var(--amber-bg);color:var(--amber);}
+  .p-red{background:var(--red-bg);color:var(--red);}
+  .p-grey{background:rgba(255,255,255,.06);color:var(--ink-soft);}
+  .empty{font-size:14px;color:var(--ink-soft);padding:4px 0;}
+  .unavailable{font-size:13px;color:var(--ink-faint);font-style:italic;}
+  .metric-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+  .stat{background:var(--card);border:1px solid var(--card-border);border-radius:var(--r);padding:16px 18px;}
+  .stat .l{font-size:11.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em;}
+  .stat .n{font-size:26px;font-weight:800;letter-spacing:-.01em;margin-top:6px;}
+  .stat .note{font-size:12px;color:var(--ink-faint);margin-top:4px;}
+  .metric-note{font-size:13px;color:var(--ink-soft);margin-top:12px;}
+  a{color:var(--primary-light);}
+  footer{text-align:center;padding:26px 20px 0;color:var(--ink-faint);font-size:12px;}
+  @media(max-width:640px){.metric-grid{grid-template-columns:1fr;}.row{flex-wrap:wrap;}.row .when{width:auto;}}
+</style>
+</head>
+<body>
+  <div class="doc">
+
+    <header>
+      <div class="eyebrow">COO · Morning Brief</div>
+      <h1>Good morning, Tom</h1>
+      <div class="date">Monday, 10 August 2026</div>
+    </header>
+
+    <div class="section">
+      <h2>Today's Schedule · 3 events</h2>
+      <div class="card">
+        <div class="row">
+          <span class="when">09:00 – 09:30</span>
+          <span class="label">BT Calling back</span>
+          <span class="pill p-grey">call</span>
+        </div>
+        <div class="row">
+          <span class="when">12:00 – 12:30</span>
+          <span class="label">Millionaire Business Academy Strategy Call
+            <span class="sub">with Alika Agidi-Jeffs</span>
+          </span>
+          <span class="pill p-green"><a href="https://us02web.zoom.us/j/81950326858?pwd=KaRwCPCOFi7D4UaEMKj7vxychwU9O9.1" style="color:inherit;text-decoration:none;">Zoom</a></span>
+        </div>
+        <div class="row">
+          <span class="when">13:00 – 20:00</span>
+          <span class="label">Family Time</span>
+          <span class="pill p-green">on track</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Inbox Priorities</h2>
+      <div class="card">
+        <div class="empty">Nothing flagged urgent, deadline, or response-needed in the last 24 hours. Three low-priority notifications came in overnight (a Drive share, a Meta ads receipt, a Tide promo email) — none need action.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Tasks</h2>
+      <div class="card">
+        <div class="unavailable">Notion isn't connected in this session, so due/overdue tasks couldn't be pulled. Connect Notion to include this section.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Content Slot</h2>
+      <div class="card">
+        <div class="unavailable">Notion isn't connected in this session, so today's content calendar entry couldn't be pulled. Connect Notion to include this section.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Key Metric · Cash Position (Power Mindset Ltd)</h2>
+      <div class="metric-grid">
+        <div class="stat">
+          <div class="l">Cash balance</div>
+          <div class="n" style="color:var(--red)">£868</div>
+          <div class="note">as of 10 Aug</div>
+        </div>
+        <div class="stat">
+          <div class="l">Owed to you</div>
+          <div class="n">£6,811</div>
+          <div class="note">outstanding receivables</div>
+        </div>
+        <div class="stat">
+          <div class="l">You owe</div>
+          <div class="n" style="color:var(--green)">£0</div>
+          <div class="note">no payables due</div>
+        </div>
+      </div>
+      <div class="metric-note">Cash on hand is thin against what's outstanding — collecting on the £6,811 receivable would meaningfully change this picture. <span class="unavailable">(Xero data last refreshed 30 Jul, 11 days ago.)</span></div>
+    </div>
+
+    <footer>Power Mindset Ltd · generated automatically</footer>
+  </div>
+</body>
+</html>
