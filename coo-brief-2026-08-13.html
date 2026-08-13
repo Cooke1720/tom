@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Morning Brief · 13 August 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --bg:#0A0A0A; --card:#141414; --card-2:#101010;
+    --border:rgba(255,255,255,.08); --border-soft:rgba(255,255,255,.05);
+    --text:#F5F5F2; --text-soft:#9A9A96; --text-faint:#6B6B67;
+    --green:#22C55E; --amber:#F5A524; --red:#EF4444;
+    --green-bg:rgba(34,197,94,.12); --amber-bg:rgba(245,165,36,.12); --red-bg:rgba(239,68,68,.12);
+    --r-md:14px; --r-lg:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Rethink Sans',-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:840px;margin:0 auto;padding:36px 22px 70px;}
+  .ohead{border-radius:var(--r-lg);padding:26px 28px;margin-bottom:26px;background:linear-gradient(135deg, color-mix(in srgb,var(--primary) 80%, #000) 0%, var(--primary) 55%, var(--primary-light) 100%);color:#fff;box-shadow:0 18px 44px color-mix(in srgb,var(--primary) 26%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08);top:-130px;right:-70px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600;}
+  .ohead h1{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;margin:6px 0 4px;}
+  .ohead .d{font-size:13px;opacity:.85;}
+
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-soft);font-weight:700;margin:30px 0 12px;}
+  .sec:first-of-type{margin-top:0;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);padding:6px 20px;margin-bottom:14px;}
+
+  .row{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--border-soft);}
+  .row:last-child{border-bottom:none;}
+  .row .when{color:var(--text-soft);font-size:12.5px;width:96px;flex-shrink:0;padding-top:2px;font-variant-numeric:tabular-nums;}
+  .row .body{flex:1;min-width:0;}
+  .row .title{font-size:14.5px;font-weight:600;color:var(--text);}
+  .row .sub{font-size:13px;color:var(--text-soft);margin-top:3px;line-height:1.5;}
+  .row .sub a{color:var(--primary-light);text-decoration:none;}
+  .row .sub a:hover{text-decoration:underline;}
+  .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:6px;}
+  .dot.green{background:var(--green);} .dot.amber{background:var(--amber);} .dot.red{background:var(--red);}
+
+  .tag{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:3px 9px;border-radius:999px;white-space:nowrap;flex-shrink:0;margin-top:2px;}
+  .tag.green{background:var(--green-bg);color:var(--green);} .tag.amber{background:var(--amber-bg);color:var(--amber);} .tag.red{background:var(--red-bg);color:var(--red);}
+
+  .empty{padding:22px 0;color:var(--text-soft);font-size:14px;text-align:center;}
+
+  .metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .metric{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);padding:18px 18px;}
+  .metric .l{font-size:11.5px;color:var(--text-soft);text-transform:uppercase;letter-spacing:.06em;}
+  .metric .n{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:6px;}
+  .metric .n.pos{color:var(--green);} .metric .n.neu{color:var(--text);}
+  .metric-note{font-size:12.5px;color:var(--text-faint);margin-top:10px;}
+
+  footer{text-align:center;padding:34px 22px 10px;color:var(--text-faint);font-size:12.5px;}
+</style>
+</head>
+<body>
+  <div class="doc">
+
+    <div class="ohead">
+      <div class="k">COO · Morning brief</div>
+      <h1>Good morning, Tom</h1>
+      <div class="d">Thursday, 13 August 2026 · ran while you slept</div>
+    </div>
+
+    <div class="sec">Today's Schedule</div>
+    <div class="card">
+      <div class="row">
+        <span class="when">12:30 – 1 PM</span>
+        <div class="body">
+          <div class="title">Millionaire Business Academy Strategy Call with Julia Masawi</div>
+          <div class="sub">Julia hasn't accepted the invite yet · <a href="https://us02web.zoom.us/j/82143734083?pwd=xsFtRwywoIE0JCP0X2UTFo7xTeyFUx.1" target="_blank" rel="noopener">Zoom link</a></div>
+        </div>
+        <span class="tag amber">unconfirmed</span>
+      </div>
+      <div class="row">
+        <span class="when">2 – 3 PM</span>
+        <div class="body">
+          <div class="title">LIVE Q&amp;A with Mac</div>
+          <div class="sub">Confirmed, no changes since it was created</div>
+        </div>
+        <span class="tag green">on track</span>
+      </div>
+      <div class="row">
+        <span class="when">5 – 6 PM</span>
+        <div class="body">
+          <div class="title">Elite Coaching Call with Khen</div>
+          <div class="sub">Invite sent this morning, attendee hasn't accepted yet · <a href="https://us02web.zoom.us/j/82664848663" target="_blank" rel="noopener">Zoom link</a></div>
+        </div>
+        <span class="tag amber">unconfirmed</span>
+      </div>
+      <div class="row">
+        <span class="when">7:30 – 8:30 PM</span>
+        <div class="body">
+          <div class="title">Results Coaching with Massimo</div>
+          <div class="sub">Accepted · <a href="https://us02web.zoom.us/j/83285969355" target="_blank" rel="noopener">Zoom link</a></div>
+        </div>
+        <span class="tag green">on track</span>
+      </div>
+    </div>
+
+    <div class="sec">Inbox Priorities</div>
+    <div class="card">
+      <div class="row">
+        <span class="dot amber"></span>
+        <div class="body">
+          <div class="title">Linda Flemming (TaxAssist) · RE: Xero Queries for July 2026</div>
+          <div class="sub">She's created a "TAX account" in Xero for your transfers since it can't be bank-fed directly — needs you to upload the bank statements for it. Unread, 2 days in your inbox.</div>
+        </div>
+        <span class="tag amber">response needed</span>
+      </div>
+      <div class="row">
+        <span class="dot amber"></span>
+        <div class="body">
+          <div class="title">Khizran Olagunju · Re: Our call at 12:30pm</div>
+          <div class="sub">"Would it be possible to reschedule our call to a later date? Quite a lot has happened since we last spoke..." No reply sent yet.</div>
+        </div>
+        <span class="tag amber">response needed</span>
+      </div>
+      <div class="row">
+        <span class="dot green"></span>
+        <div class="body">
+          <div class="title">Elliot Tierney · Accepted: MBA Coaching with Elliot</div>
+          <div class="sub">Confirmed attendance for the scheduled coaching session — FYI only.</div>
+        </div>
+        <span class="tag green">on track</span>
+      </div>
+      <div class="row">
+        <span class="dot green"></span>
+        <div class="body">
+          <div class="title">doc2.co · All parties have signed: Initial Disclosure Document</div>
+          <div class="sub">Fully executed as of 12 Aug — closed, no action needed.</div>
+        </div>
+        <span class="tag green">on track</span>
+      </div>
+    </div>
+
+    <div class="sec">Tasks</div>
+    <div class="card">
+      <div class="empty">Notion isn't connected to this session, so tasks due today or overdue couldn't be pulled. Connect Notion to have this populated automatically.</div>
+    </div>
+
+    <div class="sec">Content Slot</div>
+    <div class="card">
+      <div class="empty">Notion isn't connected to this session, so today's content calendar entry couldn't be pulled. Connect Notion to have this populated automatically.</div>
+    </div>
+
+    <div class="sec">Key Metric</div>
+    <div class="metric-grid">
+      <div class="metric">
+        <div class="l">Cash balance</div>
+        <div class="n neu">£5,304.28</div>
+      </div>
+      <div class="metric">
+        <div class="l">Owed to you</div>
+        <div class="n neu">£2,400.00</div>
+      </div>
+      <div class="metric">
+        <div class="l">You owe</div>
+        <div class="n pos">£0.00</div>
+      </div>
+    </div>
+    <div class="metric-note">Power Mindset Ltd, snapshot 13 Aug 2026 (Xero, last refreshed 12 Aug 11:29 UTC). No bills currently due — £2,400 outstanding to collect.</div>
+
+    <footer>Brand colour defaulted to #E8294C — no positioning-tom.md or voice-dna-tom.md hex value found in the repo.</footer>
+  </div>
+</body>
+</html>
