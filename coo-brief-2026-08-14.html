@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Morning Brief · 14 August 2026</title>
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --bg:#0A0A0A; --card:#141414; --card-border:#242424; --card-border-soft:#1c1c1c;
+    --ink:#F2F1EF; --ink-soft:#A6A5A1; --ink-faint:#6E6D69;
+    --good:#22C55E; --good-bg:rgba(34,197,94,.12);
+    --warn:#F59E0B; --warn-bg:rgba(245,158,11,.12);
+    --bad:#EF4444; --bad-bg:rgba(239,68,68,.14);
+    --neutral-bg:rgba(255,255,255,.06);
+    --r-md:14px; --r-lg:20px; --pill:9999px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:840px;margin:0 auto;padding:34px 22px 70px;}
+  .ohead{border-radius:var(--r-md);padding:26px 28px;margin-bottom:26px;background:linear-gradient(135deg, color-mix(in srgb,var(--primary) 30%, #000) 0%, color-mix(in srgb,var(--primary) 14%, #000) 100%);border:1px solid color-mix(in srgb,var(--primary) 35%, #000);}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-light);font-weight:700;}
+  .ohead h1{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;margin:6px 0 4px;color:#fff;}
+  .ohead .d{font-size:13px;color:var(--ink-soft);}
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);font-weight:700;margin:28px 0 12px;}
+  .sec:first-of-type{margin-top:0;}
+  .card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--r-md);padding:6px 20px;margin-bottom:14px;}
+  .row{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--card-border-soft);}
+  .row:last-child{border-bottom:none;}
+  .row .when{color:var(--ink-soft);font-size:12.5px;width:78px;flex-shrink:0;padding-top:2px;font-variant-numeric:tabular-nums;}
+  .row .body{flex:1;min-width:0;}
+  .row .label{font-size:14.5px;color:var(--ink);font-weight:600;}
+  .row .sub{font-size:12.5px;color:var(--ink-soft);margin-top:3px;}
+  .row .sub a{color:var(--primary-light);text-decoration:none;}
+  .row .sub a:hover{text-decoration:underline;}
+  .tag{font-size:11px;font-weight:700;padding:3px 10px;border-radius:var(--pill);white-space:nowrap;flex-shrink:0;margin-top:1px;letter-spacing:.02em;}
+  .t-red{background:var(--bad-bg);color:var(--bad);} .t-amb{background:var(--warn-bg);color:var(--warn);}
+  .t-grn{background:var(--good-bg);color:var(--good);} .t-grey{background:var(--neutral-bg);color:var(--ink-soft);}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;flex-shrink:0;position:relative;top:-1px;}
+  .d-red{background:var(--bad);} .d-amb{background:var(--warn);} .d-grn{background:var(--good);} .d-grey{background:var(--ink-faint);}
+  .empty{padding:22px 0;color:var(--ink-soft);font-size:14px;text-align:center;}
+  .empty .hint{display:block;font-size:12px;color:var(--ink-faint);margin-top:4px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .stat{background:var(--card);border:1px solid var(--card-border);border-radius:var(--r-md);padding:20px 22px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--primary-light));}
+  .stat .l{font-size:12px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em;}
+  .stat .n{font-size:32px;font-weight:800;letter-spacing:-.02em;margin-top:6px;color:#fff;}
+  .stat .status{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;margin-top:8px;}
+  .stat .breakdown{display:flex;gap:18px;margin-top:14px;padding-top:14px;border-top:1px solid var(--card-border-soft);}
+  .stat .breakdown div{font-size:12.5px;color:var(--ink-soft);}
+  .stat .breakdown b{display:block;color:var(--ink);font-size:15px;font-weight:700;margin-top:2px;}
+  footer{text-align:center;padding:34px 22px 10px;color:var(--ink-faint);font-size:12.5px;}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+  <div class="doc">
+
+    <div class="ohead">
+      <div class="k">COO · Morning brief</div>
+      <h1>Good morning, Tom</h1>
+      <div class="d">Friday, 14 August 2026 · ran while you slept</div>
+    </div>
+
+    <div class="sec">Today's Schedule</div>
+    <div class="card">
+      <div class="row">
+        <span class="when">08:00</span>
+        <div class="body">
+          <div class="label">Network B2B West Yorkshire</div>
+          <div class="sub"><a href="https://us02web.zoom.us/j/81154939247" target="_blank" rel="noopener">Zoom link</a> · attendee sheet shared ahead of the call</div>
+        </div>
+        <span class="tag t-grn"><span class="dot d-grn"></span>on track</span>
+      </div>
+      <div class="row">
+        <span class="when">12:00</span>
+        <div class="body">
+          <div class="label">MBA Coaching Call with Anca</div>
+          <div class="sub">Anca declined the invite yesterday afternoon — slot is currently empty</div>
+        </div>
+        <span class="tag t-red"><span class="dot d-red"></span>declined</span>
+      </div>
+      <div class="row">
+        <span class="when">All day</span>
+        <div class="body">
+          <div class="label">Holiday Inn London Brentford Lock</div>
+          <div class="sub">Hotel stay, 14–16 Aug · Brentford, TW8 8GA</div>
+        </div>
+        <span class="tag t-grey"><span class="dot d-grey"></span>travel</span>
+      </div>
+    </div>
+
+    <div class="sec">Inbox Priorities</div>
+    <div class="card">
+      <div class="row">
+        <div class="body">
+          <div class="label">Anca's coaching call needs a new slot</div>
+          <div class="sub">Zoom notification · she declined today's 12pm MBA coaching session with no note</div>
+        </div>
+        <span class="tag t-red"><span class="dot d-red"></span>action needed</span>
+      </div>
+      <div class="row">
+        <div class="body">
+          <div class="label">LinkedIn message chasing a reply</div>
+          <div class="sub">Message flagged "still waiting for your response" · came in yesterday morning</div>
+        </div>
+        <span class="tag t-amb"><span class="dot d-amb"></span>response needed</span>
+      </div>
+      <div class="row">
+        <div class="body">
+          <div class="label">IPSE webinar thread still open</div>
+          <div class="sub">Louis Burrin hasn't replied to your second follow-up sent 10 Aug</div>
+        </div>
+        <span class="tag t-amb"><span class="dot d-amb"></span>awaiting reply</span>
+      </div>
+      <div class="row">
+        <div class="body">
+          <div class="label">Network B2B attendee sheet received</div>
+          <div class="sub">Jessica sent the visitor list ahead of this morning's 8am meeting</div>
+        </div>
+        <span class="tag t-grn"><span class="dot d-grn"></span>on track</span>
+      </div>
+      <div class="row">
+        <div class="body">
+          <div class="label">FBA Live Q&A registration confirmed</div>
+          <div class="sub">Zoom confirmed your spot for Mac Attram's upcoming Q&A call</div>
+        </div>
+        <span class="tag t-grn"><span class="dot d-grn"></span>on track</span>
+      </div>
+    </div>
+
+    <div class="sec">Tasks</div>
+    <div class="card">
+      <div class="empty">Notion isn't connected, so due and overdue tasks can't be pulled in.
+        <span class="hint">Connect Notion to surface tasks due today here.</span>
+      </div>
+    </div>
+
+    <div class="sec">Content Slot</div>
+    <div class="card">
+      <div class="empty">Notion isn't connected, so today's content calendar entry can't be pulled in.
+        <span class="hint">Connect Notion to surface today's scheduled post here.</span>
+      </div>
+    </div>
+
+    <div class="sec">Key Metric</div>
+    <div class="grid2">
+      <div class="stat">
+        <div class="l">Cash balance</div>
+        <div class="n">£5,304.28</div>
+        <div class="status" style="color:var(--good)"><span class="dot d-grn"></span>on track — nothing due</div>
+        <div class="breakdown">
+          <div>Owed to you<b>£2,400.00</b></div>
+          <div>You owe<b>£0.00</b></div>
+        </div>
+      </div>
+      <div class="stat">
+        <div class="l">Power Mindset Ltd · Xero</div>
+        <div class="n" style="font-size:20px;font-weight:700;color:var(--ink-soft);margin-top:10px;">No bills due, no chasing needed today. £2,400 in receivables to keep an eye on as it ages.</div>
+      </div>
+    </div>
+
+    <footer>Purely Personal · Business in a Box</footer>
+  </div>
+</body>
+</html>
