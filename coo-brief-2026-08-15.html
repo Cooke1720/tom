@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Morning Brief · 15 August 2026</title>
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --bg:#0A0A0A; --card:#161616; --card-border:#262626;
+    --ink:#F2F1EF; --ink-soft:#A9A8A4; --ink-faint:#6E6D69;
+    --good:#3DD68C; --good-bg:rgba(61,214,140,.12);
+    --warn:#F0A93E; --warn-bg:rgba(240,169,62,.12);
+    --bad:#FF5C72; --bad-bg:rgba(255,92,114,.12);
+    --grey-bg:rgba(255,255,255,.06);
+    --r:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:860px;margin:0 auto;padding:36px 22px 70px;}
+  header{margin-bottom:28px;}
+  header .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-light);font-weight:700;}
+  header h1{font-size:clamp(24px,4vw,32px);font-weight:700;letter-spacing:-.01em;margin:6px 0 4px;}
+  header .d{font-size:13px;color:var(--ink-soft);}
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:30px 0 12px;display:flex;align-items:center;gap:8px;}
+  .sec:first-of-type{margin-top:0;}
+  .card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--r);padding:6px 18px;}
+  .row{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--card-border);}
+  .row:last-child{border-bottom:none;}
+  .row .when{color:var(--ink-soft);font-size:12.5px;width:104px;flex-shrink:0;padding-top:2px;font-variant-numeric:tabular-nums;}
+  .row .body{flex:1;min-width:0;}
+  .row .label{font-size:14.5px;font-weight:600;}
+  .row .label a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--ink-faint);}
+  .row .sub{font-size:13px;color:var(--ink-soft);margin-top:3px;}
+  .tag{font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap;flex-shrink:0;margin-top:2px;}
+  .t-grn{background:var(--good-bg);color:var(--good);}
+  .t-amb{background:var(--warn-bg);color:var(--warn);}
+  .t-red{background:var(--bad-bg);color:var(--bad);}
+  .t-grey{background:var(--grey-bg);color:var(--ink-soft);}
+  .empty{padding:20px 0;font-size:14px;color:var(--ink-soft);}
+  .empty .note{display:block;margin-top:4px;font-size:12.5px;color:var(--ink-faint);}
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .stat{background:var(--card);border:1px solid var(--card-border);border-radius:var(--r);padding:16px 18px;}
+  .stat .l{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);}
+  .stat .n{font-size:26px;font-weight:700;letter-spacing:-.01em;margin-top:6px;color:var(--ink);}
+  .stat .n.good{color:var(--good);}
+  .stat .n.warn{color:var(--warn);}
+  .stat-note{font-size:12.5px;color:var(--ink-faint);margin-top:10px;}
+  footer{text-align:center;padding:34px 22px 10px;color:var(--ink-faint);font-size:12.5px;}
+  @media(max-width:640px){.stat-grid{grid-template-columns:1fr;}.row{flex-wrap:wrap;}.row .when{width:auto;}}
+</style>
+</head>
+<body>
+  <div class="doc">
+
+    <header>
+      <div class="k">COO · Morning brief</div>
+      <h1>Good morning, Tom</h1>
+      <div class="d">Saturday, 15 August 2026</div>
+    </header>
+
+    <div class="sec">Today's schedule</div>
+    <div class="card">
+      <div class="row">
+        <span class="when">7:30 AM – 7 PM</span>
+        <div class="body">
+          <div class="label">Gagan's wedding, Syon Park</div>
+          <div class="sub">All-day · Syon Park, Brentford</div>
+        </div>
+        <span class="tag t-grn">on track</span>
+      </div>
+      <div class="row">
+        <span class="when">9 – 10 AM</span>
+        <div class="body">
+          <div class="label"><a href="https://us02web.zoom.us/j/89985866083?jst=2">MBA Coaching with Rajes</a></div>
+          <div class="sub">Zoom · falls inside the wedding window — worth resolving which one wins</div>
+        </div>
+        <span class="tag t-amb">clashes</span>
+      </div>
+      <div class="row">
+        <span class="when">2:30 – 4 PM</span>
+        <div class="body">
+          <div class="label">Gym</div>
+          <div class="sub">Also inside the wedding window</div>
+        </div>
+        <span class="tag t-amb">clashes</span>
+      </div>
+    </div>
+
+    <div class="sec">Inbox priorities</div>
+    <div class="card">
+      <div class="row">
+        <span class="when">Aug 14, 8:08 AM</span>
+        <div class="body">
+          <div class="label">Daniel Holland — coffee venue, 19th</div>
+          <div class="sub">Second follow-up, unread: "19th AM works for me... Queens, given it's next to the station?" Needs a reply to lock in the spot.</div>
+        </div>
+        <span class="tag t-red">response needed</span>
+      </div>
+      <div class="row">
+        <span class="when">Aug 14, 9:22 PM</span>
+        <div class="body">
+          <div class="label">Paul Halladay accepted — MBA Coaching, Aug 28</div>
+          <div class="sub">Zoom invite confirmed for 1:15–2:15 PM, 28 Aug</div>
+        </div>
+        <span class="tag t-grn">on track</span>
+      </div>
+      <div class="row">
+        <span class="when">Aug 14, 3:03 PM</span>
+        <div class="body">
+          <div class="label">David Monaghan accepted — Results Coaching with Dave</div>
+          <div class="sub">Recurring fortnightly slot confirmed, Fridays 9:15–10:15 AM</div>
+        </div>
+        <span class="tag t-grn">on track</span>
+      </div>
+      <div class="row">
+        <span class="when">Aug 14, 5:42 PM</span>
+        <div class="body">
+          <div class="label">LinkedIn — connection request from Christopher</div>
+          <div class="sub">Funnel Strategist at Victors' Funnel, waiting on a response</div>
+        </div>
+        <span class="tag t-grey">low priority</span>
+      </div>
+      <div class="row">
+        <span class="when">Aug 14, 10:15 AM</span>
+        <div class="body">
+          <div class="label">Holiday Inn Brentford Lock — booking confirmed</div>
+          <div class="sub">Confirmation #27259589, checked in for tonight</div>
+        </div>
+        <span class="tag t-grn">on track</span>
+      </div>
+    </div>
+
+    <div class="sec">Tasks</div>
+    <div class="card">
+      <div class="empty">Notion isn't connected, so tasks due today or overdue can't be pulled in.
+        <span class="note">Connect Notion to bring this section to life.</span>
+      </div>
+    </div>
+
+    <div class="sec">Content slot</div>
+    <div class="card">
+      <div class="empty">Notion isn't connected, so today's content calendar entry can't be pulled in.
+        <span class="note">Connect Notion to bring this section to life.</span>
+      </div>
+    </div>
+
+    <div class="sec">Key metric</div>
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="l">Cash balance</div>
+        <div class="n good">£5,304</div>
+        <div class="stat-note">Power Mindset Ltd, as of today</div>
+      </div>
+      <div class="stat">
+        <div class="l">Owed to you</div>
+        <div class="n warn">£2,400</div>
+        <div class="stat-note">Outstanding receivables</div>
+      </div>
+      <div class="stat">
+        <div class="l">Owed by you</div>
+        <div class="n good">£0</div>
+        <div class="stat-note">No payables due</div>
+      </div>
+    </div>
+
+    <footer>Generated automatically from Google Calendar, Gmail &amp; Xero</footer>
+  </div>
+</body>
+</html>
