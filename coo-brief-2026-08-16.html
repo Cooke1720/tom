@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Morning Brief · 16 August 2026</title>
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --bg:#0A0A0A; --panel:#161618; --panel-2:#1D1D20; --line:#2A2A2E;
+    --ink:#F5F4F2; --ink-soft:#B4B3AE; --ink-faint:#7A7A80;
+    --good:#22C55E; --warn:#F0A93D; --bad:#F0475A;
+    --good-bg:rgba(34,197,94,.12); --warn-bg:rgba(240,169,61,.12); --bad-bg:rgba(240,71,90,.12);
+    --grey-bg:rgba(255,255,255,.06);
+    --r:14px; --pill:9999px;
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 78%, #000) 0%, var(--primary) 48%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:840px;margin:0 auto;padding:34px 22px 70px;}
+  .ohead{border-radius:var(--r);padding:26px 28px;margin-bottom:22px;color:#fff;background:var(--grad);box-shadow:0 16px 42px rgba(232,41,76,.28);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10);top:-120px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600;}
+  .ohead h1{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;margin:5px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.85;}
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);font-weight:700;margin:26px 0 12px;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--primary);}
+  .card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:12px;}
+  .lead{font-size:16px;color:var(--ink);}
+  .row{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:15px;border-bottom:1px solid var(--line);}
+  .row:last-child{border-bottom:none;}
+  .row .when{color:var(--ink-faint);font-size:13px;width:78px;flex-shrink:0;}
+  .row .label{font-size:14px;flex:1;color:var(--ink);}
+  .row .sub{font-size:12px;color:var(--ink-faint);display:block;margin-top:2px;}
+  .tagi{font-size:11px;font-weight:700;padding:3px 10px;border-radius:var(--pill);margin-left:auto;white-space:nowrap;flex-shrink:0;}
+  .t-red{background:var(--bad-bg);color:var(--bad);}
+  .t-amb{background:var(--warn-bg);color:var(--warn);}
+  .t-grn{background:var(--good-bg);color:var(--good);}
+  .t-grey{background:var(--grey-bg);color:var(--ink-faint);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .stat .l{font-size:12px;color:var(--ink-faint);}
+  .stat .n{font-size:32px;font-weight:800;letter-spacing:-.02em;margin-top:4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat .delta{font-size:13px;font-weight:700;margin-top:2px;}
+  .stat .setup{font-size:13px;color:var(--ink-soft);margin-top:6px;line-height:1.5;}
+  .empty{font-size:14px;color:var(--ink-faint);padding:4px 0;}
+  .note{background:linear-gradient(135deg, var(--panel-2) 0%, color-mix(in srgb,var(--primary) 20%, var(--panel-2)) 100%);color:#fff;border-radius:var(--r);padding:18px 22px;font-size:15px;margin-top:6px;border:1px solid var(--line);}
+  .note b{color:var(--primary-light);}
+  footer{text-align:center;padding:30px 22px 10px;color:var(--ink-faint);font-size:13px;}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+  <div class="doc">
+
+    <div class="ohead">
+      <div class="k">COO · Morning brief</div>
+      <h1>Good morning, Tom</h1>
+      <div class="d">Sunday, 16 August 2026 · ran while you slept</div>
+    </div>
+
+    <div class="card">
+      <h4>Today, in one line</h4>
+      <div class="lead">A quiet Sunday — one gym session, an empty inbox, and a £2,400 invoice sitting 28 days overdue.</div>
+    </div>
+
+    <div class="sec">Today's Schedule</div>
+    <div class="card">
+      <div class="row">
+        <span class="when">All day</span>
+        <span class="label">Holiday Inn London – Brentford Lock<span class="sub">Stay ends today · checkout</span></span>
+        <span class="tagi t-amb">checkout</span>
+      </div>
+      <div class="row">
+        <span class="when">14:30</span>
+        <span class="label">GYM</span>
+        <span class="tagi t-grn">1.5 hrs</span>
+      </div>
+    </div>
+
+    <div class="sec">Inbox Priorities <span style="text-transform:none;letter-spacing:0;color:var(--ink-faint);font-weight:500;">(max 5)</span></div>
+    <div class="card">
+      <div class="row">
+        <span class="label">Booking.com · Rate for Holiday Inn London – Brentford Lock<span class="sub">noreply@booking.com · unread</span></span>
+        <span class="tagi t-grey">fyi</span>
+      </div>
+      <div class="empty">Nothing flagged urgent, deadline, or response-needed in the last 24 hours.</div>
+    </div>
+
+    <div class="sec">Tasks</div>
+    <div class="card">
+      <div class="empty">Notion isn't connected in this session — due-today and overdue tasks couldn't be pulled. Connect Notion to populate this section.</div>
+    </div>
+
+    <div class="sec">Content Slot</div>
+    <div class="card">
+      <div class="empty">Notion isn't connected in this session — today's content calendar entry couldn't be pulled.</div>
+    </div>
+
+    <div class="sec">Key Metric</div>
+    <div class="grid2">
+      <div class="stat">
+        <div class="l">Cash balance</div>
+        <div class="n">£5,304</div>
+        <div class="delta" style="color:var(--ink-soft);">Power Mindset Ltd · Xero</div>
+        <div class="setup">£2,400 owed to you, £0 owed by you.</div>
+      </div>
+      <div class="card" style="border-left-color:var(--bad);">
+        <h4>Overdue receivable</h4>
+        <div class="row">
+          <span class="label">Dave Monaghan · INV-0102<span class="sub">Due 19 Jul · 28 days overdue</span></span>
+          <span class="tagi t-red">chase</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">One thing to move the needle today: <b>chase Dave Monaghan on INV-0102 — £2,400, 28 days overdue and it's your only outstanding invoice.</b> Otherwise, a genuinely light Sunday: gym at 14:30, and check out of the Holiday Inn before you head off.</div>
+
+    <footer>The brain thinks. The team works. You approve.</footer>
+  </div>
+</body>
+</html>
