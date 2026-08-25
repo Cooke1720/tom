@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Morning Brief · 25 August 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --bg:#0A0A0A; --card:#151517; --card-2:#1B1B1E;
+    --border:#2A2A2E; --border-soft:#232326;
+    --ink:#F5F4F2; --ink-soft:#B4B2AC; --ink-faint:#7C7A75;
+    --good:#3DDC84; --good-bg:rgba(61,220,132,.12);
+    --warn:#F5A623; --warn-bg:rgba(245,166,35,.12);
+    --bad:#FF5C5C; --bad-bg:rgba(255,92,92,.12);
+    --grey-bg:rgba(255,255,255,.06);
+    --r-md:14px; --r-lg:20px; --pill:9999px;
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 78%, #000) 0%, var(--primary) 55%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Rethink Sans',-apple-system,'Segoe UI',sans-serif;
+    background:
+      radial-gradient(70% 50% at 100% -10%, color-mix(in srgb,var(--primary) 16%, transparent), transparent 60%),
+      radial-gradient(55% 40% at -5% 0%, color-mix(in srgb,var(--primary) 8%, transparent), transparent 55%),
+      var(--bg);
+    background-attachment:fixed;
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .doc{max-width:860px;margin:0 auto;padding:34px 20px 70px;}
+  .ohead{border-radius:var(--r-lg);padding:28px 28px;margin-bottom:24px;color:#fff;background:var(--grad);box-shadow:0 20px 50px color-mix(in srgb,var(--primary) 35%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.10);top:-130px;right:-70px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600;}
+  .ohead h1{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;margin:6px 0 4px;}
+  .ohead .d{font-size:13px;opacity:.88;}
+
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);font-weight:700;margin:28px 0 12px;display:flex;align-items:center;gap:8px;}
+  .sec:first-of-type{margin-top:0;}
+  .sec .n{background:var(--card-2);border:1px solid var(--border);color:var(--ink-soft);border-radius:var(--pill);padding:1px 9px;font-size:11px;letter-spacing:0;}
+
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);padding:16px 18px;margin-bottom:12px;border-left:3px solid var(--primary);}
+  .card.plain{border-left-color:var(--border-soft);}
+
+  .row{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:15px;border-bottom:1px solid var(--border-soft);}
+  .row:last-child{border-bottom:none;}
+  .row .when{color:var(--ink-soft);font-size:13px;width:96px;flex-shrink:0;font-variant-numeric:tabular-nums;}
+  .row .label{font-size:14.5px;flex:1;color:var(--ink);}
+  .row .label a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--ink-faint);text-underline-offset:2px;}
+  .row .sub{display:block;font-size:12px;color:var(--ink-faint);margin-top:2px;}
+
+  .tag{font-size:11px;font-weight:700;padding:3px 10px;border-radius:var(--pill);white-space:nowrap;flex-shrink:0;letter-spacing:.02em;}
+  .t-green{background:var(--good-bg);color:var(--good);}
+  .t-amber{background:var(--warn-bg);color:var(--warn);}
+  .t-red{background:var(--bad-bg);color:var(--bad);}
+  .t-grey{background:var(--grey-bg);color:var(--ink-soft);}
+
+  .empty{color:var(--ink-faint);font-size:14px;padding:6px 0;}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);padding:18px 20px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .stat .l{font-size:12px;color:var(--ink-faint);}
+  .stat .n{font-size:32px;font-weight:800;letter-spacing:-.02em;margin-top:4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat .setup{font-size:13px;color:var(--ink-soft);margin-top:8px;line-height:1.55;}
+  .stat .asof{font-size:11px;color:var(--ink-faint);margin-top:8px;}
+
+  .note{background:linear-gradient(135deg, var(--card-2) 0%, color-mix(in srgb,var(--primary) 20%, var(--card-2)) 100%);border:1px solid var(--border);color:var(--ink);border-radius:var(--r-md);padding:16px 20px;font-size:14.5px;margin-top:4px;}
+  .note b{color:var(--primary-light);}
+
+  footer{text-align:center;padding:30px 22px 10px;color:var(--ink-faint);font-size:12.5px;}
+
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}.row .when{width:78px;}}
+</style>
+</head>
+<body>
+  <div class="doc">
+
+    <div class="ohead">
+      <div class="k">COO · Morning brief</div>
+      <h1>Good morning, Tom</h1>
+      <div class="d">Tuesday, 25 August 2026 · ran while you slept</div>
+    </div>
+
+    <div class="sec">Today's Schedule <span class="n">7 blocks</span></div>
+    <div class="card">
+      <div class="row">
+        <span class="when">09:00 – 10:00</span>
+        <span class="label"><a href="https://us02web.zoom.us/j/2275422626" target="_blank" rel="noopener">Mac &amp; Tom Cooke (BDM)</a></span>
+        <span class="tag t-green">Zoom</span>
+      </div>
+      <div class="row">
+        <span class="when">10:15 – 10:45</span>
+        <span class="label">Lenka Q · catch up after warrior<span class="sub">No meeting link set</span></span>
+        <span class="tag t-amber">no link</span>
+      </div>
+      <div class="row">
+        <span class="when">11:00 – 11:30</span>
+        <span class="label"><a href="https://us02web.zoom.us/j/89233508137" target="_blank" rel="noopener">MBA Strategy Call · Peter Poyotte</a></span>
+        <span class="tag t-green">Zoom</span>
+      </div>
+      <div class="row">
+        <span class="when">12:00 – 12:30</span>
+        <span class="label"><a href="https://us02web.zoom.us/j/83742001625" target="_blank" rel="noopener">MBA Strategy Call · Imran Rasheed</a></span>
+        <span class="tag t-green">Zoom</span>
+      </div>
+      <div class="row">
+        <span class="when">14:30 – 15:30</span>
+        <span class="label"><a href="https://us02web.zoom.us/j/81248734924" target="_blank" rel="noopener">MBA Coaching Call · Don</a></span>
+        <span class="tag t-green">Zoom</span>
+      </div>
+      <div class="row">
+        <span class="when">15:45 – 17:15</span>
+        <span class="label">Gym<span class="sub">Closed tomorrow (26 Aug) — plan around it if needed</span></span>
+        <span class="tag t-grey">personal</span>
+      </div>
+      <div class="row">
+        <span class="when">17:30 – 18:30</span>
+        <span class="label"><a href="https://us02web.zoom.us/j/88427908747" target="_blank" rel="noopener">MBA Coaching · Mariana</a></span>
+        <span class="tag t-green">Zoom</span>
+      </div>
+    </div>
+
+    <div class="sec">Inbox Priorities <span class="n">5 of 8 threads</span></div>
+    <div class="card">
+      <div class="row">
+        <span class="label">IPSE · Louis Burrin — webinar collaboration<span class="sub">Third follow-up sent; Louis replied the team is "incredibly busy" right now — decide whether to let it rest or push once more</span></span>
+        <span class="tag t-amber">decide</span>
+      </div>
+      <div class="row">
+        <span class="label">Connect Women in Biz · Corinna Nicol<span class="sub">Declined your session (women-only speakers) — you proposed Ellen McDonald as an alternative, awaiting her reply</span></span>
+        <span class="tag t-amber">awaiting reply</span>
+      </div>
+      <div class="row">
+        <span class="label">Elliot Tierney accepted MBA Coaching invite<span class="sub">Calendar confirmation, no action needed</span></span>
+        <span class="tag t-green">confirmed</span>
+      </div>
+      <div class="row">
+        <span class="label">NatWest Accelerator · enquiry acknowledged<span class="sub">They'll respond within 48 hours — nothing to do yet</span></span>
+        <span class="tag t-green">on track</span>
+      </div>
+      <div class="row">
+        <span class="label">Leila Hormozi newsletter · "A-Player Hires"<span class="sub">Read-only, no action</span></span>
+        <span class="tag t-grey">fyi</span>
+      </div>
+    </div>
+    <div class="empty">No emails in the last 24 hours were flagged urgent, deadline, or response-needed.</div>
+
+    <div class="sec">Tasks</div>
+    <div class="card plain">
+      <div class="empty">Notion isn't connected in this session, so tasks due today or overdue couldn't be pulled. Connect Notion to populate this section.</div>
+    </div>
+
+    <div class="sec">Content Slot</div>
+    <div class="card plain">
+      <div class="empty">Notion isn't connected in this session, so today's content calendar entry couldn't be pulled. Connect Notion to populate this section.</div>
+    </div>
+
+    <div class="sec">Key Metric</div>
+    <div class="grid2">
+      <div class="stat">
+        <div class="l">Cash balance</div>
+        <div class="n">£5,304</div>
+        <div class="setup">Power Mindset Ltd, per Xero. £2,400 owed to you (receivables), £0 owed by you (payables) — nothing outstanding on the bill side.</div>
+        <div class="asof">As of last refresh, 12 Aug 2026</div>
+      </div>
+      <div class="stat">
+        <div class="l">Coaching load today</div>
+        <div class="n">5</div>
+        <div class="setup">Five client-facing calls across the day (2 MBA strategy, 3 MBA coaching) plus one BDM catch-up — a full but not back-to-back day.</div>
+      </div>
+    </div>
+
+    <div class="note">One thing to move the needle today: <b>decide on IPSE</b> — three follow-ups have gone out and Louis has now said his team is stretched, so either park it for a few weeks or send one short, no-pressure close. Everything else on the inbox is either confirmed or waiting on someone else.</div>
+
+    <footer>Brand colour default (#E8294C) — no positioning-tom-cooke.md or voice-dna-tom-cooke.md hex found to override.</footer>
+  </div>
+</body>
+</html>
