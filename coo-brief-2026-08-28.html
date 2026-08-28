@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Morning Brief · 28 August 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --bg:#0A0A0A; --card:#151517; --card-border:#232326;
+    --ink:#F5F5F4; --ink-soft:#B7B6B4; --ink-faint:#78777A;
+    --good:#22C55E; --warn:#F59E0B; --bad:#EF4444;
+    --good-bg:rgba(34,197,94,.12); --warn-bg:rgba(245,158,11,.14); --bad-bg:rgba(239,68,68,.14);
+    --r-md:14px; --r-lg:20px; --pill:9999px;
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 75%, #000) 0%, var(--primary) 50%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Rethink Sans',sans-serif;background:
+      radial-gradient(70% 50% at 100% 0%, color-mix(in srgb,var(--primary) 16%, transparent), transparent 60%),
+      radial-gradient(50% 40% at 0% 10%, color-mix(in srgb,var(--primary-light) 8%, transparent), transparent 55%),
+      var(--bg);
+    background-attachment:fixed;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:860px;margin:0 auto;padding:34px 20px 70px;}
+  .ohead{border-radius:var(--r-lg);padding:28px 30px;margin-bottom:22px;color:#fff;background:var(--grad);box-shadow:0 18px 46px color-mix(in srgb,var(--primary) 35%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.10);top:-130px;right:-70px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600;}
+  .ohead h1{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;margin:6px 0 4px;}
+  .ohead .d{font-size:13px;opacity:.85;}
+  .sec{font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-faint);font-weight:700;margin:26px 0 12px;}
+  .card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--r-md);box-shadow:0 10px 30px rgba(0,0,0,.35);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--primary);}
+  .card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:12px;}
+  .lead{font-size:16px;color:var(--ink);}
+  .row{display:flex;align-items:flex-start;gap:12px;padding:10px 0;font-size:15px;border-bottom:1px solid var(--card-border);}
+  .row:last-child{border-bottom:none;padding-bottom:2px;}
+  .row .when{color:var(--ink-faint);font-size:13px;width:64px;flex-shrink:0;padding-top:1px;}
+  .row .body{flex:1;min-width:0;}
+  .row .label{font-size:14.5px;color:var(--ink);}
+  .row .sub{font-size:12.5px;color:var(--ink-soft);margin-top:2px;}
+  .row .sub a{color:var(--primary-light);text-decoration:none;}
+  .tagi{font-size:11px;font-weight:700;padding:3px 10px;border-radius:var(--pill);white-space:nowrap;flex-shrink:0;margin-top:1px;}
+  .t-red{background:var(--bad-bg);color:var(--bad);}
+  .t-amb{background:var(--warn-bg);color:var(--warn);}
+  .t-grn{background:var(--good-bg);color:var(--good);}
+  .t-grey{background:rgba(255,255,255,.06);color:var(--ink-soft);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .stat{background:var(--card);border:1px solid var(--card-border);border-radius:var(--r-md);box-shadow:0 10px 30px rgba(0,0,0,.35);padding:18px 20px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .stat .l{font-size:12px;color:var(--ink-faint);}
+  .stat .n{font-size:32px;font-weight:800;letter-spacing:-.02em;margin-top:4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat .delta{font-size:13px;font-weight:700;margin-top:2px;}
+  .stat .setup{font-size:13px;color:var(--ink-soft);margin-top:6px;line-height:1.5;}
+  .up{color:var(--good);} .down{color:var(--bad);} .flat{color:var(--warn);}
+  .empty{font-size:14px;color:var(--ink-soft);padding:6px 0;}
+  .empty b{color:var(--ink);}
+  .note{background:linear-gradient(135deg, #17171a 0%, color-mix(in srgb,var(--primary) 22%, #17171a) 100%);color:#fff;border-radius:var(--r-md);padding:18px 22px;font-size:15px;margin-top:6px;box-shadow:0 14px 36px rgba(0,0,0,.4);border:1px solid var(--card-border);}
+  .note b{color:var(--primary-light);}
+  footer{text-align:center;padding:32px 22px 10px;color:var(--ink-faint);font-size:13px;}
+  footer b{color:var(--ink-soft);}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+  <div class="doc">
+
+    <div class="ohead">
+      <div class="k">COO · Morning brief</div>
+      <h1>Good morning, Tom</h1>
+      <div class="d">Friday, 28 August 2026 · ran while you slept</div>
+    </div>
+
+    <div class="card">
+      <h4>Today, in one line</h4>
+      <div class="lead">5 calendar blocks (Dave Monaghan's coaching session at 9:15 is a good moment to raise his overdue invoice), 5 inbox items worth your attention, and a repeat complaint from your letting agent about 11 Penny Bridge Grove that needs sorting today.</div>
+    </div>
+
+    <div class="sec">Today's Schedule · 5 blocks</div>
+    <div class="card">
+      <div class="row">
+        <span class="when">08:00</span>
+        <div class="body">
+          <div class="label">Network B2B West Yorkshire</div>
+          <div class="sub">Weekly networking · Friday 8–9am · <a href="https://us02web.zoom.us/j/81154939247?pwd=NXpxREd5eURGYkpMSS93UmNueDgzQT09">Zoom link</a> · sheet sent by Jessica yesterday</div>
+        </div>
+        <span class="tagi t-grn">on track</span>
+      </div>
+      <div class="row">
+        <span class="when">09:15</span>
+        <div class="body">
+          <div class="label">Results Coaching with Dave</div>
+          <div class="sub"><a href="https://us02web.zoom.us/j/89763564991?jst=2">Zoom link</a> · Dave Monaghan has a £2,400 invoice 1 month overdue — worth raising on the call</div>
+        </div>
+        <span class="tagi t-amb">chase invoice</span>
+      </div>
+      <div class="row">
+        <span class="when">10:30</span>
+        <div class="body">
+          <div class="label">Reminder: has Elliot put his stuff in the diary that he needs to?</div>
+          <div class="sub">Free block on your calendar — reads as a personal note-to-self rather than a meeting</div>
+        </div>
+        <span class="tagi t-grey">follow up</span>
+      </div>
+      <div class="row">
+        <span class="when">13:15</span>
+        <div class="body">
+          <div class="label">Paul H · MBA Coaching</div>
+          <div class="sub"><a href="https://us02web.zoom.us/j/83943915311">Zoom link</a></div>
+        </div>
+        <span class="tagi t-grn">on track</span>
+      </div>
+      <div class="row">
+        <span class="when">15:00</span>
+        <div class="body">
+          <div class="label">MBA Coaching with Richard</div>
+          <div class="sub"><a href="https://us02web.zoom.us/j/81261403314">Zoom link</a></div>
+        </div>
+        <span class="tagi t-grn">on track</span>
+      </div>
+    </div>
+
+    <div class="sec">Inbox Priorities · 5 need you</div>
+    <div class="card">
+      <div class="row">
+        <div class="body">
+          <div class="label">Gradan Homes · rubbish at 11 Penny Bridge Grove</div>
+          <div class="sub">Isla Craig — a neighbour has complained again about bin bags piling up and attracting rats between tenant turnovers. Wants it sorted "as soon as possible."</div>
+        </div>
+        <span class="tagi t-red">act today</span>
+      </div>
+      <div class="row">
+        <div class="body">
+          <div class="label">NatWest Accelerator · speaking slot</div>
+          <div class="sub">Michael Edwards — no space in the diary for a few months, but floated a possible December workshop series. Needs a yes/no on staying in the loop.</div>
+        </div>
+        <span class="tagi t-amb">decide</span>
+      </div>
+      <div class="row">
+        <div class="body">
+          <div class="label">FSB · guest speaker process</div>
+          <div class="sub">Linsey Luke — before trialling your session at a regional event, she needs examples of previous speaking engagements from you.</div>
+        </div>
+        <span class="tagi t-amb">reply</span>
+      </div>
+      <div class="row">
+        <div class="body">
+          <div class="label">LinkedIn · Muhammad Hashir K</div>
+          <div class="sub">Still waiting on a reply from you via LinkedIn messaging.</div>
+        </div>
+        <span class="tagi t-amb">respond</span>
+      </div>
+      <div class="row">
+        <div class="body">
+          <div class="label">Network B2B · sheet for this morning</div>
+          <div class="sub">Jessica sent the member sheet for today's 8am meeting plus a reminder about this week's guest-visit benefit. No action beyond showing up.</div>
+        </div>
+        <span class="tagi t-grn">fyi</span>
+      </div>
+    </div>
+
+    <div class="sec">Tasks</div>
+    <div class="card">
+      <div class="empty">No Notion connector is linked to this workspace, so tasks due today or overdue couldn't be pulled. <b>Connect Notion</b> to have this section populate automatically.</div>
+    </div>
+
+    <div class="sec">Content Slot</div>
+    <div class="card">
+      <div class="empty">No Notion connector is linked, so today's content calendar entry couldn't be pulled. <b>Connect Notion</b> to surface what's due to post today.</div>
+    </div>
+
+    <div class="sec">Key Metric</div>
+    <div class="grid2">
+      <div class="stat">
+        <div class="l">Cash balance</div>
+        <div class="n">£5,304</div>
+        <div class="delta flat">as of today, via Xero</div>
+        <div class="setup">Power Mindset Ltd. £2,400 is owed to you against this — see receivables.</div>
+      </div>
+      <div class="stat">
+        <div class="l">Overdue receivables</div>
+        <div class="n">£2,400</div>
+        <div class="delta down">100% of outstanding, 1 month overdue</div>
+        <div class="setup">Dave Monaghan · INV-0102 · due 19 Jul. You're coaching Dave at 9:15 today — good moment to chase it in person.</div>
+      </div>
+    </div>
+
+    <div class="note">One thing to move the needle today: <b>get the Gradan Homes rubbish issue sorted before it escalates further with the neighbour</b> — it's the only item that gets harder to fix the longer it sits. While you're at it, raise the £2,400 overdue invoice with Dave Monaghan on your 9:15 call, and send Linsey at FSB your speaking examples to keep that opportunity alive.</div>
+
+    <footer>The brain thinks. The team works. You approve. · <b>COO Morning Brief</b></footer>
+  </div>
+</body>
+</html>
