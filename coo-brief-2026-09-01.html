@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Brief · 1 September 2026</title>
+<style>
+  :root {
+    --primary: #E8294C;
+    --bg: #0A0A0A;
+    --card: #151516;
+    --card-border: #232325;
+    --text: #F2F1EF;
+    --text-soft: #A9A8A4;
+    --text-faint: #6F6E6A;
+    --green: #33C17B;
+    --amber: #E8A93B;
+    --red: #E8294C;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    padding: 40px 20px 80px;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  header {
+    margin-bottom: 36px;
+  }
+  .eyebrow {
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+  h1 {
+    font-size: 28px;
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .date-sub {
+    color: var(--text-soft);
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  section { margin-bottom: 36px; }
+  h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-soft);
+    margin: 0 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--card-border);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+  .dot.green { background: var(--green); box-shadow: 0 0 8px rgba(51,193,123,0.5); }
+  .dot.amber { background: var(--amber); box-shadow: 0 0 8px rgba(232,169,59,0.5); }
+  .dot.red { background: var(--red); box-shadow: 0 0 8px rgba(232,41,76,0.5); }
+  .card-body { flex: 1; min-width: 0; }
+  .card-title {
+    font-weight: 600;
+    font-size: 15px;
+    margin: 0 0 3px;
+  }
+  .card-meta {
+    font-size: 13px;
+    color: var(--text-faint);
+    margin: 0 0 4px;
+  }
+  .card-detail {
+    font-size: 13.5px;
+    color: var(--text-soft);
+    margin: 0;
+    line-height: 1.5;
+  }
+  .card a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .card a:hover { text-decoration: underline; }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 2px 8px;
+    border-radius: 100px;
+    margin-left: 8px;
+  }
+  .tag.red { background: rgba(232,41,76,0.15); color: #FF6E86; }
+  .tag.amber { background: rgba(232,169,59,0.15); color: var(--amber); }
+  .empty-note {
+    color: var(--text-faint);
+    font-size: 13.5px;
+    font-style: italic;
+    padding: 4px 2px;
+  }
+  .metric-card {
+    background: linear-gradient(135deg, var(--card) 0%, #1a1315 100%);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .metric-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+  }
+  .metric-block { min-width: 140px; }
+  .metric-label {
+    font-size: 12px;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0 0 4px;
+  }
+  .metric-value {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .metric-value.accent { color: var(--primary); }
+  footer {
+    text-align: center;
+    color: var(--text-faint);
+    font-size: 12px;
+    margin-top: 48px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">COO Morning Brief</p>
+    <h1>Tuesday, 1 September 2026</h1>
+    <p class="date-sub">Power Mindset Ltd</p>
+  </header>
+
+  <section>
+    <h2>Today's Schedule</h2>
+
+    <div class="card">
+      <span class="dot amber"></span>
+      <div class="card-body">
+        <p class="card-title">Complete Role Scorecard &amp; upload bank statements</p>
+        <p class="card-meta">All day</p>
+        <p class="card-detail">Recurring task on the calendar — no fixed time slot yet.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="dot green"></span>
+      <div class="card-body">
+        <p class="card-title">Mac &amp; Tom Cooke (BDM)</p>
+        <p class="card-meta">9:00 – 10:00 AM · <a href="https://us02web.zoom.us/j/2275422626" target="_blank" rel="noopener">Zoom</a></p>
+        <p class="card-detail">Confirmed with attrammac@googlemail.com.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="dot amber"></span>
+      <div class="card-body">
+        <p class="card-title">MSC - MasterMinding <span class="tag amber">Overlap</span></p>
+        <p class="card-meta">10:00 – 11:30 AM · <a href="https://us02web.zoom.us/j/85318125877" target="_blank" rel="noopener">Zoom</a></p>
+        <p class="card-detail">With Grant Murrell and videographer Gagan Arora. Mohd Khatib hasn't responded yet. Runs the same slot as MSC Team Call below — worth confirming which one you're actually in.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="dot amber"></span>
+      <div class="card-body">
+        <p class="card-title">MSC Team Call <span class="tag amber">Overlap</span></p>
+        <p class="card-meta">10:00 – 11:30 AM · <a href="https://us02web.zoom.us/j/85318125877" target="_blank" rel="noopener">Zoom</a></p>
+        <p class="card-detail">Same Zoom link and time as MasterMinding above — likely the same room, but double-booked on the calendar.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="dot green"></span>
+      <div class="card-body">
+        <p class="card-title">Gym</p>
+        <p class="card-meta">1:45 – 3:15 PM</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="dot green"></span>
+      <div class="card-body">
+        <p class="card-title">Dentist</p>
+        <p class="card-meta">3:20 – 5:40 PM</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Inbox Priorities</h2>
+
+    <div class="card">
+      <span class="dot red"></span>
+      <div class="card-body">
+        <p class="card-title">EE broadband bill overdue <span class="tag red">Overdue</span></p>
+        <p class="card-meta">EE · 31 Aug, 11:35 PM</p>
+        <p class="card-detail">£49.49 balance flagged as needing payment as soon as possible.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="dot amber"></span>
+      <div class="card-body">
+        <p class="card-title">Network B2B direct debit still failing <span class="tag amber">Response needed</span></p>
+        <p class="card-meta">GoCardless · 31 Aug, 8:10 AM</p>
+        <p class="card-detail">£60.00 payment failed and is being retried. You already followed up with Jessica at Network B2B, but the payment method issue isn't resolved yet.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="dot amber"></span>
+      <div class="card-body">
+        <p class="card-title">2024 Seller Statement for review <span class="tag amber">Response needed</span></p>
+        <p class="card-meta">Eason Property Stays Management · 31 Aug, 7:17 PM</p>
+        <p class="card-detail">Statement attached for your review — awaiting any questions back from you.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="dot amber"></span>
+      <div class="card-body">
+        <p class="card-title">EE kit return needed <span class="tag amber">Deadline</span></p>
+        <p class="card-meta">EE · 31 Aug, 11:39 PM</p>
+        <p class="card-detail">Smart Hub 2 needs to be returned by 31 Oct 2026 to avoid a charge.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="dot amber"></span>
+      <div class="card-body">
+        <p class="card-title">Claude Pro subscription cancelled <span class="tag amber">Deadline</span></p>
+        <p class="card-meta">Anthropic · 31 Aug, 6:46 AM</p>
+        <p class="card-detail">Access ends 8 Sep 2026 — resubscribe before then if this was unintentional.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tasks</h2>
+    <div class="card">
+      <span class="dot amber"></span>
+      <div class="card-body">
+        <p class="card-title">Notion isn't connected</p>
+        <p class="card-detail">Tasks due today or overdue couldn't be pulled — connect Notion in this workspace's connector settings to include them in tomorrow's brief.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Content Slot</h2>
+    <div class="card">
+      <span class="dot amber"></span>
+      <div class="card-body">
+        <p class="card-title">Notion isn't connected</p>
+        <p class="card-detail">Today's content calendar entry couldn't be pulled — connect Notion to surface it here.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Key Metric</h2>
+    <div class="metric-card">
+      <div class="metric-row">
+        <div class="metric-block">
+          <p class="metric-label">Cash Balance</p>
+          <p class="metric-value accent">£5,304.28</p>
+        </div>
+        <div class="metric-block">
+          <p class="metric-label">Owed To You</p>
+          <p class="metric-value">£5,484.60</p>
+        </div>
+        <div class="metric-block">
+          <p class="metric-label">Owed By You</p>
+          <p class="metric-value">£0.00</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Generated automatically · Xero data as of 31 Aug 2026</footer>
+</div>
+</body>
+</html>
