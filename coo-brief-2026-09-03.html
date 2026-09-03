@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Morning Brief · 3 September 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --bg:#0A0A0A; --card:#151515; --card-2:#1B1B1B; --border:#2A2A2A;
+    --text:#F4F3F1; --text-soft:#A5A49F; --text-faint:#6E6D68;
+    --green:#22C55E; --green-bg:rgba(34,197,94,.12);
+    --amber:#F5A524; --amber-bg:rgba(245,165,36,.12);
+    --red:#EF4444; --red-bg:rgba(239,68,68,.12);
+    --r-md:14px; --r-lg:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Rethink Sans',-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:860px;margin:0 auto;padding:36px 22px 70px;}
+  .head{border-radius:var(--r-lg);padding:28px 30px;margin-bottom:24px;color:#fff;background:linear-gradient(135deg, color-mix(in srgb,var(--primary) 80%, #000) 0%, var(--primary) 55%, var(--primary-light) 100%);position:relative;overflow:hidden;box-shadow:0 18px 44px color-mix(in srgb,var(--primary) 28%, transparent);}
+  .head::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08);top:-130px;right:-70px;pointer-events:none;}
+  .head .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600;}
+  .head h1{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;margin:6px 0 3px;}
+  .head .d{font-size:13px;opacity:.85;}
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-soft);font-weight:700;margin:26px 0 12px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);padding:18px 20px;margin-bottom:14px;}
+  .card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-soft);margin-bottom:12px;}
+  .row{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:14.5px;border-bottom:1px solid var(--border);}
+  .row:last-child{border-bottom:none;}
+  .row .when{color:var(--text-soft);font-size:13px;width:96px;flex-shrink:0;}
+  .row .label{flex:1;color:var(--text);}
+  .row .label a{color:var(--text);text-decoration:underline;text-decoration-color:var(--text-faint);text-underline-offset:2px;}
+  .row .sub{display:block;font-size:12px;color:var(--text-faint);margin-top:2px;}
+  .tagi{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;flex-shrink:0;}
+  .t-red{background:var(--red-bg);color:var(--red);}
+  .t-amb{background:var(--amber-bg);color:var(--amber);}
+  .t-grn{background:var(--green-bg);color:var(--green);}
+  .empty{color:var(--text-faint);font-size:14px;font-style:normal;padding:6px 0;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);padding:20px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(135deg,var(--primary),var(--primary-light));}
+  .stat .l{font-size:12px;color:var(--text-soft);}
+  .stat .n{font-size:32px;font-weight:800;letter-spacing:-.02em;margin-top:4px;color:var(--primary-light);}
+  .stat .setup{font-size:13px;color:var(--text-soft);margin-top:8px;line-height:1.55;}
+  footer{text-align:center;padding:34px 22px 10px;color:var(--text-faint);font-size:12px;}
+</style>
+</head>
+<body>
+  <div class="doc">
+
+    <div class="head">
+      <div class="k">COO · Morning brief</div>
+      <h1>Good morning, Tom</h1>
+      <div class="d">Thursday, 3 September 2026 · ran while you slept</div>
+    </div>
+
+    <div class="sec">Today's Schedule</div>
+    <div class="card">
+      <div class="row">
+        <span class="when">9:00 – 10 AM</span>
+        <span class="label">Create a review call calendar and link</span>
+        <span class="tagi t-grn">focus block</span>
+      </div>
+      <div class="row">
+        <span class="when">10 – 11 AM</span>
+        <span class="label">Record a new video</span>
+        <span class="tagi t-grn">focus block</span>
+      </div>
+      <div class="row">
+        <span class="when">12:30 – 1 PM</span>
+        <span class="label"><a href="https://us02web.zoom.us/j/89037091282" target="_blank" rel="noopener">Millionaire Business Academy Strategy Call</a> with Bamnan Maclean<span class="sub">Zoom · attendee confirmed</span></span>
+        <span class="tagi t-grn">on track</span>
+      </div>
+      <div class="row">
+        <span class="when">1:30 – 2:30 PM</span>
+        <span class="label">Nina / Catch up<span class="sub">no meeting link set</span></span>
+        <span class="tagi t-amb">check link</span>
+      </div>
+      <div class="row">
+        <span class="when">6 – 7 PM</span>
+        <span class="label"><a href="https://us02web.zoom.us/j/84134791126?jst=2" target="_blank" rel="noopener">The Next-Level Growth Formula</a> · 60-Minute Live Training<span class="sub">Zoom · reminder landed in inbox yesterday</span></span>
+        <span class="tagi t-grn">on track</span>
+      </div>
+    </div>
+
+    <div class="sec">Inbox Priorities</div>
+    <div class="card">
+      <div class="row">
+        <span class="label">"We're live tomorrow" — 24hr reminder for tonight's Next-Level Growth Formula training<span class="sub">info@email.tomwjcooke.com · yesterday 6:01pm</span></span>
+        <span class="tagi t-amb">attend 6pm</span>
+      </div>
+      <div class="row">
+        <span class="label">Arminder Purewal (FSB) confirmed the membership call for Friday 4 Sept, 2:30pm<span class="sub">Federation of Small Businesses · already actioned</span></span>
+        <span class="tagi t-grn">confirmed</span>
+      </div>
+      <div class="row">
+        <span class="label">3 Meta ads receipts landed for 2 September spend<span class="sub">business-updates.facebook.com · £16.30 + £0.32 + £8.64</span></span>
+        <span class="tagi t-amb">review spend</span>
+      </div>
+    </div>
+
+    <div class="sec">Tasks</div>
+    <div class="card">
+      <div class="empty">Notion isn't connected, so no task data could be pulled. Connect Notion to surface tasks due today or overdue here.</div>
+    </div>
+
+    <div class="sec">Content Slot</div>
+    <div class="card">
+      <div class="empty">Notion isn't connected, so today's content calendar entry couldn't be pulled. Connect Notion to surface it here.</div>
+    </div>
+
+    <div class="sec">Key Metric</div>
+    <div class="grid2">
+      <div class="stat">
+        <div class="l">Meta ad spend, last 24h</div>
+        <div class="n">£25.26</div>
+        <div class="setup">3 transactions on 2 September. Small enough not to chase, worth a glance if it becomes a pattern.</div>
+      </div>
+      <div class="stat">
+        <div class="l">Inbox load</div>
+        <div class="n">3</div>
+        <div class="setup">Items worth your attention in the last 24 hours — the rest was newsletters, receipts, and routine check-ins.</div>
+      </div>
+    </div>
+
+    <footer>Generated automatically · Power Mindset Ltd</footer>
+  </div>
+</body>
+</html>
