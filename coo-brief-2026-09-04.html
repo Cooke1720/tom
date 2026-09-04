@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Morning Brief · 4 September 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#E8294C; --primary-soft:rgba(232,41,76,.14);
+    --bg:#0A0A0A; --card:#141414; --card-2:#181818; --border:#252525;
+    --text:#F4F3F1; --text-soft:#9C9B97; --text-faint:#69685F;
+    --green:#2FBF71; --green-bg:rgba(47,191,113,.12);
+    --amber:#E8A93B; --amber-bg:rgba(232,169,59,.12);
+    --red:#E5484D; --red-bg:rgba(229,72,77,.13);
+    --r:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Rethink Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:760px;margin:0 auto;padding:40px 22px 70px;}
+  header{margin-bottom:30px;}
+  header .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--primary);font-weight:700;}
+  header h1{font-size:clamp(24px,4vw,30px);font-weight:800;letter-spacing:-.02em;margin:6px 0 4px;}
+  header .d{font-size:13px;color:var(--text-soft);}
+  .sec-title{display:flex;align-items:center;justify-content:space-between;margin:30px 0 12px;}
+  .sec-title h2{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--text-soft);font-weight:700;}
+  .sec-title .count{font-size:12px;color:var(--text-faint);}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:6px 4px;overflow:hidden;}
+  .row{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border);}
+  .row:last-child{border-bottom:none;}
+  .row .when{font-size:12.5px;color:var(--text-soft);width:98px;flex-shrink:0;font-variant-numeric:tabular-nums;}
+  .row .body{flex:1;min-width:0;}
+  .row .title{font-size:14.5px;font-weight:600;color:var(--text);}
+  .row .sub{font-size:12.5px;color:var(--text-soft);margin-top:2px;}
+  .row a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--text-faint);}
+  .badge{font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:4px 9px;border-radius:999px;flex-shrink:0;white-space:nowrap;}
+  .b-green{background:var(--green-bg);color:var(--green);}
+  .b-amber{background:var(--amber-bg);color:var(--amber);}
+  .b-red{background:var(--red-bg);color:var(--red);}
+  .b-grey{background:rgba(255,255,255,.06);color:var(--text-faint);}
+  .empty{padding:18px;font-size:13.5px;color:var(--text-soft);}
+  .metric-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:22px 22px 20px;}
+  .metric-top{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+  .metric-num{font-size:36px;font-weight:800;letter-spacing:-.02em;color:var(--text);}
+  .metric-label{font-size:12.5px;color:var(--text-soft);margin-top:2px;}
+  .metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;}
+  .metric-sub{border-top:1px solid var(--border);padding-top:14px;}
+  .metric-sub .l{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-faint);}
+  .metric-sub .v{font-size:18px;font-weight:700;margin-top:3px;}
+  .note-inline{font-size:13px;color:var(--text-soft);margin-top:14px;}
+  footer{text-align:center;padding:36px 22px 10px;color:var(--text-faint);font-size:12.5px;}
+  @media(max-width:520px){.row{flex-wrap:wrap;} .row .when{width:auto;}}
+</style>
+</head>
+<body>
+  <div class="doc">
+
+    <header>
+      <div class="k">COO · Morning Brief</div>
+      <h1>Good morning, Tom</h1>
+      <div class="d">Friday, 4 September 2026 · Power Mindset Ltd</div>
+    </header>
+
+    <div class="sec-title">
+      <h2>Today's Schedule</h2>
+      <span class="count">5 blocks</span>
+    </div>
+    <div class="card">
+      <div class="row">
+        <span class="when">8:00 – 9:00 AM</span>
+        <div class="body">
+          <div class="title">Network B2B West Yorkshire</div>
+          <div class="sub">Zoom · member-only training running alongside this session</div>
+        </div>
+        <span class="badge b-green">on track</span>
+      </div>
+      <div class="row">
+        <span class="when">10:15 – 11:15 AM</span>
+        <div class="body">
+          <div class="title">Results Coaching with Dave</div>
+          <div class="sub">Zoom</div>
+        </div>
+        <span class="badge b-green">on track</span>
+      </div>
+      <div class="row">
+        <span class="when">12:00 – 1:00 PM</span>
+        <div class="body">
+          <div class="title">Paul H – MBA Coaching</div>
+          <div class="sub">Zoom · opens a back-to-back run to 3 PM</div>
+        </div>
+        <span class="badge b-amber">tight</span>
+      </div>
+      <div class="row">
+        <span class="when">1:15 – 2:15 PM</span>
+        <div class="body">
+          <div class="title">MBA Coaching Call with Anca</div>
+          <div class="sub">Zoom · 15 min after the previous call</div>
+        </div>
+        <span class="badge b-amber">tight</span>
+      </div>
+      <div class="row">
+        <span class="when">2:30 – 3:00 PM</span>
+        <div class="body">
+          <div class="title">1:2:1 Catch up – FSB</div>
+          <div class="sub">Zoom · organised by Arminder Purewal</div>
+        </div>
+        <span class="badge b-amber">tight</span>
+      </div>
+    </div>
+    <div class="note-inline">Three coaching calls run back to back from noon with only 15-minute gaps between them — no buffer if any one overruns.</div>
+
+    <div class="sec-title">
+      <h2>Inbox Priorities</h2>
+      <span class="count">last 24 hours</span>
+    </div>
+    <div class="card">
+      <div class="row">
+        <span class="badge b-amber">deadline</span>
+        <div class="body">
+          <div class="title">Xero subscription invoice for Power Mindset Ltd</div>
+          <div class="sub">Amount debits from your account today, 4 Sep</div>
+        </div>
+      </div>
+      <div class="row">
+        <span class="badge b-amber">response needed</span>
+        <div class="body">
+          <div class="title">Network B2B – attendee sheet for today's meeting</div>
+          <div class="sub">Jessica sent the attendee list and a reminder about today's member-only training session</div>
+        </div>
+      </div>
+      <div class="row">
+        <span class="badge b-amber">response needed</span>
+        <div class="body">
+          <div class="title">LinkedIn connection still awaiting your reply</div>
+          <div class="sub">A coaching &amp; consulting content creator followed up saying they're still waiting to hear back</div>
+        </div>
+      </div>
+      <div class="row">
+        <span class="badge b-green">resolved</span>
+        <div class="body">
+          <div class="title">Vivid Vision booklet feedback from Mac Attram</div>
+          <div class="sub">Mac reviewed the draft and gave the go-ahead; you've already replied confirming next step is getting it professionally designed</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-title">
+      <h2>Tasks</h2>
+      <span class="count">Notion</span>
+    </div>
+    <div class="card">
+      <div class="empty">Notion isn't connected in this session, so today's due/overdue tasks couldn't be pulled. Connect Notion to bring tasks into this brief.</div>
+    </div>
+
+    <div class="sec-title">
+      <h2>Content Slot</h2>
+      <span class="count">Notion</span>
+    </div>
+    <div class="card">
+      <div class="empty">Notion isn't connected in this session, so today's content calendar entry couldn't be pulled.</div>
+    </div>
+
+    <div class="sec-title">
+      <h2>Key Metric</h2>
+      <span class="count">Xero · cash position</span>
+    </div>
+    <div class="metric-card">
+      <div class="metric-top">
+        <div>
+          <div class="metric-num">£7,902.98</div>
+          <div class="metric-label">Cash balance, Power Mindset Ltd</div>
+        </div>
+        <span class="badge b-green">on track</span>
+      </div>
+      <div class="metric-grid">
+        <div class="metric-sub">
+          <div class="l">Owed to you</div>
+          <div class="v">£1,800.00</div>
+        </div>
+        <div class="metric-sub">
+          <div class="l">You owe</div>
+          <div class="v">£0.00</div>
+        </div>
+      </div>
+      <div class="note-inline">No payables outstanding — cash covers everything currently due. The Xero subscription invoice above will debit against this balance today.</div>
+    </div>
+
+    <footer>Generated automatically · Power Mindset Ltd</footer>
+  </div>
+</body>
+</html>
