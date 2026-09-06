@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COO Morning Brief · 6 September 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --bg:#0A0A0A; --card:#151215; --card-border:#242024;
+    --ink:#F5F3F2; --ink-soft:#B7B2B4; --ink-faint:#7C767A;
+    --good:#34D399; --good-bg:rgba(52,211,153,.12);
+    --warn:#F5A524; --warn-bg:rgba(245,165,36,.12);
+    --bad:#F5657B; --bad-bg:rgba(245,101,123,.14);
+    --r-md:14px; --r-lg:20px; --pill:9999px;
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 78%, #000) 0%, var(--primary) 55%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Rethink Sans',sans-serif;background:
+      radial-gradient(70% 50% at 92% -10%, color-mix(in srgb,var(--primary) 20%, transparent), transparent 60%),
+      radial-gradient(55% 45% at 4% 0%, color-mix(in srgb,var(--primary-light) 10%, transparent), transparent 55%),
+      var(--bg);
+    background-attachment:fixed;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:840px;margin:0 auto;padding:34px 22px 60px;}
+  .ohead{border-radius:var(--r-md);padding:26px 28px;margin-bottom:22px;color:#fff;background:var(--grad);box-shadow:0 18px 44px color-mix(in srgb,var(--primary) 35%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10);top:-120px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600;}
+  .ohead h1{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;margin:5px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.85;}
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);font-weight:700;margin:26px 2px 12px;}
+  .card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--r-md);box-shadow:0 10px 28px rgba(0,0,0,.35);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--primary);}
+  .card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:12px;}
+  .row{display:flex;align-items:flex-start;gap:12px;padding:10px 0;font-size:14px;border-bottom:1px solid rgba(255,255,255,.06);}
+  .row:last-child{border-bottom:none;padding-bottom:2px;}
+  .row .when{color:var(--ink-faint);font-size:13px;width:92px;flex-shrink:0;padding-top:1px;}
+  .row .main{flex:1;min-width:0;}
+  .row .label{font-size:14.5px;color:var(--ink);}
+  .row .sub{font-size:12.5px;color:var(--ink-soft);margin-top:3px;}
+  .tagi{font-size:11px;font-weight:700;padding:3px 10px;border-radius:var(--pill);white-space:nowrap;flex-shrink:0;margin-top:1px;}
+  .t-red{background:var(--bad-bg);color:var(--bad);}
+  .t-amb{background:var(--warn-bg);color:var(--warn);}
+  .t-grn{background:var(--good-bg);color:var(--good);}
+  .t-grey{background:rgba(255,255,255,.07);color:var(--ink-faint);}
+  .empty{font-size:13.5px;color:var(--ink-faint);padding:6px 0 2px;}
+  .empty .fix{display:block;margin-top:6px;font-size:12.5px;color:var(--ink-faint);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .stat{background:var(--card);border:1px solid var(--card-border);border-radius:var(--r-md);box-shadow:0 10px 28px rgba(0,0,0,.35);padding:18px 20px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .stat .l{font-size:12px;color:var(--ink-faint);}
+  .stat .n{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat .setup{font-size:13px;color:var(--ink-soft);margin-top:8px;line-height:1.55;}
+  .stat .foot{font-size:11.5px;color:var(--ink-faint);margin-top:10px;}
+  footer{text-align:center;padding:26px 22px 10px;color:var(--ink-faint);font-size:12.5px;}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body data-theme="dark">
+  <div class="doc">
+
+    <div class="ohead">
+      <div class="k">COO · Morning brief</div>
+      <h1>Good morning, Tom</h1>
+      <div class="d">Sunday, 6 September 2026 · ran while you slept</div>
+    </div>
+
+    <div class="sec">Today's Schedule</div>
+    <div class="card">
+      <h4>Calendar · 1 block</h4>
+      <div class="row">
+        <span class="when">2:30 – 4:00 PM</span>
+        <span class="main">
+          <div class="label">GYM</div>
+        </span>
+        <span class="tagi t-grn">on track</span>
+      </div>
+      <div class="empty" style="border-top:1px solid rgba(255,255,255,.06);margin-top:10px;padding-top:12px;">Nothing else on the calendar today — the rest of the day is open.</div>
+    </div>
+
+    <div class="sec">Inbox Priorities <span style="text-transform:none;letter-spacing:0;color:var(--ink-faint);font-weight:500;">(max 5)</span></div>
+    <div class="card">
+      <h4>Last 24 hours · 1 item</h4>
+      <div class="row">
+        <span class="main">
+          <div class="label">Stephen · Mail Boxes Etc. Huddersfield (Network B2B)</div>
+          <div class="sub">Wants to meet Tuesday afternoon or Wednesday morning to talk group logistics, and is waiting to hear what you need printed.</div>
+        </span>
+        <span class="tagi t-amb">response needed</span>
+      </div>
+    </div>
+
+    <div class="sec">Tasks</div>
+    <div class="card">
+      <h4>Notion · due today or overdue</h4>
+      <div class="empty">No Notion connector is linked to this session, so tasks couldn't be pulled.<span class="fix">Connect Notion to have due and overdue tasks appear here automatically.</span></div>
+    </div>
+
+    <div class="sec">Content Slot</div>
+    <div class="card">
+      <h4>Today's content calendar entry</h4>
+      <div class="empty">No Notion connector is linked to this session, so today's content slot couldn't be pulled.<span class="fix">Connect Notion to have the content calendar appear here automatically.</span></div>
+    </div>
+
+    <div class="sec">Key Metric</div>
+    <div class="stat">
+      <div class="l">Cash position · Power Mindset Ltd</div>
+      <div class="n">£7,903</div>
+      <div class="setup">£1,800 owed to you, £0 due out. Balance is holding steady with no bills currently payable.</div>
+      <div class="foot">Source: Xero · as of 6 Sep 2026 (data last refreshed 2 Sep 2026) <span class="tagi t-grn" style="margin-left:6px;">on track</span></div>
+    </div>
+
+    <footer>Generated automatically · Power Mindset Ltd</footer>
+  </div>
+</body>
+</html>
